@@ -192,21 +192,23 @@ var P=gl.createProgram();try{if(!gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNI
 gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return;gl.useProgram(P);
 var V=[],I=[];for(var y=0;y<=N;y++)for(var x=0;x<=N;x++)V.push(x/N,y/N);for(y=0;y<N;y++)for(x=0;x<N;x++){var i=y*(N+1)+x;I.push(i,i+1,i+N+1,i+1,i+N+2,i+N+1)}
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);
-var A=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(A);gl.vertexAttribPointer(A,2,gl.FLOAT,false,0,0);var U={};['t','s','r','l','n','c'].forEach(function(k){U[k]=gl.getUniformLocation(P,k)});
+var AL=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(AL);gl.vertexAttribPointer(AL,2,gl.FLOAT,false,0,0);var U={};['t','s','r','l','n','c'].forEach(function(k){U[k]=gl.getUniformLocation(P,k)});
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1i(U.c,0);gl.uniform1i(U.n,1);
 function tex(u,s,done){var im=new Image();im.onload=function(){gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(p){gl.texParameteri(gl.TEXTURE_2D,p[0],p[1])});done()};im.src=s}
-var T=0,W=0,G=0,mx=0,my=0,rx=0,ry=0,raf=0,last=0,left=2,over=false,seen=false;
+var T=0,W=0,A=0,G=0,mx=0,my=0,rx=0,ry=0,raf=0,last=0,left=2,over=false,seen=false;
 function size(){var d=Math.min(2,window.devicePixelRatio||1),w=Math.round(cv.clientWidth*d);if(cv.width!=w){cv.width=w;cv.height=w}gl.viewport(0,0,cv.width,cv.height)}
-function draw(now){raf=0;var dt=Math.min(.032,(now-last)/1000||.016);last=now;
- for(var i=0;i<2;i++){var k=G?95:70,c=G?9.5:15;W+=((G-T)*k-W*c)*dt/2;T+=W*dt/2}if(T<0){T=0;W=0}
+function draw(now){raf=0;var rt=Math.min(.12,(now-last)/1000||.016),dt=Math.min(.032,rt);last=now;
+ /* air goes in puff by puff while the pointer stays, and leaks out slowly after */
+ A+=(G?1/4.2:-1/1.9)*rt;A=A<0?0:A>1?1:A;var x=A*8,n=Math.min(7,Math.floor(x)),f=Math.min(1,(x-n)/.7),g=G?(n+f*f*(3-2*f))/8:A*A*(3-2*A);
+ for(var i=0;i<2;i++){W+=((g-T)*120-W*17)*dt/2;T+=W*dt/2}if(T<0){T=0;W=0}
  rx+=((over?-my*.16:0)-rx)*.1;ry+=((over?mx*.22:0)-ry)*.1;var q=Math.max(0,T);
- size();gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U.t,q);gl.uniform1f(U.s,.8+.13*q);gl.uniform2f(U.r,rx*q,ry*q);gl.uniform2f(U.l,-ry*1.6,rx*1.6);gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_SHORT,0);
+ size();gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U.t,q);gl.uniform1f(U.s,.7+.23*q);gl.uniform2f(U.r,rx*q,ry*q);gl.uniform2f(U.l,-ry*1.6,rx*1.6);gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_SHORT,0);
  box.style.setProperty('--t',Math.min(1.1,q).toFixed(3));
- if(Math.abs(G-T)>.001||Math.abs(W)>.002||Math.abs(rx-(over?-my*.16:0))>.0008||Math.abs(ry-(over?mx*.22:0))>.0008)go()}
-function go(){if(!raf&&!left)raf=requestAnimationFrame(draw)}
+ if(A!=G||Math.abs(G-T)>.001||Math.abs(W)>.002||Math.abs(rx-(over?-my*.16:0))>.0008||Math.abs(ry-(over?mx*.22:0))>.0008)go(1)}
+function go(k){if(!raf&&!left){if(!k)last=performance.now();raf=requestAnimationFrame(draw)}}
 function set(v){G=v;go()}
 function ready(){if(--left)return;last=performance.now();box.classList.add('on');go();
- if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){if(seen)return;set(1);setTimeout(function(){if(!over&&!box._tap)set(0)},1900)},350)}},{threshold:.75}).observe(box)}
+ if('IntersectionObserver' in window&&!matchMedia('(hover:hover)').matches)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){if(seen)return;set(1);setTimeout(function(){if(!over&&!box._tap)set(0)},5200)},350)}},{threshold:.75}).observe(box)}
 tex(0,pic.src,ready);tex(1,box.dataset.n,ready);
 box.addEventListener('pointerenter',function(e){if(e.pointerType!='mouse')return;seen=over=true;set(1)});
 box.addEventListener('pointermove',function(e){if(e.pointerType!='mouse')return;var b=box.getBoundingClientRect();mx=(e.clientX-b.left)/b.width*2-1;my=(e.clientY-b.top)/b.height*2-1;go()});
