@@ -899,3 +899,7 @@ header .hl{margin-left:0}
 .ft .ft-n a{font-size:13.5px;letter-spacing:.05em}
 .ft .ft-e{font-size:13px;letter-spacing:.05em}}
 @media(max-width:350px){header nav a{font-size:12px;letter-spacing:.03em}}
+header,.pg header{height:calc(84px - 30px*var(--n));top:calc(16px*var(--n))}
+header .hf svg{bottom:-13.5px}
+@media(max-width:760px){header,.pg header{height:calc(68px - 18px*var(--n));top:calc(12px*var(--n))}
+header .hf svg{bottom:-11.5px}}
