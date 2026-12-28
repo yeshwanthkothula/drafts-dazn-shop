@@ -913,10 +913,10 @@ header{contain:layout style}
 header nav a{position:relative}
 header .hl{left:0;right:0;width:auto;bottom:-1.5px;opacity:0;transform:scaleX(.2);transform-origin:0 50%;transition:transform .5s cubic-bezier(.3,.8,.2,1),opacity .3s}
 header a[aria-current] .hl{opacity:1;transform:none}
-.pg .tl>img:not(.lo),.pg .tl .ik{scale:1.135;will-change:translate}
-.pg .tl .tg,.pg .tl .lo,.pg .tl .st3,.pg .op .l1,.pg .op .l3,.pg .op .ro,.pg .op .in,.pg .s-end .gd canvas{will-change:translate}
+.tl{container-type:inline-size}
+.tl .ly{position:absolute;display:block;isolation:isolate;pointer-events:none;overflow:hidden}
+.tl .ly img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.tl .dvc{box-shadow:0 0 0 .16cqw #2a2d36,0 3.3cqw 7.5cqw rgba(15,16,40,.42)}
+.s3 .tl .dv,.s4 .tl .dv,.s5 .tl .dvc{box-shadow:0 3.3cqw 7.5cqw rgba(15,16,40,.34)}
+.pg .tl [data-d],.pg .op h1,.pg .op .ro,.pg .op .in{will-change:translate}
 .pg .s-top>:first-child{will-change:opacity}
-.pg .s-end .ft{background:none;pointer-events:none}
-.pg .s-end .ft a[href],.pg .s-end .ft button{pointer-events:auto}
-.pg .s-gar,.pg .gd{overflow:visible!important;clip-path:none}
-.pg .s-gar{position:relative;z-index:1}
