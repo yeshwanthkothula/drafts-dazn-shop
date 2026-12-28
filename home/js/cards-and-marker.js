@@ -42,7 +42,8 @@ function go(){M.forEach(lay);if(!still){var io=new IntersectionObserver(function
 (document.fonts&&document.fonts.ready||Promise.resolve()).then(go)})();
 ;(function(){/* no mouse: each card turns over by itself once it has been looked at, and turns back when it leaves */
 if(!window.IntersectionObserver||matchMedia('(hover:hover)').matches)return;var o=new IntersectionObserver(function(E){E.forEach(function(e){var a=e.target;clearTimeout(a.tt);if(e.intersectionRatio>.75)a.tt=setTimeout(function(){a.classList.add('tn')},1500+([].indexOf.call(a.parentNode.children,a)%2)*350);else if(!e.isIntersecting)a.classList.remove('tn')})},{threshold:[0,.76]});[].forEach.call(document.querySelectorAll('.it'),function(a){o.observe(a)})})();;(function(){if(!matchMedia('(hover:none)').matches||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(e){e.forEach(function(x){x.target.parentNode.classList.toggle('on',x.isIntersecting)})},{rootMargin:'-42% 0px -42% 0px'});document.querySelectorAll('.tl').forEach(function(t){o.observe(t)})})();;(function(){
-/* pages over pages. each section holds still when its end is reached, and the next one slides up over it.
+/* pages over pages. the work page slides up over the opening. the garden page lies still at the very bottom, under everything,
+   and at the end the work page is simply lifted off it.
    the scroll itself is always the browser's own. only the decoration (the covered page, the menu, the flower) follows it,
    a little behind, so it settles softly. everything is measured once, never during a scroll */
 var P=[].slice.call(document.querySelectorAll('.pn')),R=document.documentElement,hd=document.querySelector('header'),nav=hd.querySelector('nav');
@@ -60,38 +61,40 @@ var shown=-1;
 function fly(y,n,lift){var k=cl(y/(Y[1]-60)),s=n==1?2:k>.002?1:0;if(s!=shown){shown=s;hf.parentNode.style.opacity=s?0:'';hf.parentNode.style.pointerEvents=s?'none':'';fw.style.visibility=s==1?'visible':'hidden'}if(s!=1||!fl)return;
  var e=mix(k),x=fl.x+(fl.tx-fl.x)*e-Math.sin(Math.PI*e)*fl.bend,v=(fl.y-lift)+(fl.ty-(fl.y-lift))*e;
  fw.style.transform='translate3d('+x.toFixed(2)+'px,'+v.toFixed(2)+'px,0) rotate('+(-360*e).toFixed(2)+'deg) scale('+(1+(18/fl.o-1)*e).toFixed(4)+') translate(-50%,-50%)'}
-function show(y){var lift=0;for(var i=0;i<P.length-1;i++){var k=cl((B[i]-(Y[i+1]-y))/H);if(k===Z[i])continue;Z[i]=k;var e=mix(k),c=P[i].firstElementChild;
-  if(i)c.style.transform=k?'translate3d(0,'+(-e*H*.11).toFixed(2)+'px,0)':'';c.style.opacity=k?(1-e*.32).toFixed(3):'';S[i].style.opacity=cl(k*2.4).toFixed(3)}
+function show(y){var lift=0;for(var i=0;i<1;i++){var k=cl((B[i]-(Y[i+1]-y))/H);if(k===Z[i])continue;Z[i]=k;var e=mix(k),c=P[i].firstElementChild;
+  c.style.opacity=k?(1-e*.32).toFixed(3):'';S[i].style.opacity=cl(k*2.4).toFixed(3)}
  lift=mix(Z[0]||0)*H*.075;fly(y,bar(y),lift);deep(y)}
 /* depth. things that are close move more than the page, things that are far move less. every number is a share of the screen or
    of the picture, so it stays in proportion. on phones it is a little calmer. positions are measured in size(), not here */
-var G=1,HL=[],W=[],SH=null,E=[],on=!still;
+var G=1,HL=[],W=[],SH=null;
 function put(o,x,y){var v=(x?x.toFixed(1)+'px ':'0 ')+y.toFixed(2)+'px';if(o.v!==v){o.v=v;o.e.style.translate=v}}
 function off(e,to){var y=0;while(e&&e!=to){y+=e.offsetTop;e=e.offsetParent}return y}
 function depth(){var $=function(q){return document.querySelector(q)},all=function(q){return[].slice.call(document.querySelectorAll(q))};G=innerWidth<=760?.7:1;
  HL=[['.op .l1',-.19],['.op .l3',-.125],['.op .ro',-.075],['.op .in',-.04]].map(function(a){return{e:$(a[0]),n:a[1]}});SH={e:$('.s-work .sh')};
- W=all('.s-work .it').map(function(it,i){var t=it.querySelector('.tl');return{it:{e:it},right:i%2,y:off(t,P[1]),h:t.offsetHeight,im:[].slice.call(t.querySelectorAll('img')).filter(function(m){return m.classList.contains('ik')||m.parentNode==t&&!m.classList.contains('lo')}).map(function(m){return{e:m}}),up:[].slice.call(t.querySelectorAll('.tg,.lo,.st3')).map(function(m){return{e:m,n:m.classList.contains('tg')?.075:.045}})}});
- E=[['.s-end .gt',-.05],['.s-end .gd canvas',.075]].map(function(a){return{e:$(a[0]),n:a[1]}})}
+ W=all('.s-work .it').map(function(it,i){var t=it.querySelector('.tl');return{it:{e:it},right:i%2,y:off(t,P[1]),h:t.offsetHeight,im:[].slice.call(t.querySelectorAll('img')).filter(function(m){return m.classList.contains('ik')||m.parentNode==t&&!m.classList.contains('lo')}).map(function(m){return{e:m}}),up:[].slice.call(t.querySelectorAll('.tg,.lo,.st3')).map(function(m){return{e:m,n:m.classList.contains('tg')?.075:.045}})}});}
 function deep(y){var i,k=mix(cl((B[0]-(Y[1]-y))/H));HL.forEach(function(o){put(o,0,o.n*H*k)});
  var a=cl((Y[1]-y)/H);put(SH,0,-a*H*.045*G);
- var held=Math.min(y,Y[1]+Math.max(0,P[1].H-H));W.forEach(function(o){var p=(Y[1]+o.y+o.h/2-held-H/2)/H;if(p>1.35||p<-1.35)return;p=p>1?1:p<-1?-1:p;
-  o.im.forEach(function(m){put(m,0,-p*o.h*.06)});o.up.forEach(function(m){put(m,0,p*o.h*m.n*G)});put(o.it,0,o.right&&p>0?p*H*.075*G:0)});
- var q=cl((Y[P.length-1]-y)/H);E.forEach(function(o){put(o,0,o.n*H*q*G)})}
+ W.forEach(function(o){var p=(Y[1]+o.y+o.h/2-y-H/2)/H;if(p>1.35||p<-1.35)return;p=p>1?1:p<-1?-1:p;
+  o.im.forEach(function(m){put(m,0,-p*o.h*.06)});o.up.forEach(function(m){put(m,0,p*o.h*m.n*G)});put(o.it,0,o.right&&p>0?p*H*.075*G:0)});}
 /* follow the scroll, a breath behind */
+/* the opening is put away once it is covered, so it never shows behind the garden. the garden starts to grow when it is uncovered:
+   1 is enough of the flowers, 2 is the whole page up to the menu */
+var EN=P.length-1,cvb=0,ub=-1;
+function under(y){var e=Y[EN]-y,u=e<100?2:e<cvb?1:0,v=y>=Y[1]?'hidden':'';if(P[0].style.visibility!=v)P[0].style.visibility=v;if(u!==ub){ub=u;window.UNCOVERED=u;if(window.GATE)GATE()}}
 function step(t){raf=0;var d=Math.min(50,t-last)||16;last=t;
  if(trip){var u=Math.min(1,(t-trip.t)/trip.d),e=u<.5?8*u*u*u*u:1-Math.pow(-2*u+2,4)/2;scrollTo(0,trip.a+(trip.b-trip.a)*(e*.6+mix(u)*.4));if(u==1)trip=null}
- var y=scrollY;where(y);sy+=(y-sy)*(1-Math.exp(-d/95));if(Math.abs(y-sy)<.12)sy=y;show(sy);if(sy!=y||trip)raf=requestAnimationFrame(step);else window.SCROLLING=0}
+ var y=scrollY;where(y);under(y);sy+=(y-sy)*(1-Math.exp(-d/95));if(Math.abs(y-sy)<.12)sy=y;show(sy);if(sy!=y||trip)raf=requestAnimationFrame(step);else window.SCROLLING=0}
 function ask(){window.SCROLLING=1;if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
-function size(){H=R.clientHeight;var y=0;P.forEach(function(p,i){var h=p.offsetHeight;p.H=h;Y[i]=y;B[i]=Math.min(H,h);y+=h;if(!still&&i<P.length-1)p.style.top=Math.min(0,H-h)+'px'});Z=[];cur=-1;nn=-1;shown=-1;
+function size(){H=R.clientHeight;var y=0;P.forEach(function(p,i){var h=p.offsetHeight;p.H=h;Y[i]=y;B[i]=Math.min(H,h);y+=h;if(!still&&!i)p.style.top=Math.min(0,H-h)+'px';if(!still&&i==P.length-1)p.style.bottom=Math.min(0,H-h)+'px'});if(!still){var gc=P[EN].querySelector('.gd canvas');cvb=Math.max(0,H-P[EN].H)+off(gc,P[EN])+gc.offsetHeight*.7;ub=-1;under(scrollY)}Z=[];cur=-1;nn=-1;shown=-1;
  if(!still){depth();var rt=hf.closest('.ro'),q=rt.style.translate;rt.style.translate='none';hd.style.setProperty('--n',1);var a=hf.getBoundingClientRect(),p0=P[0].getBoundingClientRect(),b=sv.getBoundingClientRect();
   fl={x:a.left+a.width/2,y:a.top-p0.top+a.height/2,tx:b.left+15.2,ty:b.top+9,o:hf.offsetWidth,bend:Math.min(60,innerWidth*.06)};rt.style.translate=q;fw.style.width=fw.style.height=fl.o+'px'}
  sy=scrollY;where(sy);if(still)bar(sy);else show(sy)}
 function go(y){y=Math.max(0,Math.min(R.scrollHeight-H,y));if(still){scrollTo(0,y);return}var a=scrollY;if(Math.abs(y-a)<2)return;trip={a:a,b:y,t:performance.now(),d:Math.min(1700,850+Math.abs(y-a)*.3)};ask()}
 ['wheel','touchstart','keydown','pointerdown'].forEach(function(n){addEventListener(n,function(){trip=null},{passive:true})});
 A.forEach(function(a,i){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var t=document.querySelector(a.getAttribute('href'));go(Y[home[i]]+(t.id=='contact'?t.offsetTop:0));t.setAttribute('tabindex','-1');t.focus({preventScroll:true})})});
-if(!still){R.classList.add('pg');P.forEach(function(p,i){if(!i)return;var s=document.createElement('i');s.className='sh0';s.setAttribute('aria-hidden','true');p.appendChild(s);S[i-1]=s});
+if(!still){R.classList.add('pg');['sh0','sh0 dn'].forEach(function(c,i){var s=document.createElement('i');s.className=c;s.setAttribute('aria-hidden','true');P[1].appendChild(s);if(!i)S[0]=s});
 /* keyboard: never leave the focused link under the next page */
-document.addEventListener('focusin',function(e){if(e.target.tabIndex<0)return;P.forEach(function(p,i){var n=P[i+1];if(!n||!p.contains(e.target))return;var d=n.getBoundingClientRect().top-e.target.getBoundingClientRect().bottom-24;if(d<0)scrollBy(0,d/.84)})})}
+document.addEventListener('focusin',function(e){if(e.target.tabIndex<0)return;var b=e.target.getBoundingClientRect(),d;if(P[0].contains(e.target)){d=P[1].getBoundingClientRect().top-b.bottom-24;if(d<0)scrollBy(0,d)}else if(P[EN].contains(e.target)&&Y[EN]-scrollY>b.top-24)scrollTo(0,R.scrollHeight)})}
 addEventListener('scroll',still?function(){where(scrollY);bar(scrollY)}:ask,{passive:true});addEventListener('resize',size);if(document.fonts)document.fonts.ready.then(size);if(window.ResizeObserver){var o=new ResizeObserver(size);P.forEach(function(p){o.observe(p)})}
 size();
 /* unpack the work pictures before they are needed, not in the middle of a scroll */
