@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing AI search for a global sports streamer — Yeshwanth Kothula</title>
+  <meta name="description" content="AI search that lets DAZN fans ask in their own words, now the default search in the app and on mobile web.">
+  <meta name="theme-color" content="#111110">
+  <meta property="og:title" content="Designing AI search for a global sports streamer — Yeshwanth Kothula">
+  <meta property="og:description" content="AI search that lets DAZN fans ask in their own words, now the default search in the app and on mobile web.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://portfolio.yeshwanth-kothula.workers.dev/assets/img/share/dazn.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../site/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/css/site.css?v=e3c477a410">
+<meta name="robots" content="noindex"><style>.nv *,.cf,.cf *{box-sizing:border-box}.nv,.nv *,.cf *{margin:0;padding:0;list-style:none}@font-face{font-family:NvI;src:url(../home/v/ink-text-light.woff2) format('woff2');font-display:swap}@font-face{font-family:NvP;font-style:italic;font-weight:500;src:url(../home/v/playfair-500-italic.woff2) format('woff2');font-display:swap}
+.nv{--n:0;position:fixed;z-index:60;height:44px;display:flex;justify-content:center;align-items:center;top:calc(12px*var(--n));left:calc(max(24px,50% - 320px)*var(--n));right:calc(max(24px,50% - 320px)*var(--n));background:color-mix(in srgb,#FFF calc(100%*var(--n)),#F0F0F0);box-shadow:0 1px 2px rgba(20,20,60,calc(.14*var(--n))),0 14px 34px -12px rgba(20,20,60,calc(.26*var(--n)))}
+.nv nav{position:relative;display:flex;align-items:center;gap:calc(34px + 30px*var(--n))}
+.nv a,.cn a,.ce{font:400 15px/24px NvI,Georgia,serif;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:#2E2C40;-webkit-text-stroke:.32px currentColor;white-space:nowrap}
+@media(hover:hover){.nv nav a:not(.nf):hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.nv a.cu:hover{text-decoration:none!important}}
+.nv :focus-visible,.cf :focus-visible{outline:2px solid #1B18D6;outline-offset:5px}
+.nl{position:absolute;bottom:1px;left:0;width:0;height:1px;background:#2E2C40;transition:left .45s cubic-bezier(.3,.8,.2,1),width .45s cubic-bezier(.3,.8,.2,1)}
+.nv .nf{display:block;position:relative;width:30px;height:27px}.nf svg{position:absolute;left:0;bottom:-8.5px;width:30px;height:36px;overflow:visible;clip-path:inset(-6px -6px 0)}.nf path{fill:none;stroke:#1E3AA6;stroke-width:1.5;stroke-linecap:round}.nf g{transform-box:view-box}
+.nf .p1{transform-origin:14px 36px;animation:nw1 8s ease-in-out infinite}.nf .p2{transform-origin:14.5px 24px;animation:nw2 8s ease-in-out infinite}.nf .p3{transform-origin:15.2px 9px;animation:nw3 9.4s ease-in-out infinite}.nf .pl{transform-origin:14px 35.2px;animation:nw4 5.6s ease-in-out infinite}
+@keyframes nw1{25%{transform:rotate(5deg)}75%{transform:rotate(-4deg)}}@keyframes nw2{25%{transform:rotate(8deg)}75%{transform:rotate(-6deg)}}@keyframes nw3{25%{transform:rotate(11deg)}75%{transform:rotate(-9deg)}}@keyframes nw4{25%{transform:rotate(3deg)}75%{transform:rotate(-5deg)}}
+.cf{width:min(1200px,100% - 96px);margin:0 auto;padding:0 0 32px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;scroll-margin-top:80px}.cf:focus{outline:0}
+.cg{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.cg a,.cg button{font:italic 500 clamp(30px,3.3vw,46px)/1.15 NvP,PF,Georgia,serif;letter-spacing:-.025em;color:#66647A;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em;text-decoration-color:rgba(102,100,122,.35);transition:color .2s,text-decoration-color .2s}.cg a:hover,.cg button:hover{color:#1B18D6;text-decoration-color:#1B18D6}
+.cn{display:flex;flex-direction:column;gap:3px}.cn a{line-height:27px;color:#4A485C}.cn a:hover{color:#1B18D6;text-decoration:underline;text-underline-offset:4px}.ce{justify-self:end;color:#66647A}
+@media(max-width:760px){.nv{top:calc(10px*var(--n));left:calc(max(10px,50% - 240px)*var(--n));right:calc(max(10px,50% - 240px)*var(--n))}.nv nav{gap:18px}.nv a,.cn a{font-size:13.5px;letter-spacing:.05em}.cf{width:calc(100% - 40px);grid-template-columns:1fr;gap:30px;padding-bottom:24px}.cg{gap:14px}.cg a,.cg button{font-size:34px}.cn{flex-direction:row;gap:18px}.ce{justify-self:start;margin-top:-14px;font-size:13px;letter-spacing:.05em}}
+@media(max-width:350px){.nv nav{gap:13px}.nv a{font-size:12px;letter-spacing:.03em}.cn{gap:13px}.cn a{font-size:12.5px;letter-spacing:.03em}}
+@media(prefers-reduced-motion:reduce){.nf g{animation:none!important}.nl{transition:none}}
+@media print{.nv{display:none}}
+.nv{height:calc(84px - 30px*var(--n));top:calc(16px*var(--n))}.nf svg{bottom:-13.5px}@media(max-width:760px){.nv{height:calc(68px - 18px*var(--n));top:calc(12px*var(--n))}.nf svg{bottom:-11.5px}}.dk.nv{background:color-mix(in srgb,#FFF calc(100%*var(--n)),transparent);border:0;-webkit-backdrop-filter:none;backdrop-filter:none}.dk.nv a{color:color-mix(in srgb,#2E2C40 calc(100%*var(--n)),#F4F2EA)}.dk .nl{background:color-mix(in srgb,#2E2C40 calc(100%*var(--n)),#F4F2EA)}.dk .nf path{stroke:color-mix(in srgb,#1E3AA6 calc(100%*var(--n)),#8FA2FF)}.dk .nf :focus-visible,.dk.nv :focus-visible{outline-color:#8FA2FF}
+.dk.cf a,.dk.cf button{color:#D9D6CB;text-decoration-color:rgba(217,214,203,.4)}.dk.cf a:hover,.dk.cf button:hover{color:#FFF;text-decoration-color:#FFF}.dk .ce{color:#A5A297}.dk.cf :focus-visible{outline-color:#8FA2FF}</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nv dk"><nav aria-label="Main"><a class="nf" href="../home/" aria-label="Home"><svg viewBox="0 0 30 36" aria-hidden="true"><g class="p1"><path d="M14 37C14.3 32 14.2 28 14.5 23.5"/><g class="p2"><path d="M14.5 24C14.7 19 15 14 15.2 9.5"/><g class="p3"><image href="../home/v/bloom.webp" x="6.2" y="0" width="18" height="18"/></g></g></g><g class="pl"><image href="../home/v/leaf.webp" x="14" y="33" width="12.5" height="4.1" transform="rotate(-27 14 35.2)"/></g></svg></a><a class="cu" href="../home/#work">Work</a><a href="../about/">About</a><a href="../moments/">Moments</a><i class="nl" aria-hidden="true"></i></nav></header>
+
+<main id="main" class="case is-open" data-case="dazn" data-plain data-cursor-native>
+  <header class="case__head wrap case__head--pre">
+    
+    <h1 class="serif">Designing AI search for a global sports streamer</h1>
+    <p class="case__meta">DAZN · AI search · Mobile app &amp; mobile web · Product design</p>
+  </header>
+  <div class="case__body wrap">
+<section class="cx cx-hero cs-head">
+  <div class="cx__in">
+    <p class="cs-meta"><span>DAZN</span><span>AI search</span><span>Product design</span><span>2024–26</span></p>
+    <h1 class="serif">Stop searching.<br>Start asking.</h1>
+    <p class="cs-intro">DAZN’s first search only matched exact names. AI search lets fans ask in their own words and get something they can act on. It’s now the default search across the app and mobile web. I was part of the team that came up with how it should work.</p>
+    <div class="cx-ask" data-typer='["Next PSG match?","Did I miss anything in the Liverpool match?","Can I watch the Knicks game here?","What’s on right now in tennis?","How do I cancel my subscription?"]' aria-hidden="true">
+      <span class="cx-ask__ring"></span><span class="cx-ask__icon"></span><span class="cx-ask__txt"></span><span class="cx-ask__caret"></span>
+    </div>
+    <dl class="cs-facts">
+      <div><dt>My part</dt><dd>Product designer. Ideas for how it should work, with the team</dd></div>
+      <div><dt>Team</dt><dd>Product, design, engineering, analytics</dd></div>
+      <div><dt>Platforms</dt><dd>Mobile app and mobile web</dd></div>
+      <div><dt>Shipped as</dt><dd>Default search, Standard as a tab</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="cs-part"><div class="cx__in"><span>Part One</span><span>What we did</span><p class="cs-part__lede">Try the experience first, then the answers it gives and the moments where it has to say no.</p><nav class="cs-toc" aria-label="Part One sections"><a href="#try"><span class="n">01</span>The experience</a><a href="#answers"><span class="n">02</span>Answers</a><a href="#edge-cases"><span class="n">03</span>Edge cases</a></nav></div></div>
+
+<div id="try" class="cx cx-try">
+  <div class="cx__in cx-chap"><div class="cs-sh"><span class="label">01 — The experience</span><h2 class="serif">Try it before you read it.</h2></div><p class="cx-lede cs-lede">Scroll to move through the flow, or tap the phone to take over.</p></div>
+  <section class="sx" aria-label="Interactive prototype" data-proto="{&quot;screens&quot;: [{&quot;id&quot;: &quot;home&quot;, &quot;img&quot;: &quot;../site/cases/dazn/749327249fc87013.webp&quot;, &quot;alt&quot;: &quot;DAZN home with a live Germany vs. Slovakia match&quot;, &quot;tip&quot;: &quot;Home stays as fans know it. After 1.5 seconds \u2014 on the first visit only \u2014 the search icon opens up.&quot;, &quot;fx&quot;: [{&quot;type&quot;: &quot;ring&quot;, &quot;box&quot;: [236, 47, 40, 40], &quot;r&quot;: 20, &quot;loop&quot;: 2.4}, {&quot;type&quot;: &quot;clock&quot;, &quot;box&quot;: [192.6, 341.4, 32.4, 15.4], &quot;start&quot;: &quot;17:32&quot;}], &quot;auto&quot;: {&quot;to&quot;: &quot;pillB&quot;, &quot;ms&quot;: 1500, &quot;tr&quot;: &quot;fade&quot;}, &quot;hot&quot;: [{&quot;box&quot;: [228, 40, 56, 54], &quot;to&quot;: &quot;landing&quot;, &quot;label&quot;: &quot;Open AI search&quot;, &quot;r&quot;: 28}]}, {&quot;id&quot;: &quot;pillB&quot;, &quot;img&quot;: &quot;../site/cases/dazn/3b135accc21033a8.webp&quot;, &quot;alt&quot;: &quot;Search icon expanded into an \u2018AI search is here\u2019 pill&quot;, &quot;tip&quot;: &quot;Once, the icon opens into a pill that introduces the feature.&quot;, &quot;fx&quot;: [{&quot;type&quot;: &quot;ring&quot;, &quot;box&quot;: [65, 47, 212, 42], &quot;r&quot;: 21, &quot;loop&quot;: 2.4, &quot;from&quot;: [236, 47, 40, 40]}], &quot;auto&quot;: {&quot;to&quot;: &quot;pillA&quot;, &quot;ms&quot;: 2800, &quot;tr&quot;: &quot;fade&quot;}, &quot;hot&quot;: [{&quot;box&quot;: [62, 42, 220, 52], &quot;to&quot;: &quot;landing&quot;, &quot;label&quot;: &quot;Open AI search&quot;, &quot;r&quot;: 26, &quot;hint&quot;: true}]}, {&quot;id&quot;: &quot;pillA&quot;, &quot;img&quot;: &quot;../site/cases/dazn/db178bc729892bb3.webp&quot;, &quot;alt&quot;: &quot;Pill settled into an \u2018Ask anything\u2019 prompt&quot;, &quot;tip&quot;: &quot;Then it settles into a standing \u2018Ask anything\u2019 prompt. Tap it.&quot;, &quot;fx&quot;: [{&quot;type&quot;: &quot;ring&quot;, &quot;box&quot;: [65, 47, 212, 42], &quot;r&quot;: 21, &quot;loop&quot;: 2.4}], &quot;hot&quot;: [{&quot;box&quot;: [62, 42, 220, 52], &quot;to&quot;: &quot;landing&quot;, &quot;label&quot;: &quot;Ask anything&quot;, &quot;r&quot;: 26, &quot;hint&quot;: true}]}, {&quot;id&quot;: &quot;landing&quot;, &quot;img&quot;: &quot;../site/cases/dazn/7dd630472c1d41fd.webp&quot;, &quot;alt&quot;: &quot;AI search landing with a greeting and personal suggestions&quot;, &quot;tip&quot;: &quot;A personal greeting and suggestions do the first ask for you. Try the composer, or switch to Standard.&quot;, &quot;fx&quot;: [{&quot;type&quot;: &quot;ring&quot;, &quot;box&quot;: [16, 723.5, 344, 49], &quot;r&quot;: 24.5, &quot;loop&quot;: 2.4}], &quot;hot&quot;: [{&quot;box&quot;: [16, 721, 344, 54], &quot;to&quot;: &quot;kb&quot;, &quot;label&quot;: &quot;Ask anything&quot;, &quot;r&quot;: 27, &quot;hint&quot;: true}, {&quot;box&quot;: [205, 63, 82, 38], &quot;to&quot;: &quot;standard&quot;, &quot;label&quot;: &quot;Switch to Standard search&quot;, &quot;r&quot;: 12}, {&quot;box&quot;: [6, 60, 44, 44], &quot;to&quot;: &quot;pillA&quot;, &quot;label&quot;: &quot;Back&quot;, &quot;r&quot;: 22}, {&quot;box&quot;: [16, 205, 343, 440], &quot;toast&quot;: &quot;This prototype follows one question \u2014 tap \u2018Ask anything\u2019&quot;}]}, {&quot;id&quot;: &quot;kb&quot;, &quot;img&quot;: &quot;../site/cases/dazn/d77f3aac43d30b39.webp&quot;, &quot;alt&quot;: &quot;Composer focused with the keyboard open&quot;, &quot;tip&quot;: &quot;The composer rises with the keyboard. Sport words sit in the suggestion bar.&quot;, &quot;fx&quot;: [{&quot;type&quot;: &quot;type&quot;, &quot;box&quot;: [33, 426, 276, 33], &quot;text&quot;: &quot;Next PSG match?&quot;, &quot;then&quot;: &quot;typed&quot;, &quot;delay&quot;: 700}], &quot;hot&quot;: [{&quot;box&quot;: [0, 490, 375, 300], &quot;to&quot;: &quot;typed&quot;, &quot;label&quot;: &quot;Type the question&quot;}, {&quot;box&quot;: [6, 60, 44, 44], &quot;to&quot;: &quot;landing&quot;, &quot;label&quot;: &quot;Back&quot;, &quot;r&quot;: 22}]}, {&quot;id&quot;: &quot;typed&quot;, &quot;img&quot;: &quot;../site/cases/dazn/f9974d1b6193512d.webp&quot;, &quot;alt&quot;: &quot;Question typed: Next PSG match?&quot;, &quot;tip&quot;: &quot;Send it.&quot;, &quot;hot&quot;: [{&quot;box&quot;: [313, 420, 44, 44], &quot;to&quot;: &quot;thinking&quot;, &quot;label&quot;: &quot;Send&quot;, &quot;r&quot;: 22, &quot;hint&quot;: true, &quot;tr&quot;: &quot;slow&quot;}, {&quot;box&quot;: [6, 60, 44, 44], &quot;to&quot;: &quot;landing&quot;, &quot;label&quot;: &quot;Back&quot;, &quot;r&quot;: 22}]}, {&quot;id&quot;: &quot;thinking&quot;, &quot;img&quot;: &quot;../site/cases/dazn/82ad43c8fd65a87d.webp&quot;, &quot;alt&quot;: &quot;Thinking state with the question in a bubble&quot;, &quot;tip&quot;: &quot;While it thinks, the edge turns slower and the send button becomes stop.&quot;, &quot;fx&quot;: [{&quot;type&quot;: &quot;ring&quot;, &quot;box&quot;: [16, 723.5, 344, 49], &quot;r&quot;: 24.5, &quot;loop&quot;: 3.4}, {&quot;type&quot;: &quot;shimmer&quot;, &quot;box&quot;: [15, 207, 100, 28], &quot;text&quot;: &quot;Thinking\u2026&quot;}], &quot;auto&quot;: {&quot;to&quot;: &quot;result&quot;, &quot;ms&quot;: 2000, &quot;tr&quot;: &quot;reveal&quot;}, &quot;hot&quot;: [{&quot;box&quot;: [318, 731, 34, 34], &quot;to&quot;: &quot;typed&quot;, &quot;label&quot;: &quot;Stop&quot;, &quot;r&quot;: 17}]}, {&quot;id&quot;: &quot;result&quot;, &quot;img&quot;: &quot;../site/cases/dazn/826b6fcabe539f5e.webp&quot;, &quot;alt&quot;: &quot;Answer: next matches for Paris Saint-Germain with a match card&quot;, &quot;tip&quot;: &quot;The answer is something you can act on: open the match, set a reminder, or rate it.&quot;, &quot;hot&quot;: [{&quot;box&quot;: [16, 257, 246, 225], &quot;to&quot;: &quot;replay&quot;, &quot;label&quot;: &quot;Open Paris Saint-Germain vs. Liverpool&quot;, &quot;r&quot;: 14, &quot;hint&quot;: true, &quot;tr&quot;: &quot;up&quot;}, {&quot;box&quot;: [263, 448, 34, 34], &quot;toast&quot;: &quot;Reminder set for 1 Dec&quot;, &quot;label&quot;: &quot;Set a reminder&quot;, &quot;r&quot;: 12}, {&quot;box&quot;: [214, 522, 30, 32], &quot;toast&quot;: &quot;Thanks for your feedback&quot;, &quot;label&quot;: &quot;Helpful&quot;, &quot;r&quot;: 10}, {&quot;box&quot;: [246, 522, 30, 32], &quot;toast&quot;: &quot;Thanks \u2014 we\u2019ll use that to improve&quot;, &quot;label&quot;: &quot;Not helpful&quot;, &quot;r&quot;: 10}, {&quot;box&quot;: [16, 721, 344, 54], &quot;to&quot;: &quot;kb&quot;, &quot;label&quot;: &quot;Ask a follow-up&quot;, &quot;r&quot;: 27}, {&quot;box&quot;: [6, 60, 44, 44], &quot;to&quot;: &quot;landing&quot;, &quot;label&quot;: &quot;Back&quot;, &quot;r&quot;: 22}]}, {&quot;id&quot;: &quot;replay&quot;, &quot;img&quot;: &quot;../site/cases/dazn/c3d0faa4702dbaec.webp&quot;, &quot;alt&quot;: &quot;Sheet: choose full event replay, highlights or extended highlights&quot;, &quot;tip&quot;: &quot;A finished match asks what you want: the full replay, highlights or extended highlights.&quot;, &quot;hot&quot;: [{&quot;box&quot;: [0, 0, 375, 300], &quot;to&quot;: &quot;result&quot;, &quot;label&quot;: &quot;Close&quot;, &quot;tr&quot;: &quot;down&quot;}, {&quot;box&quot;: [16, 604, 343, 48], &quot;toast&quot;: &quot;Full replay would start here&quot;, &quot;label&quot;: &quot;Full event replay&quot;, &quot;r&quot;: 12}, {&quot;box&quot;: [16, 664, 343, 48], &quot;toast&quot;: &quot;Highlights would start here&quot;, &quot;label&quot;: &quot;Highlights&quot;, &quot;r&quot;: 12}, {&quot;box&quot;: [16, 724, 343, 48], &quot;toast&quot;: &quot;Extended highlights would start here&quot;, &quot;label&quot;: &quot;Extended highlights&quot;, &quot;r&quot;: 12}]}, {&quot;id&quot;: &quot;standard&quot;, &quot;img&quot;: &quot;../site/cases/dazn/842ff4d0785bac90.webp&quot;, &quot;alt&quot;: &quot;Standard search with recent searches&quot;, &quot;tip&quot;: &quot;Standard search is one tap away, and whatever you typed carries over between the two modes.&quot;, &quot;hot&quot;: [{&quot;box&quot;: [90, 63, 115, 38], &quot;to&quot;: &quot;landing&quot;, &quot;label&quot;: &quot;Switch to AI mode&quot;, &quot;r&quot;: 12, &quot;hint&quot;: true}, {&quot;box&quot;: [6, 60, 44, 44], &quot;to&quot;: &quot;pillA&quot;, &quot;label&quot;: &quot;Back&quot;, &quot;r&quot;: 22}]}, {&quot;id&quot;: &quot;region&quot;, &quot;img&quot;: &quot;../site/cases/dazn/343eeade9e65f567.webp&quot;, &quot;alt&quot;: &quot;Not available in your region, with similar content offered&quot;, &quot;hot&quot;: [{&quot;box&quot;: [6, 60, 44, 44], &quot;to&quot;: &quot;landing&quot;, &quot;label&quot;: &quot;Back&quot;, &quot;r&quot;: 22}]}], &quot;start&quot;: &quot;home&quot;, &quot;steps&quot;: [], &quot;chapters&quot;: [&quot;home&quot;, &quot;pillA&quot;, &quot;landing&quot;, &quot;kb&quot;, &quot;result&quot;, &quot;replay&quot;, &quot;standard&quot;, &quot;region&quot;]}"><div class="sx__sticky"><div class="sx__stage"><div class="proto__phone"><div class="proto__screen"></div></div><div class="sx__texts"><div class="sx__t sx__t--l" data-i="0"><span class="label">01 · Entry</span><h2 class="serif">A quiet front door.</h2><p>The live match keeps the screen. Only the search icon wakes up.</p></div><div class="sx__t sx__t--r" data-i="1"><span class="label">02 · Intro</span><h2 class="serif">Opens once. Then settles.</h2><p>1.5 seconds in, on the first visit only — then it stays as “Ask anything”.</p></div><div class="sx__t sx__t--l" data-i="2"><span class="label">03 · Landing</span><h2 class="serif">Ask. Don’t search.</h2><p>A greeting and suggestions do the first ask for you.</p></div><div class="sx__t sx__t--r" data-i="3"><span class="label">04 · Compose</span><h2 class="serif">In your own words.</h2><p>No exact names needed. Sport words wait in the keyboard bar.</p></div><div class="sx__t sx__t--l" data-i="4"><span class="label">05 · Answer</span><h2 class="serif">Answers, not lists.</h2><p>Tiles to play, follow or rate — the moment you ask.</p></div><div class="sx__t sx__t--r" data-i="5"><span class="label">06 · Watch</span><h2 class="serif">Straight to the good bit.</h2><p>Full replay, highlights or extended. One tap.</p></div><div class="sx__t sx__t--l" data-i="6"><span class="label">07 · Standard</span><h2 class="serif">Keywords? Still here.</h2><p>Standard search is one tab away. Your words carry across.</p></div><div class="sx__t sx__t--r" data-i="7"><span class="label">08 · Edge cases</span><h2 class="serif">Honest when it can’t.</h2><p>Not in your region? It says so — and finds what you can watch.</p></div></div><div class="sx__dots"><button type="button" class="sx__dot" data-go="0" aria-label="A quiet front door."></button><button type="button" class="sx__dot" data-go="1" aria-label="Opens once. Then settles."></button><button type="button" class="sx__dot" data-go="2" aria-label="Ask. Don’t search."></button><button type="button" class="sx__dot" data-go="3" aria-label="In your own words."></button><button type="button" class="sx__dot" data-go="4" aria-label="Answers, not lists."></button><button type="button" class="sx__dot" data-go="5" aria-label="Straight to the good bit."></button><button type="button" class="sx__dot" data-go="6" aria-label="Keywords? Still here."></button><button type="button" class="sx__dot" data-go="7" aria-label="Honest when it can’t."></button></div></div></div><div class="sx__steps" aria-hidden="true"><div class="sx__step"></div><div class="sx__step"></div><div class="sx__step"></div><div class="sx__step"></div><div class="sx__step"></div><div class="sx__step"></div><div class="sx__step"></div><div class="sx__step"></div></div></section>
+</div>
+
+<section id="answers" class="cx cx-fan">
+  <div class="cx__in">
+    <div class="cs-sh"><span class="label">02 — Answers</span><h2 class="serif">Every answer ends in an action.</h2></div>
+    <p class="cx-lede cs-lede">Four kinds of action, one per tab. Pick one to see the answer that does it.</p>
+    <div class="cs-tabs cs-act" data-tabs>
+      <div class="cs-seg" role="tablist" aria-label="Answer actions">
+        <button type="button" role="tab" data-k="play" aria-selected="true">Play</button>
+        <button type="button" role="tab" data-k="learn">Learn</button>
+        <button type="button" role="tab" data-k="fix">Fix</button>
+        <button type="button" role="tab" data-k="rate">Rate</button>
+      </div>
+      <div class="cs-act__desc">
+        <p data-for="play">Content questions come back as the app’s own tiles. One tap plays, follows or sets a reminder.</p>
+        <p data-for="learn">Information questions get the answer first: a short summary and the key facts, then the full table or the clip.</p>
+        <p data-for="fix">Help questions get steps that adapt to your plan, and a hand-off to a person when that isn’t enough.</p>
+        <p data-for="rate">Every answer ends with like or dislike, so quality is tracked per answer type, not as one average.</p>
+      </div>
+      <div class="cx-fan__row" data-fan aria-label="Answer templates">
+        <figure class="cx-fan__side" data-for="learn rate"><div class="cx-phone cx-phone--fit"><img data-enc="../site/cases/dazn/35da2b4df9358697.webp" alt="Information answer: Premier League standings" width="375" height="812" loading="lazy"></div><figcaption>Learn · Information</figcaption></figure>
+        <figure class="cx-fan__mid" data-for="play rate"><div class="cx-phone"><img data-enc="../site/cases/dazn/826b6fcabe539f5e.webp" alt="Content answer: next PSG matches as tiles" width="375" height="812" loading="lazy"></div><figcaption>Play · Content</figcaption></figure>
+        <figure class="cx-fan__side" data-for="fix rate"><div class="cx-phone"><img data-enc="../site/cases/dazn/164a5746796edf06.webp" alt="Help answer: cancelling a subscription" width="375" height="812" loading="lazy"></div><figcaption>Fix · Help</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="edge-cases" class="cx cx-edge">
+  <div class="cx__in">
+    <div class="cs-sh"><span class="label">03 — Edge cases</span><h2 class="serif">Honest when it can’t.</h2></div>
+    <p class="cx-lede cs-lede">An edge case here is any moment where the honest answer is “no” or “not yet”. Each one was designed to end in a next step. Pick one.</p>
+    <div class="cs-tabs cs-ex" data-tabs>
+      <div class="cs-ex__list" role="tablist" aria-label="Edge cases"><button type="button" role="tab" data-k="plan" aria-selected="true"><span class="n">01</span>Not in your plan</button><button type="button" role="tab" data-k="upgrade"><span class="n">02</span>Upgrade</button><button type="button" role="tab" data-k="signup"><span class="n">03</span>Signed out</button><button type="button" role="tab" data-k="region"><span class="n">04</span>Not in your region</button><button type="button" role="tab" data-k="live"><span class="n">05</span>Live right now</button><button type="button" role="tab" data-k="support"><span class="n">06</span>Needs a person</button></div>
+      <div class="cs-ex__stage"><div class="cs-ex__panel" data-for="plan"><div class="cx-phone"><img data-enc="../site/cases/dazn/85b51d4b8d6d1b13.webp" alt="Not in your plan" width="375" height="812" loading="lazy"></div><dl><div><dt>The moment</dt><dd>The fan asks for something their plan doesn’t include.</dd></div><div><dt>What the answer does</dt><dd>A lock on the tile and a plain reason in the answer, with the way to get it.</dd></div></dl></div><div class="cs-ex__panel" data-for="upgrade"><div class="cx-phone"><img data-enc="../site/cases/dazn/46c2644f4ae6a47e.webp" alt="Upgrade" width="375" height="812" loading="lazy"></div><dl><div><dt>The moment</dt><dd>The fan decides to upgrade from the answer.</dd></div><div><dt>What the answer does</dt><dd>The upgrade sheet opens over the chat, and brings them right back to it when they’re done.</dd></div></dl></div><div class="cs-ex__panel" data-for="signup"><div class="cx-phone"><img data-enc="../site/cases/dazn/1f2fa762cee4319a.webp" alt="Signed out" width="375" height="812" loading="lazy"></div><dl><div><dt>The moment</dt><dd>A visitor without an account asks a question.</dd></div><div><dt>What the answer does</dt><dd>AI search still answers. Playing needs a free account, so the answer offers sign-up instead of a dead end.</dd></div></dl></div><div class="cs-ex__panel" data-for="region"><div class="cx-phone"><img data-enc="../site/cases/dazn/343eeade9e65f567.webp" alt="Not in your region" width="375" height="812" loading="lazy"></div><dl><div><dt>The moment</dt><dd>The content isn’t available where the fan is.</dd></div><div><dt>What the answer does</dt><dd>Said plainly, with similar content they can watch right now.</dd></div></dl></div><div class="cs-ex__panel" data-for="live"><div class="cx-phone"><img data-enc="../site/cases/dazn/97e2227086b77e9e.webp" alt="Live right now" width="375" height="812" loading="lazy"></div><dl><div><dt>The moment</dt><dd>The match the fan asked about is already on.</dd></div><div><dt>What the answer does</dt><dd>Two clear choices: join live, or watch from the start.</dd></div></dl></div><div class="cs-ex__panel" data-for="support"><div class="cx-phone"><img data-enc="../site/cases/dazn/c804acc8eabcfddf.webp" alt="Needs a person" width="375" height="812" loading="lazy"></div><dl><div><dt>The moment</dt><dd>A help answer isn’t enough.</dd></div><div><dt>What the answer does</dt><dd>A hand-off to the support chat, so the question doesn’t end in a loop.</dd></div></dl></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cs-part"><div class="cx__in"><span>Part Two</span><span>Why we did it</span><p class="cs-part__lede">The problem, why there are two modes, and the calls that shaped it.</p><nav class="cs-toc" aria-label="Part Two sections"><a href="#problem"><span class="n">04</span>The problem</a><a href="#modes"><span class="n">05</span>Two modes</a><a href="#decisions"><span class="n">06</span>Decisions</a></nav></div></div>
+
+<section id="problem" class="cx cx-ctx">
+  <div class="cx__in cx-ctx__in">
+    <div class="cs-sh"><span class="label">04 — The problem</span><h2 class="serif">Fans don’t think in keywords.</h2></div>
+    <div class="cx-ctx__copy">
+      <p>DAZN’s first search needed the exact team or event name, then returned a list to dig through. As the catalogue grew, that stopped scaling.</p>
+      <p>AI mode understands the question and answers with something you can act on — with keyword search kept one tap away.</p>
+    </div>
+  </div>
+</section>
+
+<section id="modes" class="cx cx-modes">
+  <div class="cx__in">
+    <div class="cs-sh"><span class="label">05 — Why two modes</span><h2 class="serif">AI for questions.<br>Standard for names.</h2></div>
+    <p class="cx-lede cs-lede">Most fans ask in plain language; some know exactly what they want. Both modes sit side by side and share the same question. Switch between them.</p>
+    <div class="cs-tabs cs-mode" data-tabs>
+      <div class="cs-seg" role="tablist" aria-label="Search modes">
+        <button type="button" role="tab" data-k="ai" aria-selected="true">AI mode <small>default</small></button>
+        <button type="button" role="tab" data-k="std">Standard</button>
+      </div>
+      <div class="cs-mode__panel" data-for="ai">
+        <div class="cx-phone"><img data-enc="../site/cases/dazn/7dd630472c1d41fd.webp" alt="AI mode landing" width="375" height="812" loading="lazy"></div>
+        <div class="cs-mode__body">
+          <h3 class="serif">Ask anything.</h3>
+          <dl>
+            <div><dt>Best for</dt><dd>Questions: “what did I miss?”, “can I watch this here?”, “Messi’s goals in his latest match”.</dd></div>
+            <div><dt>How it answers</dt><dd>Understands intent and context, then answers with structure: tiles to play, a summary with the key facts, or help steps.</dd></div>
+            <div><dt>Why it’s the default</dt><dd><ul><li>Keyword search fails the moment a fan doesn’t know the exact name.</li><li>Help questions found nothing in content search; AI answers them in place.</li></ul></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="cs-mode__panel" data-for="std">
+        <div class="cx-phone"><img data-enc="../site/cases/dazn/842ff4d0785bac90.webp" alt="Standard search" width="375" height="812" loading="lazy"></div>
+        <div class="cs-mode__body">
+          <h3 class="serif">Type a name.</h3>
+          <dl>
+            <div><dt>Best for</dt><dd>Fans who know exactly what they want: a team, a league, an event.</dd></div>
+            <div><dt>How it answers</dt><dd>Exact and keyword matching: the familiar search, fast and predictable, with recent searches.</dd></div>
+            <div><dt>Why it stays</dt><dd><ul><li>When you know the name, typing it is still the fastest path.</li><li>AI is new and labelled BETA; a familiar fallback keeps trust.</li></ul></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-q">
+      <span class="label">Same question, two modes</span>
+      <div class="cs-tabs" data-tabs>
+        <div class="cs-chips" role="tablist" aria-label="Example questions">
+          <button type="button" role="tab" data-k="q1" aria-selected="true">Next PSG match?</button>
+          <button type="button" role="tab" data-k="q2">Messi goals, latest match</button>
+          <button type="button" role="tab" data-k="q3">Premier League standings</button>
+          <button type="button" role="tab" data-k="q4">How do I cancel?</button>
+          <button type="button" role="tab" data-k="q5">Can I watch the Knicks here?</button>
+        </div>
+        <div class="cs-q__grid">
+          <div class="cs-q__col cs-q__col--ai"><span class="k">AI mode</span>
+            <p data-for="q1">The next PSG matches as tiles, each ready to play, follow or set a reminder.</p>
+            <p data-for="q2">Straight to the goal clips from his latest match, ready to play. No scrolling through a full replay.</p>
+            <p data-for="q3">The answer first: who leads, the top five with points, then the full table.</p>
+            <p data-for="q4">Cancellation steps for your plan, with a hand-off to support if you need it.</p>
+            <p data-for="q5">An honest yes or no, and if it’s no, the next best thing you can watch.</p>
+          </div>
+          <div class="cs-q__col"><span class="k">Standard</span>
+            <p data-for="q1">Everything matching “PSG”: teams, past matches and replays to dig through.</p>
+            <p data-for="q2">Videos matching “Messi”, in a list to search through yourself.</p>
+            <p data-for="q3">Matches and videos named “Premier League”. A table isn’t something keyword search can answer.</p>
+            <p data-for="q4">Keyword search looks through content only, so a help question finds nothing useful.</p>
+            <p data-for="q5">Results for “Knicks”, with no word on whether you can actually watch them.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="decisions" class="cx cx-dec">
+  <div class="cx__in">
+    <div class="cs-sh"><span class="label">06 — Decisions</span><h2 class="serif">Three calls that shaped it.</h2></div>
+    <div class="cs-tabs cs-dec" data-tabs>
+      <div class="cs-seg cs-seg--wide" role="tablist" aria-label="Decisions"><button type="button" role="tab" data-k="d1" aria-selected="true"><span class="n">01</span>AI by default</button><button type="button" role="tab" data-k="d2"><span class="n">02</span>An intro that plays once</button><button type="button" role="tab" data-k="d3"><span class="n">03</span>Reuse the tile</button></div>
+      <div class="cs-dec__panel" data-for="d1"><h3 class="serif">Making a leadership call safe for fans.</h3><dl><div><dt>Options on the table</dt><dd>AI as an opt-in toggle, or AI as the default with Standard as a tab.</dd></div><div><dt>What we went with</dt><dd>Product leadership chose the default. On screen that had to feel safe: a BETA label, Standard one tap away, and the question carried across both.</dd></div><div><dt>The trade-off</dt><dd>Some fans meet AI before they asked for it, so the way back costs one tap and nothing they typed.</dd></div></dl></div><div class="cs-dec__panel" data-for="d2"><h3 class="serif">Discoverable, without fighting the match.</h3><dl><div><dt>Options on the table</dt><dd>No intro (quiet, but undiscovered), an intro every visit (loud, competes with the live match), or once.</dd></div><div><dt>What we went with</dt><dd>It plays once, 1.5 seconds after the first visit, then the home screen belongs to the match again.</dd></div><div><dt>The trade-off</dt><dd>Fans who miss it rely on the search icon itself, which keeps the AI edge as a quiet reminder.</dd></div></dl></div><div class="cs-dec__panel" data-for="d3"><h3 class="serif">Familiar to tap, nothing new to build.</h3><dl><div><dt>Options on the table</dt><dd>A new card designed for AI answers, or the app’s existing tile.</dd></div><div><dt>What we went with</dt><dd>The existing tile. AI answers feel new; what you tap should feel familiar. Playback, deep links and analytics work as everywhere else.</dd></div><div><dt>The trade-off</dt><dd>Less room for AI-specific layouts, so summaries sit above the tiles rather than inside them.</dd></div></dl></div>
+    </div>
+  </div>
+</section>
+
+<div class="cs-part"><div class="cx__in"><span>Part Three</span><span>What came of it</span><p class="cs-part__lede">What shipped, how it’s measured, and what I’d do differently.</p><nav class="cs-toc" aria-label="Part Three sections"><a href="#results"><span class="n">07</span>Results</a><a href="#reflection"><span class="n">08</span>Reflection</a></nav></div></div>
+
+<section id="results" class="cx cx-results">
+  <div class="cx__in">
+    <div class="cs-sh"><span class="label">07 — Results</span>
+    <h2 class="serif">Shipped as the default.</h2></div>
+    <p class="cx-lede cs-lede">AI search replaced keyword search as the first thing fans see when they tap Search, with Standard kept as a tab. It was instrumented from day one; launch numbers aren’t part of this case study.</p>
+    <div class="cx-res cx-res--2">
+      <div class="cx-res__col">
+        <span class="k">What shipped</span>
+        <ul><li>AI search as the default search, labelled BETA</li><li>Standard search as a sibling tab, with prompts carried across</li><li>Content, information and help answer templates</li><li>Honest answers for plan, region, signed-out and live cases</li><li>The same patterns on mobile web</li></ul>
+      </div>
+      <div class="cx-res__col">
+        <span class="k">How it’s measured</span>
+        <ul><li>Searches that end in playback</li><li>Time from question to play</li><li>Likes &amp; dislikes per answer type</li><li>Switches back to Standard</li><li>Every playback tagged AI, Standard or browse</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reflection" class="cx cx-refl">
+  <div class="cx__in">
+    <div class="cs-sh"><span class="label">08 — Reflection</span>
+    <h2 class="serif">What I’d do differently.</h2></div>
+    <ol class="cx-rows cx-rows--3">
+      <li><span class="n">01</span><h3 class="serif">Test before launch.</h3><p>We didn’t run user research before launch. Even five sessions with fans on the prototype would have shown which questions they reach for first.</p></li>
+      <li><span class="n">02</span><h3 class="serif">Agree targets up front.</h3><p>We tracked the right signals from day one. Next time I’d define “working”, in numbers, before launch.</p></li>
+      <li><span class="n">03</span><h3 class="serif">Design for the wrong answer.</h3><p>Dislike says an answer missed. I’d add a way to rephrase or correct it in place, so a miss becomes a second try.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="cx cx-end">
+  <div class="cx__in">
+    <span class="label">The full story</span>
+    <h2 class="serif">Read the whole case study.</h2>
+    <p class="cx-lede cs-lede">Starting point, principles, flows, every edge case, how the team built it, the motion spec and what I’d change — in one PDF.</p>
+    <div class="cx-end__ctas">
+      <a class="cx-dl" href="#" data-enc-download="../site/cases/dazn/e9a4e1efc4d4e619.pdf" download="Yeshwanth Kothula - DAZN AI search case study.pdf"><span class="cx-dl__ring"></span><span class="cx-dl__txt">Download the case study (PDF)</span></a>
+      <a class="lock__pill" href="mailto:yeshwanthkothula1@gmail.com?subject=Walkthrough%3A%20DAZN%20AI%20search">Or book a walkthrough</a>
+    </div>
+  </div>
+</section>
+
+  </div>
+</main>
+
+<section class="cf dk" id="contact" aria-label="Contact" tabindex="-1"><div class="cg"><a href="../home/Yeshwanth-Kothula-Resume.pdf" download>Download résumé</a><a href="https://www.linkedin.com/in/yeshwanth-kothula-729721382/" target="_blank" rel="noopener">LinkedIn</a><button type="button" id="cpm" aria-live="polite">Copy email</button></div><nav class="cn" aria-label="Pages"><a href="../home/#work">Work</a><a href="../about/">About</a><a href="../moments/">Moments</a></nav><p class="ce">© 2026 Yeshwanth Kothula</p></section>
+
+<script src="../site/js/site.js?v=94ecdfcbd9" defer></script>
+<script src="../site/js/proto.js?v=fbfa60e109" defer></script>
+<script src="../site/js/case.js?v=485422dfb0" defer></script>
+<script>(function(){var H=document.querySelector('.nv'),L=H.querySelector('.nl'),W=H.querySelector('.cu'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,q=0;
+function f(){q=0;var k=Math.min(1,Math.max(0,scrollY/180));if(still)k=k>.3?1:0;H.style.setProperty('--n',(k*k*(3-2*k)).toFixed(4));var c=W;L.style.left=c.offsetLeft+'px';L.style.width=c.offsetWidth+'px'}
+function r(){if(!q)q=requestAnimationFrame(f)}
+L.style.transition='none';f();setTimeout(function(){L.style.transition=''},400);addEventListener('scroll',r,{passive:true});addEventListener('resize',r);if(document.fonts)document.fonts.ready.then(f);
+var b=document.getElementById('cpm');b.onclick=function(){var E='yeshwanthkothula1@gmail.com',d=function(t){var m=t==E;b.textContent=t;b.style.fontSize=m?'min(5.6vw,26px)':'';setTimeout(function(){b.textContent='Copy email';b.style.fontSize=''},m?8600:1800)};try{navigator.clipboard.writeText(E).then(function(){d('Copied')},function(){d(E)})}catch(e){d(E)}}})()</script></body>
+</html>
