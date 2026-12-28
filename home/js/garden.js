@@ -45,7 +45,7 @@ function drawBee(b,fl){var s=Z*b.s,sip=b.st=='sip',pul=sip?1+Math.sin(b.t*7)*.03
 if(sip){var k=ease(b.t/.5)*ease((b.T-b.t)/.4),tx=(b.f.p.x-b.x)*b.dir,ty=b.f.p.y-(b.f.k==5?b.f.s*.12:0)-b.y,ca=Math.cos(-b.a),sa=Math.sin(-b.a),ex=tx*ca-ty*sa,ey=tx*sa+ty*ca,hx=s*.30,hy=s*.05;ex=hx+(ex-hx)*k;ey=hy+(ey-hy)*k;cx.beginPath();cx.moveTo(hx,hy);cx.quadraticCurveTo((hx+ex)/2+s*.05*k,(hy+ey)/2-s*.03*k,ex,ey);cx.lineWidth=1.8;cx.stroke()}
 var a=fl>.5?Math.sin(t*62+b.ph)*.55:Math.sin(t*5+b.ph)*.05;[[-.55,.8],[-.12,1]].forEach(function(w,i){cx.save();cx.translate(-s*.03+i*s*.05,-s*.13);cx.rotate(w[0]+a*(i?1:-.8)-(fl>.5?0:.55));cx.globalAlpha=w[1];cx.drawImage(im,4*Z,Z,Z,Z,-s*.34,-s*.63,s*.68,s*.68);cx.restore()});
 cx.drawImage(im,3*Z,Z,Z,Z,-s/2*pul,-s/2,s*pul,s);cx.restore()}
-function frame(now){raf=0;var dt=Math.min(.05,(now-last)/1000||0);last=now;t+=dt;if(see&&grown<1)grown=Math.min(1,grown+dt/3.4);if(calm)grown=1;
+var odd=0;function frame(now){raf=0;if(window.SCROLLING&&(odd=(odd+1)%3)){raf=requestAnimationFrame(frame);return}var dt=Math.min(.05,(now-last)/1000||0);last=now;t+=dt;if(see&&grown<1)grown=Math.min(1,grown+dt/3.4);if(calm)grown=1;
 cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);cx.strokeStyle=INK;cx.lineCap='round';var e=grown<1?ease(grown)*(W+70)-20:W+50;
 cx.beginPath();for(var x=2;x<Math.min(W-2,e);x+=9){var y=G+Math.sin(x*.021)*1.5+Math.sin(x*.057)*.7;x==2?cx.moveTo(x,y):cx.lineTo(x,y)}cx.lineWidth=3.4;cx.stroke();
 cx.lineWidth=1.2;cx.globalAlpha=.6;for(x=10;x<Math.min(W-6,e-14);x+=13){var q=Math.sin(x*12.9)*.5+.5,h=6+q*10,l=(Math.sin(x*7.7)*4)+(calm?0:Math.sin(t*1.3+x*.02)*1.4);cx.beginPath();cx.moveTo(x,G);cx.quadraticCurveTo(x+l*.2,G-h*.6,x+l,G-h);cx.stroke()}cx.globalAlpha=1;
@@ -58,8 +58,12 @@ var fl;if(grown<1&&i==0){b.x=e+10;b.y=G-20-Math.abs(Math.sin(t*3.1))*13;b.dir=1;
 if(!calm&&see)raf=requestAnimationFrame(frame)}
 function start(){if(!raf&&ready){last=performance.now();raf=requestAnimationFrame(frame)}}
 im.onload=function(){ready=true;lay();start()};
-var io=new IntersectionObserver(function(E){see=E[0].isIntersecting;if(see){if(!im.src)im.src='v/garden.webp';lay();start()}else{cancelAnimationFrame(raf);raf=0}},{threshold:.3});io.observe(cv);
-new IntersectionObserver(function(E,o){if(E[0].isIntersecting){o.disconnect();if(!im.src)im.src='v/garden.webp'}},{rootMargin:'900px'}).observe(box);
+/* the flower picture is fetched and unpacked in the background, once the page is quiet, never during a scroll */
+var got=0;function get(){if(got)return;got=1;var old=function(){im.src='v/garden.webp'};if(!window.createImageBitmap||!window.fetch){old();return}
+fetch('v/garden.webp').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return createImageBitmap(b)}).then(function(b){im=b;ready=true;if(see){lay();start()}}).catch(old)}
+(function(){var q=function(){window.requestIdleCallback?requestIdleCallback(get,{timeout:2500}):setTimeout(get,600)};document.readyState=='complete'?q():addEventListener('load',q)})();
+var io=new IntersectionObserver(function(E){see=E[0].isIntersecting;if(see){get();lay();start()}else{cancelAnimationFrame(raf);raf=0}},{threshold:.3});io.observe(cv);
+new IntersectionObserver(function(E,o){if(E[0].isIntersecting){o.disconnect();get()}},{rootMargin:'900px'}).observe(box);
 addEventListener('resize',function(){var w=W;lay();if(w!=W){grown=1;F.forEach(function(f){f.born=t-9});start()}});cv.addEventListener('click',function(e){if(!ready||grown<1||calm)return;var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,hit=null;if(Math.abs(x-jar.x)<jar.s*.5&&y>G-jar.s*.8){tell(jar.full?'It is all yours.':'Honey takes a while. So does good work.',4200);return}
 for(var i=F.length-1;i>=0;i--){var f=F[i],hy=f.p.y-(f.k==5?f.s*.2:f.k==6?f.s*.5:0);if(f.k!=6&&f.g>.8&&Math.hypot(f.p.x-x,hy-y)<Math.max(22,f.s*.5)){hit=f;break}}if(hit)call(hit);else plant(x,y)});
 cv.addEventListener('keydown',function(e){if(e.key!='Enter'&&e.key!=' ')return;e.preventDefault();if(ready&&grown>=1&&!calm)plant(30+Math.random()*(W-160),G-70-Math.random()*(H-150))});

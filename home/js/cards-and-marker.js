@@ -43,46 +43,46 @@ function go(){M.forEach(lay);if(!still){var io=new IntersectionObserver(function
 ;(function(){/* no mouse: each card turns over by itself once it has been looked at, and turns back when it leaves */
 if(!window.IntersectionObserver||matchMedia('(hover:hover)').matches)return;var o=new IntersectionObserver(function(E){E.forEach(function(e){var a=e.target;clearTimeout(a.tt);if(e.intersectionRatio>.75)a.tt=setTimeout(function(){a.classList.add('tn')},1500+([].indexOf.call(a.parentNode.children,a)%2)*350);else if(!e.isIntersecting)a.classList.remove('tn')})},{threshold:[0,.76]});[].forEach.call(document.querySelectorAll('.it'),function(a){o.observe(a)})})();;(function(){if(!matchMedia('(hover:none)').matches||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(e){e.forEach(function(x){x.target.parentNode.classList.toggle('on',x.isIntersecting)})},{rootMargin:'-42% 0px -42% 0px'});document.querySelectorAll('.tl').forEach(function(t){o.observe(t)})})();;(function(){
 /* pages over pages. each section holds still when its end is reached, and the next one slides up over it.
-   while it is being covered it drifts up slowly and fades a little */
-var P=[].slice.call(document.querySelectorAll('.pn')),R=document.documentElement,hd=document.querySelector('header'),q=0;
+   the scroll itself is always the browser's own. only the decoration (the covered page, the menu, the flower) follows it,
+   a little behind, so it settles softly. everything is measured once, never during a scroll */
+var P=[].slice.call(document.querySelectorAll('.pn')),R=document.documentElement,hd=document.querySelector('header'),nav=hd.querySelector('nav');
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches,A=[].slice.call(document.querySelectorAll('header a[href^="#"],.ft a[href^="#"]'));
-/* the menu stays on top. full width at the top of the page, a shorter floating bar after a scroll. it marks where you are.
-   held pages report a false position, so the menu works out the real one from the heights */
-function at(y){var k=0;P.forEach(function(p,i){if(p.getBoundingClientRect().top<=y)k=i});return P[k]}
-/* one flower: it leaves the line under the heading, follows the scroll, and lands on its stem in the menu */
 var hf=document.querySelector('.op .ro img'),fw=document.querySelector('.fw'),sv=hd.querySelector('.hf svg');
-function fly(wt,up){var a=P[0].offsetHeight,k=Math.max(0,Math.min(1,(a-wt)/(a-60))),go=k>.002&&!up;hf.style.visibility=k>.002?'hidden':'';fw.style.visibility=go?'visible':'hidden';if(!go)return;
- var e=k*k*(3-2*k),o=hf.offsetWidth,h=hf.getBoundingClientRect(),t=sv.getBoundingClientRect(),cx=h.left+h.width/2,cy=h.top+h.height/2,tx=t.left+15.2,ty=t.top+9,x=cx+(tx-cx)*e-Math.sin(Math.PI*e)*Math.min(60,innerWidth*.06),y=cy+(ty-cy)*e,z=1+(18/o-1)*e;
- fw.style.width=fw.style.height=o+'px';fw.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) rotate('+(-360*e).toFixed(2)+'deg) scale('+z.toFixed(4)+') translate(-50%,-50%)'}
-function menu(){var W=document.querySelector('.s-work'),wt=W?W.getBoundingClientRect().top:0,wh=R.clientHeight,wn=Math.max(0,Math.min(1,(wh*.62-wt)/(wh*.62-60)));if(still)wn=wn<1?0:1;wn=wn*wn*(3-2*wn);hd.style.setProperty('--n',wn.toFixed(4));var up=wn>=.999;hd.classList.toggle('on',up);if(!still)fly(wt,up);var c=at(R.clientHeight*.45);A.forEach(function(a){var on=c.contains(document.querySelector(a.getAttribute('href')));if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});var hl=hd.querySelector('.hl'),cu=hd.querySelector('a[aria-current]:not(.hf)');if(cu){var fresh=hl.style.opacity!='1';if(fresh)hl.style.transition='opacity .25s';hl.style.left=cu.offsetLeft+'px';hl.style.width=cu.offsetWidth+'px';hl.style.opacity='1';if(fresh)setTimeout(function(){hl.style.transition=''},60)}else hl.style.opacity='0';}
-A.forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;var t=document.querySelector(a.getAttribute('href')),y=0,i;for(i=0;i<P.length&&!P[i].contains(t);i++)y+=P[i].offsetHeight;if(t.id=='contact')y+=t.offsetTop;e.preventDefault();if(still)scrollTo(0,y);else go(y);t.setAttribute('tabindex','-1');t.focus({preventScroll:true})})});
-if(still){addEventListener('scroll',menu,{passive:true});menu();return}
-R.classList.add('pg');
-function vh(){return R.clientHeight}
-function size(){P.forEach(function(p,i){if(i<P.length-1)p.style.top=Math.min(0,vh()-p.offsetHeight)+'px'});draw()}
-function draw(){q=0;var H=vh();P.forEach(function(p,i){var n=P[i+1],c=p.firstElementChild;if(!n)return;var b=Math.min(H,p.getBoundingClientRect().bottom),t=n.getBoundingClientRect().top,k=Math.max(0,Math.min(1,(b-t)/H));
- var e=k*k*(3-2*k);c.style.transform=k?'translate3d(0,'+(-e*H*.11).toFixed(2)+'px,0)':'';c.style.opacity=k?(1-e*.32).toFixed(3):'';n.style.setProperty('--e',(1-Math.pow(1-Math.min(1,k*2.4),2)).toFixed(3));});menu()}
-function ask(){if(!q&&!busy)q=requestAnimationFrame(draw)}
-/* the scroll glides. a mouse wheel moves a goal, and the page follows it through two soft steps, so it starts gently and
-   settles gently. touch, keys and the scroll bar stay the browser's own */
-var goal=0,mid=0,pos=0,set=0,busy=0,last=0,trip=null;
-function top(){return R.scrollHeight-R.clientHeight}
-function put(y){pos=y;scrollTo(0,y);set=scrollY;draw()}
-function stop(){busy=0;trip=null}
-function step(t){if(!busy)return;var d=Math.min(48,t-last)||16;last=t;if(Math.abs(scrollY-set)>2){stop();ask();return}
- if(trip){var u=Math.min(1,(t-trip.t)/trip.d),e=u<.5?16*Math.pow(u,5):1-Math.pow(-2*u+2,5)/2;e=e*.55+(u*u*(3-2*u))*.45;put(trip.a+(trip.b-trip.a)*e);if(u==1){stop();return}}
- else{mid+=(goal-mid)*(1-Math.exp(-d/70));put(pos+(mid-pos)*(1-Math.exp(-d/150)));if(Math.abs(goal-pos)<.35){put(goal);stop();return}}
- requestAnimationFrame(step)}
-function start(){if(busy)return;busy=1;pos=mid=set=scrollY;last=performance.now();requestAnimationFrame(step)}
-function go(y){y=Math.max(0,Math.min(top(),y));var a=scrollY;stop();if(Math.abs(y-a)<2)return;trip={a:a,b:y,t:performance.now(),d:Math.min(1900,900+Math.abs(y-a)*.32)};busy=1;set=a;last=trip.t;requestAnimationFrame(step)}
-if(matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('wheel',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();
- var d=e.deltaY*(e.deltaMode==1?32:e.deltaMode==2?R.clientHeight*.9:1);if(trip)stop();if(!busy)goal=scrollY;goal=Math.max(0,Math.min(top(),goal+d));start()},{passive:false});
-['touchstart','keydown','pointerdown'].forEach(function(n){addEventListener(n,function(){if(busy)stop()},{passive:true})});
-addEventListener('scroll',ask,{passive:true});addEventListener('resize',size);if(window.ResizeObserver){var o=new ResizeObserver(size);P.forEach(function(p){o.observe(p)})}
+var H=1,Y=[],Z=[],B=[],S=[],fl=null,sy=scrollY,raf=0,last=0,cur=-1,nn=-1,trip=null;
+var mix=function(k){return k*k*(3-2*k)},cl=function(k){return k<0?0:k>1?1:k};
+var home=A.map(function(a){var t=document.querySelector(a.getAttribute('href'));for(var i=0;i<P.length;i++)if(P[i].contains(t))return i;return 0});
+/* the menu: full width at the top, a short floating bar once the work arrives */
+function bar(y){var t=Y[1]-y,n=cl((H*.62-t)/(H*.62-60));if(still)n=n<1?0:1;n=mix(n);n=n>.9985?1:n<.0005?0:n;
+ if(n!==nn){nn=n;hd.style.setProperty('--n',n.toFixed(4));hd.classList.toggle('on',n==1)}return n}
+function where(y){var k=0,i;for(i=0;i<P.length;i++)if(Y[i]-y<=H*.45)k=i;if(k==cur)return;cur=k;A.forEach(function(a,i){if(home[i]==k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+/* one flower: it leaves the line under the heading and lands on its stem in the menu */
+var shown=-1;
+function fly(y,n,lift){var k=cl(y/(Y[1]-60)),s=n==1?2:k>.002?1:0;if(s!=shown){shown=s;hf.style.visibility=s?'hidden':'';fw.style.visibility=s==1?'visible':'hidden'}if(s!=1||!fl)return;
+ var e=mix(k),x=fl.x+(fl.tx-fl.x)*e-Math.sin(Math.PI*e)*fl.bend,v=(fl.y-lift)+(fl.ty-(fl.y-lift))*e;
+ fw.style.transform='translate3d('+x.toFixed(2)+'px,'+v.toFixed(2)+'px,0) rotate('+(-360*e).toFixed(2)+'deg) scale('+(1+(18/fl.o-1)*e).toFixed(4)+') translate(-50%,-50%)'}
+function show(y){var lift=0;for(var i=0;i<P.length-1;i++){var k=cl((B[i]-(Y[i+1]-y))/H);if(k===Z[i])continue;Z[i]=k;var e=mix(k),c=P[i].firstElementChild;
+  c.style.transform=k?'translate3d(0,'+(-e*H*.11).toFixed(2)+'px,0)':'';c.style.opacity=k?(1-e*.32).toFixed(3):'';S[i].style.opacity=cl(k*2.4).toFixed(3)}
+ lift=mix(Z[0]||0)*H*.11;fly(y,bar(y),lift)}
+/* follow the scroll, a breath behind */
+function step(t){raf=0;var d=Math.min(50,t-last)||16;last=t;
+ if(trip){var u=Math.min(1,(t-trip.t)/trip.d),e=u<.5?8*u*u*u*u:1-Math.pow(-2*u+2,4)/2;scrollTo(0,trip.a+(trip.b-trip.a)*(e*.6+mix(u)*.4));if(u==1)trip=null}
+ var y=scrollY;where(y);sy+=(y-sy)*(1-Math.exp(-d/95));if(Math.abs(y-sy)<.12)sy=y;show(sy);if(sy!=y||trip)raf=requestAnimationFrame(step);else window.SCROLLING=0}
+function ask(){window.SCROLLING=1;if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
+function size(){H=R.clientHeight;var y=0;P.forEach(function(p,i){var h=p.offsetHeight;Y[i]=y;B[i]=Math.min(H,h);y+=h;if(!still&&i<P.length-1)p.style.top=Math.min(0,H-h)+'px'});Z=[];cur=-1;nn=-1;shown=-1;
+ if(!still){var c=P[0].firstElementChild,q=c.style.transform;c.style.transform='none';hd.style.setProperty('--n',1);var a=hf.getBoundingClientRect(),p0=P[0].getBoundingClientRect(),b=sv.getBoundingClientRect();
+  fl={x:a.left+a.width/2,y:a.top-p0.top+a.height/2,tx:b.left+15.2,ty:b.top+9,o:hf.offsetWidth,bend:Math.min(60,innerWidth*.06)};c.style.transform=q;fw.style.width=fw.style.height=fl.o+'px'}
+ sy=scrollY;where(sy);if(still)bar(sy);else show(sy)}
+function go(y){y=Math.max(0,Math.min(R.scrollHeight-H,y));if(still){scrollTo(0,y);return}var a=scrollY;if(Math.abs(y-a)<2)return;trip={a:a,b:y,t:performance.now(),d:Math.min(1700,850+Math.abs(y-a)*.3)};ask()}
+['wheel','touchstart','keydown','pointerdown'].forEach(function(n){addEventListener(n,function(){trip=null},{passive:true})});
+A.forEach(function(a,i){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var t=document.querySelector(a.getAttribute('href'));go(Y[home[i]]+(t.id=='contact'?t.offsetTop:0));t.setAttribute('tabindex','-1');t.focus({preventScroll:true})})});
+if(!still){R.classList.add('pg');P.forEach(function(p,i){if(!i)return;var s=document.createElement('i');s.className='sh0';s.setAttribute('aria-hidden','true');p.appendChild(s);S[i-1]=s});
 /* keyboard: never leave the focused link under the next page */
-document.addEventListener('focusin',function(e){if(e.target.tabIndex<0)return;P.forEach(function(p,i){var n=P[i+1];if(!n||!p.contains(e.target))return;var d=n.getBoundingClientRect().top-e.target.getBoundingClientRect().bottom-24;if(d<0)scrollBy(0,d/.84)})});
-
-size()})();
+document.addEventListener('focusin',function(e){if(e.target.tabIndex<0)return;P.forEach(function(p,i){var n=P[i+1];if(!n||!p.contains(e.target))return;var d=n.getBoundingClientRect().top-e.target.getBoundingClientRect().bottom-24;if(d<0)scrollBy(0,d/.84)})})}
+addEventListener('scroll',still?function(){where(scrollY);bar(scrollY)}:ask,{passive:true});addEventListener('resize',size);if(document.fonts)document.fonts.ready.then(size);if(window.ResizeObserver){var o=new ResizeObserver(size);P.forEach(function(p){o.observe(p)})}
+size();
+/* unpack the work pictures before they are needed, not in the middle of a scroll */
+addEventListener('load',function(){var L=[].slice.call(document.querySelectorAll('.tl img')),i=0;(function n(){if(i>=L.length)return;var m=L[i++];(m.decode?m.decode():Promise.resolve()).then(n,n)})()});
+})();
 ;(function(){
 /* the card writes an email. nothing is sent or stored here: it opens the visitor's own mail app with their words in it */
 var f=document.getElementById('ltr');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var n=f.n.value.trim(),t=f.t.value.trim(),E=['yeshwanthkothula1','gmail.com'].join('@');
