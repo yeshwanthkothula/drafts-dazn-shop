@@ -140,12 +140,12 @@ var b=document.getElementById('cpm');b.onclick=function(){var E='yeshwanthkothul
   var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 
   /* on a computer the picture turns into the working product. on a phone it opens on its own page */
-  var lv = document.querySelector("[data-live]"), box = lv.querySelector(".scr1"), fr = null;
-  var fit = function () { if (fr) { var k = box.clientWidth / 1440; fr.style.transform = "scale(" + k + ")"; fr.style.height = box.clientHeight / k + "px"; } };
+  var lv = document.querySelector("[data-live]"), pane = lv.querySelector(".scr1"), fr = null;
+  var fit = function () { if (fr) { var k = pane.clientWidth / 1440; fr.style.transform = "scale(" + k + ")"; fr.style.height = pane.clientHeight / k + "px"; } };
   lv.addEventListener("click", function (e) {
     if (!e.target.closest("a") || innerWidth < 900 || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (fr) return;
-    fr = el("iframe"); fr.title = "Offerline, working product"; fr.src = "demo/"; fr.addEventListener("load", function () { box.classList.add("up"); lv.querySelector(".lk1").style.visibility = "hidden"; fr.focus(); });
-    lv.querySelector(".lk1").textContent = "Opening"; box.appendChild(fr); fit();
+    fr = el("iframe"); fr.title = "Offerline, working product"; fr.src = "demo/"; fr.addEventListener("load", function () { pane.classList.add("up"); lv.querySelector(".lk1").style.visibility = "hidden"; fr.focus(); });
+    lv.querySelector(".lk1").textContent = "Opening"; pane.appendChild(fr); fit();
   });
   addEventListener("resize", fit);
 
