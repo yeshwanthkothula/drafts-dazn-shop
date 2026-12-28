@@ -905,10 +905,3 @@ header .hf svg{bottom:-13.5px}
 header .hf svg{bottom:-11.5px}}
 header nav .no:hover{text-decoration:none!important;cursor:default}
 .ft .ft-n .no,.ft .ft-n .no:hover{color:#4A485C;text-decoration:none;cursor:default}
-@font-face{font-family:SrcB;font-weight:500;font-style:normal;src:url(v/source-serif-500.woff2) format('woff2');font-display:block}
-.op .in,.gh,.it .ds,.ds{font-family:SrcB,Georgia,serif!important;font-weight:500!important;-webkit-text-stroke:0!important}
-.op .in{font-size:17px!important;line-height:26px!important}
-.gh{font-size:16px!important;line-height:24px!important}
-.it .ds,.ds{font-size:16px!important;line-height:24px!important}
-@media(max-width:760px){.op .in{font-size:16px!important;line-height:25px!important}
-.it .ds,.ds{font-size:15px!important;line-height:22px!important}}
