@@ -905,3 +905,5 @@ header .hf svg{bottom:-13.5px}
 header .hf svg{bottom:-11.5px}}
 header nav .no:hover{text-decoration:none!important;cursor:default}
 .ft .ft-n .no,.ft .ft-n .no:hover{color:#4A485C;text-decoration:none;cursor:default}
+.pg .pn+.pn,.pg footer.pn{box-shadow:0 -40px 90px -30px rgba(20,20,60,calc(.13*var(--e,0)))}
+.pg .s-top>:first-child,.pg .s-work>:first-child{will-change:transform,opacity}
