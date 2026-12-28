@@ -903,3 +903,5 @@ header,.pg header{height:calc(84px - 30px*var(--n));top:calc(16px*var(--n))}
 header .hf svg{bottom:-13.5px}
 @media(max-width:760px){header,.pg header{height:calc(68px - 18px*var(--n));top:calc(12px*var(--n))}
 header .hf svg{bottom:-11.5px}}
+header nav .no:hover{text-decoration:none!important;cursor:default}
+.ft .ft-n .no,.ft .ft-n .no:hover{color:#4A485C;text-decoration:none;cursor:default}
