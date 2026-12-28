@@ -850,7 +850,7 @@ header a{padding:0!important;line-height:24px}
 .op .l1{margin-left:0!important;word-spacing:-.04em}
 .op .l3{margin-left:.98em!important}
 .op .ro{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .42em}
-.op .ro span{color:#1B18D6}
+.op .ro span{font-style:italic;color:inherit}
 .op .ro img{width:1.35em;height:1.35em;object-fit:contain;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.op .ro:hover img{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.op .ro img{transition:none}}
