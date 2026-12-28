@@ -60,7 +60,7 @@ function where(y){var k=0,i;for(i=0;i<P.length;i++)if(Y[i]-y<=H*.45)k=i;if(k==cu
 var shown=-1;
 function fly(y,n,lift){var k=cl(y/(Y[1]-60)),s=n==1?2:k>.002?1:0;if(s!=shown){shown=s;hf.parentNode.style.opacity=s?0:'';hf.parentNode.style.pointerEvents=s?'none':'';fw.style.visibility=s==1?'visible':'hidden'}if(s!=1||!fl)return;
  var e=mix(k),x=fl.x+(fl.tx-fl.x)*e-Math.sin(Math.PI*e)*fl.bend,v=(fl.y-lift)+(fl.ty-(fl.y-lift))*e;
- fw.style.transform='translate3d('+x.toFixed(2)+'px,'+v.toFixed(2)+'px,0) rotate('+(-360*e).toFixed(2)+'deg) scale('+(1+(18/fl.o-1)*e).toFixed(4)+') translate(-50%,-50%)'}
+ fw.style.transform='translate3d('+x.toFixed(2)+'px,'+v.toFixed(2)+'px,0) scale('+(1+(18/fl.o-1)*e).toFixed(4)+') translate(-50%,-50%)'}
 function show(y){var lift=0;for(var i=0;i<1;i++){var k=cl((B[i]-(Y[i+1]-y))/H);if(k===Z[i])continue;Z[i]=k;var e=mix(k),c=P[i].firstElementChild;
   c.style.opacity=k?(1-e*.32).toFixed(3):'';S[i].style.opacity=cl(k*2.4).toFixed(3)}
  lift=mix(Z[0]||0)*H*.075;fly(y,bar(y),lift);deep(y)}
