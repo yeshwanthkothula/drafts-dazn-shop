@@ -891,13 +891,11 @@ header.on .hf:hover .p3{animation-duration:2.3s}}
 @media(prefers-reduced-motion:reduce){header.on .hf g{animation:none!important}}
 @media(max-width:350px){header nav{gap:13px!important}}
 @media(prefers-reduced-motion:reduce){header .hl{transition:none}}
-header nav a,.ft .ft-n a,.ft .ft-e,.ft .ft-g a,.ft .ft-g button{text-transform:uppercase}
+header nav a,.ft .ft-n a,.ft .ft-e{text-transform:uppercase}
 header nav a{font-size:15px;letter-spacing:.07em}
 header .hl{margin-left:0}
 .ft .ft-n a,.ft .ft-e{font-size:15px;letter-spacing:.07em}
-.ft .ft-g a,.ft .ft-g button{font-size:clamp(26px,2.7vw,38px);letter-spacing:.005em}
 @media(max-width:760px){header nav a{font-size:13.5px;letter-spacing:.05em}
 .ft .ft-n a{font-size:13.5px;letter-spacing:.05em}
-.ft .ft-e{font-size:13px;letter-spacing:.05em}
-.ft .ft-g a,.ft .ft-g button{font-size:28px}}
+.ft .ft-e{font-size:13px;letter-spacing:.05em}}
 @media(max-width:350px){header nav a{font-size:12px;letter-spacing:.03em}}
