@@ -926,4 +926,4 @@ header a[aria-current] .hl{opacity:1;transform:none}
 .pg .s-work{position:relative!important;top:auto!important;z-index:2}
 .pg .s-end{position:sticky!important;top:auto!important;bottom:0;z-index:0}
 .sh0.dn{bottom:auto;top:100%;opacity:1;height:120px;background:linear-gradient(to bottom,rgba(20,20,60,.13),rgba(20,20,60,.05) 34%,rgba(20,20,60,.012) 70%,transparent)}
-/* one place for the menu words */header .hf{width:30px!important;margin-right:0!important}@media(min-width:761px){header nav{gap:64px!important}header,.pg header{top:calc(15px*var(--n))!important}}@media(max-width:760px){header,.pg header{top:calc(9px*var(--n))!important}}
+/* one place for the menu words */header .hf{width:30px!important;margin-right:0!important}@media(min-width:761px){header nav{gap:64px!important}header,.pg header{top:calc(15px*var(--n))!important}}@media(max-width:760px){header,.pg header{top:calc(9px*var(--n))!important}header nav{gap:14px!important}}@media(max-width:374px){header nav{gap:8px!important}}
