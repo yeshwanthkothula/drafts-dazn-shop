@@ -920,6 +920,12 @@ header a[aria-current] .hl{opacity:1;transform:none}
 .s3 .tl .dv,.s4 .tl .dv,.s5 .tl .dvc{box-shadow:0 3.3cqw 7.5cqw rgba(15,16,40,.34)}
 .pg .tl [data-d],.pg .op h1,.pg .op .ro,.pg .op .in{will-change:translate}
 .pg .s-top>:first-child{will-change:opacity}
+@font-face{font-family:SrcI;font-weight:500;font-style:italic;src:url(v/source-serif-500-italic.woff2) format('woff2');font-display:block}
+.op .in,.gh,.it p.ds,.ds{font-family:SrcI,Georgia,serif!important;font-style:italic!important;font-weight:500!important;-webkit-text-stroke:0!important;color:#6B6980!important}
+.op .in{font-size:17px!important;line-height:26px!important}
+.gh,.it p.ds,.ds{font-size:16px!important;line-height:24px!important}
+@media(max-width:760px){.op .in{font-size:16px!important;line-height:25px!important}
+.it p.ds,.ds{font-size:15px!important;line-height:22px!important}}
 .op .ro .flw{position:relative;display:inline-flex;font-style:normal}
 .op .ro .flw img{transform:none!important}
 .bd{position:absolute;inset:0;visibility:hidden;transform-origin:50% 62%;transition:visibility 0s .72s,transform .5s ease;pointer-events:none}
