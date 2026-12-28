@@ -57,7 +57,7 @@ function bar(y){var t=Y[1]-y,n=cl((H*.62-t)/(H*.62-60));if(still)n=n<1?0:1;n=mix
 function where(y){var k=0,i;for(i=0;i<P.length;i++)if(Y[i]-y<=H*.45)k=i;if(k==cur)return;cur=k;A.forEach(function(a,i){if(home[i]==k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 /* one flower: it leaves the line under the heading and lands on its stem in the menu */
 var shown=-1;
-function fly(y,n,lift){var k=cl(y/(Y[1]-60)),s=n==1?2:k>.002?1:0;if(s!=shown){shown=s;hf.style.visibility=s?'hidden':'';fw.style.visibility=s==1?'visible':'hidden'}if(s!=1||!fl)return;
+function fly(y,n,lift){var k=cl(y/(Y[1]-60)),s=n==1?2:k>.002?1:0;if(s!=shown){shown=s;hf.parentNode.style.opacity=s?0:'';hf.parentNode.style.pointerEvents=s?'none':'';fw.style.visibility=s==1?'visible':'hidden'}if(s!=1||!fl)return;
  var e=mix(k),x=fl.x+(fl.tx-fl.x)*e-Math.sin(Math.PI*e)*fl.bend,v=(fl.y-lift)+(fl.ty-(fl.y-lift))*e;
  fw.style.transform='translate3d('+x.toFixed(2)+'px,'+v.toFixed(2)+'px,0) rotate('+(-360*e).toFixed(2)+'deg) scale('+(1+(18/fl.o-1)*e).toFixed(4)+') translate(-50%,-50%)'}
 function show(y){var lift=0;for(var i=0;i<P.length-1;i++){var k=cl((B[i]-(Y[i+1]-y))/H);if(k===Z[i])continue;Z[i]=k;var e=mix(k),c=P[i].firstElementChild;

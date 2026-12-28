@@ -920,3 +920,21 @@ header a[aria-current] .hl{opacity:1;transform:none}
 .s3 .tl .dv,.s4 .tl .dv,.s5 .tl .dvc{box-shadow:0 3.3cqw 7.5cqw rgba(15,16,40,.34)}
 .pg .tl [data-d],.pg .op h1,.pg .op .ro,.pg .op .in{will-change:translate}
 .pg .s-top>:first-child{will-change:opacity}
+.op .ro .flw{position:relative;display:inline-flex;font-style:normal}
+.op .ro .flw img{transform:none!important}
+.bd{position:absolute;inset:0;visibility:hidden;transform-origin:50% 62%;transition:visibility 0s .72s,transform .5s ease;pointer-events:none}
+.bd i,.bd b{position:absolute}
+.bd i{inset:0;background:var(--bl) 0 0/100% 100% no-repeat;transform-origin:51.2% 52.3%;transform:translateY(0) rotate(var(--t)) scale(1,1) rotate(calc(var(--t)*-1));transition:transform .62s cubic-bezier(.3,1.25,.45,1) calc(.03s*var(--k))}
+.bd .ce{clip-path:circle(12.5% at 51.2% 52.3%);transform:none;transition:opacity .2s .3s}
+.bd b{left:51.2%;top:74%;width:62%;height:20%;margin-top:-10%;background:var(--lf) 0 0/100% 100% no-repeat;transform-origin:0 50%;transform:rotate(var(--r)) scale(0,0);transition:transform .25s ease}
+.flw img{transition:visibility 0s .72s!important}
+@media(hover:hover){.flw:hover img{visibility:hidden;transition:visibility 0s!important}
+.flw:hover .bd{visibility:visible;transform:scale(1.3);transition:visibility 0s,transform .55s cubic-bezier(.45,0,.2,1)}
+.flw:hover .bd i{transform:translateY(20%) rotate(var(--a)) scale(.44,calc(var(--y)*1.12)) rotate(calc(var(--t)*-1));transition:transform .5s cubic-bezier(.45,0,.2,1) calc(.035s*var(--k))}
+.flw:hover .bd .ce{opacity:0;transform:none;transition:opacity .15s}
+.flw:hover .bd b{transform:rotate(var(--r)) scale(var(--x),var(--y));transition:transform .4s cubic-bezier(.3,1.3,.5,1) .22s}}
+header .hf .p3 .bn{opacity:0!important;transform:scale(.55);transform-box:fill-box;transform-origin:50% 72%;transition:opacity .18s .05s,transform .45s cubic-bezier(.3,1.3,.5,1)}
+header .hf .p3 image:not(.bn){transform-box:fill-box;transform-origin:50% 60%;transition:transform .45s cubic-bezier(.3,1.25,.45,1),opacity .2s}
+@media(hover:hover){header .hf:hover .p3 .bn{opacity:1!important;transform:none}
+header .hf:hover .p3 image:not(.bn){opacity:0!important;transform:scale(.35,.7);transition:transform .3s ease-in,opacity .15s .15s}}
+@media(prefers-reduced-motion:reduce){.bd i,.bd b,.p3 image{transition:none!important}}
