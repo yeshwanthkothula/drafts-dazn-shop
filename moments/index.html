@@ -306,7 +306,7 @@ function start(){fin=B.parentNode;stars();if(gl&&build()){load(0,small?'v/moon-a
  new IntersectionObserver(function(E){var v=E[0].isIntersecting;live=v;if(v){reach();wake()}},{threshold:.02}).observe(fin);
  addEventListener('scroll',reach,{passive:true});addEventListener('resize',function(){stars();size();reach()});reach();roll=rollTo;wake()}
 /* wait until the page has put this block into its last sheet, and only fetch the maps when somebody comes near */
-function near(){if(!B.parentNode.classList.contains('fin'))return setTimeout(near,60);var o=new IntersectionObserver(function(E){if(E.some(function(x){return x.isIntersecting})){o.disconnect();start()}},{rootMargin:'0px'});var last=D.querySelectorAll('.shot');o.observe(last[Math.max(0,last.length-3)]||B)}near()})();</script>
+function near(){if(!B.parentNode.classList.contains('fin'))return setTimeout(near,60);var o=new IntersectionObserver(function(E){if(E.some(function(x){return x.isIntersecting})){o.disconnect();start()}},{rootMargin:'99999px 0px 0px 0px'});var last=D.querySelectorAll('.shot');o.observe(last[Math.max(0,last.length-3)]||B)}near()})();</script>
 
 <script>/* the guitar film. press the picture to play, and only one thing makes music at a time */
 (function () { var s = document.querySelector(".gt"); if (!s) return; var v = s.querySelector("video"), k = s.querySelector(".gv"), r = document.querySelector(".radio");
