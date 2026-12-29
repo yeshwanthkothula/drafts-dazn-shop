@@ -929,10 +929,3 @@ header a[aria-current] .hl{opacity:1;transform:none}
 /* menu: same line on every page */header a[href="#work"] .hl{bottom:-.5px!important;opacity:1!important;transform:none!important}
 /* one place for the menu words */header nav a{color:#111014!important}header nav a[href="#work"]{color:#1B18D6!important}header .hl{background:#1B18D6!important}header .hf{width:30px!important;margin-right:0!important}@media(min-width:761px){header nav{gap:64px!important}header,.pg header{top:calc(15px*var(--n))!important}}@media(max-width:760px){header,.pg header{top:calc(9px*var(--n))!important}header nav{gap:14px!important}}@media(max-width:374px){header nav{gap:8px!important}}
 /* the garden heading keeps clear of the menu, like the end of the about page */.pg .s-end .gd{padding-top:clamp(124px,100svh - 708px,400px)!important}@media(min-width:761px) and (max-height:839px){.pg .s-end .ft{padding-top:22px!important}.pg .s-end .gd canvas{margin-top:-34px}}@media(max-width:760px){.pg .s-end .gd{padding-top:clamp(92px,100svh - 700px,200px)!important}}@media(max-width:760px) and (max-height:760px){.pg .s-end .ft{padding-top:14px!important}.pg .s-end .gd canvas{margin-top:-52px}}
-
-/* night in the garden */
-.s-end{transition:background-color 1.8s ease}.s-end .gc,.s-end .ft a,.s-end .ft button,.s-end .ft-e{transition:color 1.2s ease}.pg .s-end.ng{background:#060814!important}.ngs{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.8s ease}.ng .ngs{opacity:1}.ng .s-gar,.ng .ft{position:relative;z-index:1}
-.pg .s-end.ng .gc,.pg .s-end.ng .gc *{color:#F1EEE6!important}.pg .s-end.ng .ft a,.pg .s-end.ng .ft button,.pg .s-end.ng .ft-e{color:#E4E1D9!important}.pg .s-end.ng .ft-g a,.pg .s-end.ng .ft-g button{text-decoration-color:rgba(255,255,255,.35)}.pg .s-end.ng .ft a:hover,.pg .s-end.ng .ft button:hover{color:#fff!important;text-decoration-color:#fff}
-.ng .gd canvas{filter:brightness(1.04)}
-.pg .s-end.ng .s-gar,.pg .s-end.ng .gd,.pg .s-end.ng .ft{background:none!important}.pg .s-end.ng .gh{color:#A9A6B2}
-.s-gar .gh{padding:0 28px;text-wrap:balance}
