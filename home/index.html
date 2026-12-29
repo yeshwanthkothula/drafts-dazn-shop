@@ -24,7 +24,7 @@ function fly(F,T,turn,k,end){var r=T.getBoundingClientRect(),b=F.getBoundingClie
  F.animate([{transform:'translate(0,0) rotate('+a+'deg) scale(1)'},{transform:'translate('+x+'px,'+y+'px) rotate('+turn+'deg) scale('+k(r)/w+')'}],{duration:850,easing:'cubic-bezier(.5,0,.15,1)',fill:'forwards'}).onfinish=end}
 /* home and DAZN Shop: the flower opens petal by petal, already in its own place (beside the name, or in the menu), only bigger. when the page is ready it settles into its real size */
 var F=L.querySelector('.ldfl');ready.then(function(){return wait(Math.max(0,(calm||seen?0:1300)-(performance.now()-t0)))}).then(function(){var T=D.querySelector('.op .ro img')||D.querySelector('.nf .p3 image');if(calm||!T||!F.animate||scrollY>40&&!D.querySelector('.nf')||seen&&performance.now()-t0<900){soft();return}
- T.style.opacity=0;fly(F,T,0,function(r){return Math.min(r.width,r.height)},function(){T.style.opacity='';gone()})});})();</script><link rel="stylesheet" href="style.css">
+ T.style.opacity=0;fly(F,T,0,function(r){return Math.min(r.width,r.height)},function(){T.style.opacity='';gone()})});})();</script><link rel="stylesheet" href="style.css?v=5fc2d302">
 <!--ticket--><style>html:not(#z) body header:not(#z){--t:-224px;background:none!important;box-shadow:none!important}
 html:not(#z) body header:not(#z)::before,html:not(#z) body header:not(#z)::after{content:"";position:absolute;z-index:-1;top:50%;left:50%;width:min(640px,100vw - 20px);height:54px;transform:translate(-50%,-50%);opacity:var(--n);pointer-events:none}
 html:not(#z) body header:not(#z)::after{z-index:-2;inset:auto;top:50%;left:50%;width:calc(min(640px,100vw - 20px) - 6px);height:50px;box-shadow:0 1px 3px rgba(50,38,16,.34),0 12px 24px -6px rgba(50,38,30,.30)}
