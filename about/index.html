@@ -149,10 +149,12 @@ body>main{padding-bottom:0}.cf{margin-top:38px!important;position:relative}.cf::
 .body0>*{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .body0>.lcd,.body0>.keys,.body0>.spk,.body0>.scr{transform:translateZ(.8px)}.body0>.sd{transform:translateZ(1.2px)}
 .pk{position:absolute;left:0;top:0;height:46px;background:#17467C;background-size:1236.5px 46px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.bk{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:#17467C;transform:rotateY(180deg) translateZ(23px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.dr{position:absolute;left:0;top:0;width:197px;height:125px;transform-style:preserve-3d}.dt,.du{position:absolute;inset:0;border-radius:8px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}.du{background:#2A3037}.rdy .dt{background:url(v/w-cover.webp) 50%/100% 100%}
-.ds{position:absolute;left:90px;top:66px;width:210px;height:132px;border-radius:12px;background:rgba(3,6,14,.62);filter:blur(5px);transform:rotate(4.3deg)}
-.rdy .pk{background-image:url(v/w-side.webp)}.rdy .bk{background:#17467C url(v/w-back.webp) 50%/100% 100%}
+.bk{position:absolute;inset:0;border-radius:30px;overflow:hidden;transform:rotateY(180deg) translateZ(23px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dr{position:absolute;left:0;top:0;width:192px;height:118px;transform-style:preserve-3d}.dt{position:absolute;inset:0;border-radius:8px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}.rdy .dt{background:url(v/w-cover.webp) 50%/100% 100%}
+.de,.hw{position:absolute;left:0;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.de{background:linear-gradient(180deg,#8A5A3C 0,#1D4F88 24%,#1D4F88 74%,#A9ADB2 92%)}.hw{background:linear-gradient(180deg,#5A3A28 0,#143560 16%,#0B1626 100%)}
+.hf{position:absolute;left:90px;top:56px;width:212px;height:140px;background:#07090E;transform:translateZ(-10px) rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ds{position:absolute;left:108px;top:72px;width:206px;height:132px;border-radius:14px;background:rgba(3,6,14,.6);filter:blur(7px);transform:rotate(2.9deg)}
+.rdy .pk{background-image:url(v/w-side.webp)}.rdy .bk{background:url(v/w-back.webp) 50%/100% 100%}
 .co{position:absolute;left:0;top:0;background:#23364f;backface-visibility:hidden;-webkit-backface-visibility:hidden}.sd{position:absolute;inset:0;background:#070B16;opacity:0;pointer-events:none}.body0>.sd{border-radius:30px}
 .gsh{position:absolute;left:50%;top:50%;width:1120px;height:900px;margin:-390px 0 0 -560px;pointer-events:none;filter:blur(2.5px)}
 .lcd{box-shadow:inset 0 3px 7px rgba(40,22,4,.62),inset 0 0 0 2px #22190F,0 0 0 2px #5F656E,0 0 0 3px #22262D,0 1px 0 4px rgba(255,255,255,.28)}.keys{box-shadow:inset 0 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.3)}
@@ -466,16 +468,18 @@ var a=document.getElementById('kite'),S=[[a,Stage(a,MEM.kite(M),fly)]];if(!windo
     for(j=0;j<4;j++){g=(k*90+j*30)*PI/180;P.push([C[k][0]+Math.sin(g)*R-W/2,C[k][1]-Math.cos(g)*R-H/2])}}
   /* a solid inside, one pixel in, so no paper shows through where two sides meet */
   var co=function(x,y,w,h,z,f){var e=el("co",t);if(h>D)e.style.borderRadius="29px";e.style.cssText+="width:"+w+"px;height:"+h+"px;transform:translate3d("+(x-w/2)+"px,"+(y-h/2)+"px,"+z+"px) "+f};
-  co(W/2,H/2,W-2.4,H-2.4,D/2-1.2,"");co(W/2,H/2,W-2.4,H-2.4,1.2-D/2,"rotateY(180deg)");
+  co(W/2,H/2,W-2.4,H-2.4,D/2-1.2,"");co(W/2,H/2,W-2.4,H-2.4,15-D/2,"rotateY(180deg)");
   for(k=0;k<4;k++){var o=nm(k*90);co(E[k][0]-o[0]*1.2,E[k][1]-o[1]*1.2,E[k][2]+2,D-2,0,"rotateZ("+k*90+"deg) rotateX(90deg)");for(j=0;j<5;j++){a=(k*90+18*(j+.5))*PI/180;r=(R-1.2)*Math.cos(PI/20);co(C[k][0]+Math.sin(a)*r,C[k][1]-Math.cos(a)*r,(R-1)*PI/10+1.6,D-2,0,"rotateZ("+(k*90+18*(j+.5))+"deg) rotateX(90deg)")}}
   var bk=el("bk",t);F.push({n:[0,0,-1],e:el("sd",bk),v:-1});F.push({n:[0,0,1],e:el("sd",b),v:-1,f:1});
   /* the battery cover: someone was in a hurry. crooked, one side up, and never clicked home */
-  el("ds",bk);var dr=el("dr",t);el("du",dr).style.transform="translateZ(-3px)";el("du",dr).style.transform="translateZ(-1.5px)";var dt0=el("dt",dr);F.push({n:[0,0,-1],e:el("sd",dt0),v:-1});
+  el("ds",bk);el("hf",t);[[196,62,200],[296,126,128],[196,190,200],[96,126,128]].forEach(function(g,i){face(t,"hw",nm(i*90+180),g[0],g[1],7-D/2,g[2],14,i*90+180)});
+  var dr=el("dr",t),dt0=el("dt",dr),DW=192,DH=118,DR=8,DT=7;F.push({n:[0,0,-1],e:el("sd",dt0),v:-1});
+  [[DW/2,0,DW-2*DR,DW-DR,DR],[DW,DH/2,DH-2*DR,DW-DR,DH-DR],[DW/2,DH,DW-2*DR,DR,DH-DR],[0,DH/2,DH-2*DR,DR,DR]].forEach(function(g,i){var q=function(a){var m=nm(a);return[-m[0],m[1],0]};face(dr,"de",q(i*90),g[0],g[1],-DT/2,g[2]+1,DT,i*90);for(var j=0;j<4;j++){var a=i*90+22.5*(j+.5),m=nm(a),z=DR*Math.cos(PI/16);face(dr,"de",q(a),g[3]+m[0]*z,g[4]+m[1]*z,-DT/2,DR*PI/8+1,DT,a)}});
   /* the keys are blocks, each a little loose in its slot. the one used most is the loosest */
   var K=[[".kb",.55],[".kp",1.25],[".kn",.9]].map(function(o){var e=b.querySelector(o[0]),c=el("kc",e),w=e.offsetWidth,h=e.offsetHeight,top=el("kt",c);while(e.firstChild!==c)top.appendChild(e.firstChild);F.push({n:[0,0,1],e:el("sd",top),v:-1,f:1});
     [[w/2,0,w],[w,h/2,h],[w/2,h,w],[0,h/2,h]].forEach(function(g,i){var a=i*90,m=nm(a),V=KH-CH;face(c,"ks",m,g[0],g[1],V/2,g[2]+.3,V,a);face(c,"kb0",[m[0]*.707,m[1]*.707,.707],g[0]-m[0]*CH/2,g[1]-m[1]*CH/2,KH-CH/2,g[2]+.3,(CH*1.414+.4).toFixed(2),a,45)});
     new MutationObserver(go).observe(e,{attributes:true,attributeFilter:["class"]});return{e:e,c:c,l:o[1],p:o[0]===".kp",x:.2,y:.5,vx:0,vy:0,z:0,vz:0,t:0}});
-  K.push({e:dr,l:1.15,f:980,x:.4,y:.6,vx:0,vy:0,z:0,vz:0,t:0,put:function(k){dr.style.transform="translate3d("+(103.5+k.x*1.1).toFixed(2)+"px,"+(66.5+k.y*1).toFixed(2)+"px,-31.5px) rotateY(180deg) rotateZ("+(4.3+k.x*.55).toFixed(2)+"deg) rotateY("+(-3.5+k.x*.8).toFixed(2)+"deg) rotateX("+(1.5+k.y*.6).toFixed(2)+"deg)"}});
+  K.push({e:dr,l:1.15,f:980,x:.4,y:.6,vx:0,vy:0,z:0,vz:0,t:0,put:function(k){dr.style.transform="translate3d("+(100+k.x*.7).toFixed(2)+"px,"+(67+k.y*.6).toFixed(2)+"px,"+(-D/2-7.6)+"px) rotateY(180deg) rotateZ("+(2.9+k.x*.4).toFixed(2)+"deg) rotateY("+(-4.6+k.x*.9).toFixed(2)+"deg) rotateX("+(.8+k.y*.6).toFixed(2)+"deg)"}});
   var pl=b.closest(".radio");new MutationObserver(function(){go()}).observe(pl,{attributes:true,attributeFilter:["class"]});
   var still=matchMedia("(prefers-reduced-motion:reduce)").matches,Y0=-23,X0=13,Z0=-2.4,ry=Y0,rx=X0,vy=0,vx=0,to=null,dn=null,raf=0,last=0,L=[-.38,-.62,.69],py=ry,px=rx,wy=0,wx=0,AC=null;
   /* a loose key hitting the wall of its slot */
