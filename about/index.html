@@ -147,12 +147,11 @@ body>main{padding-bottom:0}.cf{margin-top:38px!important;position:relative}.cf::
 .tn .body0{transform-style:preserve-3d;transform:translateZ(23px);background:none;box-shadow:none}
 .body0::before{content:"";position:absolute;inset:0;opacity:1;mix-blend-mode:normal;border-radius:30px;background:#17467C url(v/w-front.webp) 50%/100% 100%;box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -2px 3px rgba(10,16,30,.34);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .body0>*{backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.body0>.lcd,.body0>.keys,.body0>.spk,.body0>.scr{transform:translateZ(.8px)}.body0>.sd{transform:translateZ(1.2px)}.body0>.glw{transform:translateZ(1.6px)}
+.body0>.lcd,.body0>.keys,.body0>.spk,.body0>.scr{transform:translateZ(.8px)}.body0>.sd{transform:translateZ(1.2px)}
 .pk{position:absolute;left:0;top:0;height:46px;background:#17467C;background-size:1236.5px 46px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .bk{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:#17467C;transform:rotateY(180deg) translateZ(23px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .rdy .pk{background-image:url(v/w-side.webp)}.rdy .bk{background:#17467C url(v/w-back.webp) 50%/100% 100%}
 .sd{position:absolute;inset:0;background:#070B16;opacity:0;pointer-events:none}.body0>.sd{border-radius:30px}
-.glw{position:absolute;inset:0;border-radius:30px;overflow:hidden;pointer-events:none}.gl{position:absolute;left:20%;top:-60%;width:34%;height:220%;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.13) 45%,rgba(255,255,255,.17) 55%,rgba(255,255,255,0))}
 .gsh{position:absolute;left:12px;right:12px;top:22px;bottom:-14px;border-radius:40px;background:rgba(24,28,44,.42);filter:blur(17px);transform:translateY(20px)}
 .lcd{box-shadow:inset 0 3px 7px rgba(40,22,4,.62),inset 0 0 0 2px #22190F,0 0 0 2px #5F656E,0 0 0 3px #22262D,0 1px 0 4px rgba(255,255,255,.28)}.keys{box-shadow:inset 0 3px 4px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.3)}
 .spk g:first-child{stroke:#BFD0E4;opacity:.42}
@@ -448,11 +447,10 @@ var a=document.getElementById('kite'),S=[[a,Stage(a,MEM.kite(M),fly)]];if(!windo
   var F=[],s=0;function plank(x,y,w,a){var e=el("pk",t),i=el("sd",e);e.style.cssText="width:"+(w+.7).toFixed(2)+"px;transform:translate3d("+(x-w/2-.35).toFixed(2)+"px,"+(y-D/2)+"px,0) rotateZ("+a+"deg) rotateX(90deg);background-position:"+(-s+.35).toFixed(2)+"px 0";F.push({n:[Math.sin(a*PI/180),-Math.cos(a*PI/180),0],e:i,v:-1});s+=w}
   var N=9,A=90/N,cw=R*PI/2/N,C=[[W-R,R],[W-R,H-R],[R,H-R],[R,R]],E=[[W/2,0,W-2*R],[W,H/2,H-2*R],[W/2,H,W-2*R],[0,H/2,H-2*R]];
   for(var k=0;k<4;k++){plank(E[k][0],E[k][1],E[k][2],k*90);for(var j=0;j<N;j++){var a=k*90+A*(j+.5),q=a*PI/180,r=R*Math.cos(A*PI/360);plank(C[k][0]+Math.sin(q)*r,C[k][1]-Math.cos(q)*r,cw,a)}}
-  var bk=el("bk",t);F.push({n:[0,0,-1],e:el("sd",bk),v:-1});var fs=el("sd",b);F.push({n:[0,0,1],e:fs,v:-1});var gw=el("glw",b),gl=el("gl",gw);
+  var bk=el("bk",t);F.push({n:[0,0,-1],e:el("sd",bk),v:-1});var fs=el("sd",b);F.push({n:[0,0,1],e:fs,v:-1});
   var still=matchMedia("(prefers-reduced-motion:reduce)").matches,Y0=-23,X0=13,Z0=-2.4,ry=Y0,rx=X0,vy=0,vx=0,to=null,dn=null,raf=0,last=0,L=[-.38,-.62,.69];
   function draw(){var m=new DOMMatrix().rotate(rx*-1,0,0).rotate(0,ry,0).rotate(0,0,Z0);t.style.transform="rotateX("+-rx+"deg) rotateY("+ry+"deg) rotateZ("+Z0+"deg)";
     F.forEach(function(f){var n=f.n,x=m.m11*n[0]+m.m21*n[1]+m.m31*n[2],y=m.m12*n[0]+m.m22*n[1]+m.m32*n[2],z=m.m13*n[0]+m.m23*n[1]+m.m33*n[2],l=Math.max(0,x*L[0]+y*L[1]+z*L[2]),v=Math.max(0,Math.min(n[2]>0?.36:.56,(n[2]>0?.62:.74)-l*(n[2]>0?.95:1.18)));v=Math.round(v*100)/100;if(v!==f.v){f.v=v;f.e.style.opacity=v}});
-    gl.style.transform="translate3d("+(ry-Y0)*-5+"px,"+(rx-X0)*3+"px,0) rotate(18deg)";
     var c=Math.abs(Math.cos(ry*PI/180)),d=Math.abs(Math.cos(rx*PI/180));gs.style.transform="translate(0,"+(20+(1-d)*26)+"px) scale("+(.24+.76*c)+","+(.5+.5*d)+")"}
   function loop(T){raf=0;var dt=Math.min(40,T-last||16)/16.7;last=T;
     if(to){vy+=(to[0]-ry)*.020*dt;vx+=(to[1]-rx)*.020*dt;vy*=Math.pow(.80,dt);vx*=Math.pow(.80,dt);ry+=vy*dt;rx+=vx*dt;if(Math.abs(to[0]-ry)+Math.abs(to[1]-rx)+Math.abs(vy)+Math.abs(vx)<.06){ry=to[0];rx=to[1];vy=vx=0;to=null}}
