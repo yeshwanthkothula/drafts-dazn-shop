@@ -442,11 +442,10 @@ function near(){if(!B.parentNode.classList.contains('fin'))return setTimeout(nea
     new MutationObserver(go).observe(e,{attributes:true,attributeFilter:["class"]});return{e:e,c:c,l:o[1],p:o[0]===".kp",x:.2,y:.5,vx:0,vy:0,z:0,vz:0,t:0}});
   K.push({e:dr,l:1.15,f:980,x:.4,y:.6,vx:0,vy:0,z:0,vz:0,t:0,put:function(k){dr.style.transform="translate3d("+(100+k.x*.7).toFixed(2)+"px,"+(67+k.y*.6).toFixed(2)+"px,"+(-D/2-11.8)+"px) rotateY(180deg) rotateZ("+(2.9+k.x*.4).toFixed(2)+"deg) rotateY("+(-4.6+k.x*.9).toFixed(2)+"deg) rotateX("+(.8+k.y*.6).toFixed(2)+"deg)"}});
   var pl=b.closest(".radio");new MutationObserver(function(){go()}).observe(pl,{attributes:true,attributeFilter:["class"]});
-  var still=matchMedia("(prefers-reduced-motion:reduce)").matches,Y0=-23,X0=13,Z0=-2.4,ry=Y0,rx=X0,vy=0,vx=0,to=null,dn=null,raf=0,last=0,L=[-.38,-.62,.69],py=ry,px=rx,wy=0,wx=0,AC=null;
+  var still=matchMedia("(prefers-reduced-motion:reduce)").matches,Y0=-23,X0=13,Z0=-2.4,ry=Y0,rx=X0,vy=0,vx=0,to=null,dn=null,raf=0,last=0,L=[-.38,-.62,.69],py=ry,px=rx,wy=0,wx=0;
   /* a loose key hitting the wall of its slot */
-  function wake(){var X=window.AudioContext||window.webkitAudioContext;if(!X)return;try{AC=AC||new X();if(AC.state!=="running")AC.resume()}catch(_){}}
-  function tick(k,v){if(!AC||AC.state!=="running")return;var T=AC.currentTime;if(T-k.t<.062+Math.random()*.03)return;k.t=T;var n=AC.sampleRate*.03|0,B=AC.createBuffer(1,n,AC.sampleRate),d=B.getChannelData(0),f=k.f||(k.p?1750:2500+Math.random()*500),i;for(i=0;i<n;i++){var u=i/AC.sampleRate;d[i]=(Math.random()*2-1)*Math.exp(-u*620)*.8+Math.sin(u*f*6.283)*Math.exp(-u*260)*.5+Math.sin(u*f*2.71*6.283)*Math.exp(-u*420)*.25}
-    var S=AC.createBufferSource(),G=AC.createGain(),Q=AC.createBiquadFilter();Q.type="highpass";Q.frequency.value=700;S.buffer=B;S.playbackRate.value=.92+Math.random()*.16;G.gain.value=Math.min(.34,v*.30);S.connect(Q);Q.connect(G);G.connect(AC.destination);S.start()}
+  function wake(){if(window.__fx)window.__fx.wake()}
+  function tick(k,v){var T=performance.now();if(!window.__fx||T-k.t<62+Math.random()*30)return;k.t=T;window.__fx("rat",Math.min(.62,v*.52)*(k.f?1.1:1),k.f?.72:k.p?.9:1.06)}
   function keys(dt,ay,ax){var live=0;K.forEach(function(k){
     [["x","vx",-ay],["y","vy",ax]].forEach(function(o){var p=o[0],v=o[1];k[v]=(k[v]+o[2]*.085*k.l)*Math.pow(.93,dt);k[p]+=k[v]*dt;if(k[p]>1||k[p]<-1){var i=Math.abs(k[v]);k[p]=k[p]>0?1:-1;k[v]*=-.28;if(i>.2)tick(k,i)}if(Math.abs(k[v])>.012)live=1;else k[v]=0});
     var d=k.e.classList.contains("dn")?-13:k.p&&pl.classList.contains("on")?-9:0; /* play stays down while the song plays */k.vz=(k.vz+(d-k.z)*.34*dt)*Math.pow(.58,dt);k.z+=k.vz*dt;if(Math.abs(d-k.z)+Math.abs(k.vz)>.04)live=1;else{k.z=d;k.vz=0}
