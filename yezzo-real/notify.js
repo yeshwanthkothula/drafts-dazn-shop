@@ -32,3 +32,11 @@ const offer2=()=>{if(get('yezzo2-asked')||FRAME||has()&&Notification.permission!
 window.YN={note,news,allow,offer2,open:open2};
 /* the sample shows one, a little after he opens it */
 setTimeout(()=>{if(real2())return;const d=A.find(x=>x.kind==='reply');if(d)note('Zscaler wants a time to talk','Reply before 12:00 today',{d})},7500);const real2=()=>!!window.YR?.on?.()})();
+
+/* Profile: the same air as Jobs. Small groups, not one long list */
+(()=>{const st=document.createElement('style');st.textContent='#v2 .prof{padding:20px 16px 18px}#v2 .prof.g9{padding:5px 16px}#v2 .grp{margin-top:0;padding:26px 10.5px 9px}#v2 .g9 .rw{min-height:62px}#ph #v2 .g9 .rw:first-child{border-top:0}#v2 .pid{margin-bottom:18px}#v2 #sk:empty{display:none}#v2 .prof:has(#sk:empty) .pid{margin-bottom:0}#v2 .out9{margin:22px 0 0;min-height:52px}#v2 .wm2{padding-top:26px}';document.head.append(st);
+const v=$('#v2'),box=v.querySelector('.prof'),all=[...box.querySelectorAll(':scope>.rw')],by=id=>$(id),sws=all.filter(x=>x.getAttribute('role')==='switch');
+$('#hdb').insertAdjacentHTML('beforebegin','<button class="rw t" id="rmb">Reminders<span class="num count zero" id="rm0">0</span></button>');
+$('#rmb').addEventListener('click',e=>{e.stopPropagation();lastTap=$('#rmb');trail=[{name:'Reminders',page:'rem9',from:'Profile'}];$('#undo').classList.remove('on');REMP.page()});
+let at=box;for(const[t,l]of[['Your jobs',[by('#svb'),by('#rmb'),by('#hdb')]],['Your information',all.filter(x=>['resume','gmail'].includes(x.dataset.p))],['Settings',sws]]){const g=document.createElement('div'),b=document.createElement('div');g.className='grp';g.textContent=t;b.className='sheet prof g9';b.append(...l);at.after(g,b);at=b}
+at.insertAdjacentHTML('afterend','<button class="lone red out9" data-p="logout" hidden>Log out</button>');const o=v.querySelector('.out9'),f=facts;window.facts=()=>{f();o.hidden=!window.YR?.on?.();REMP.count()};const fp=fillPage;window.fillPage=T=>T.page==='rem9'?REMP.page():fp(T)})();
