@@ -22,6 +22,8 @@ async function file(d){const n=`Interview ${d.t.replace(/[^\p{L}\p{N} ._-]/gu,''
 function cal(d){const a=$('#ask'),shutC=()=>a.classList.remove('on');a.firstElementChild.innerHTML=`<div class="nav"><span></span><b>Add to calendar</b><span></span></div><div class="opts"><button class="opt" data-c="g"><span>Google Calendar</span></button><button class="opt" data-c="a"><span>Apple Calendar</span></button><button class="opt" data-c="a"><span>Outlook</span></button></div>`;a.onclick=e=>{if(e.target===a)return shutC();const c=e.target.closest('[data-c]')?.dataset.c;if(!c)return;shutC();if(c==='g'){web(gcal(d));say('Google Calendar opens. Tap Save there.')}else file(d)};a.classList.add('on')}
 /* runs before the picture of the button, so the browser knows he asked for it */
 $('#ph').addEventListener('click',e=>{const b=e.target.closest('.sheet [data-a]');if(!b||b.classList.contains('busy'))return;const w=b.closest('.wrap'),d=w?.d,a=b.dataset.a,n=(b.querySelector('.a')||b).textContent.trim();if(!d)return;
+if(a==='lkd'){e.stopPropagation();say('Opening LinkedIn. Easy Apply is there, if the company uses it.');return web('https://www.linkedin.com/jobs/search/?keywords='+q(job(d))+'&location=India')}
+if(a==='save'){const on=!d.saved;setTimeout(()=>say(on?'Saved. It is in your Profile.':'Removed from saved.',on?()=>{tab(2);$('#svb').click()}:null,on?'See it':''),30)}
 if(a==='open'){say('Opening '+from(d)+'.');return web(jobAt(d))}
 if(a==='readoffer'||a==='copy2'||n==='Open the email'||n==='Open the assignment'){if(d.real||a==='copy2'){e.stopPropagation();say('Opening the email in Gmail.')}return web(gm(d))}
 if(a!=='copy')return;
