@@ -292,7 +292,7 @@ el.innerHTML=`<g stroke-width="${f(1.9-.7*s1)}"${mi?' transform="matrix(-1 0 0 1
 /* it leans back a little, turns, goes slightly too far and settles */
 const back=p=>1+2.7*(p-1)**3+1.7*(p-1)**2,go=p=>p<.18?-.3*Math.sin(p/.18*Math.PI/2):-.3+1.3*back((p-.18)/.82);
 function turn(el,on){const from=el._t??0,t0=performance.now(),ms=on?760:380;cancelAnimationFrame(el._r);el._w=on;if(still){el._t=+on;return draw(el,+on)}const f=n=>{const p=Math.min(1,(n-t0)/ms);el._t=on?from+(1-from)*go(p):from*(1-p)**3;draw(el,el._t);if(p<1&&el.isConnected)el._r=requestAnimationFrame(f)};el._r=requestAnimationFrame(f)}
-const chosen=el=>{const b=el.closest('.tabs button,.hide');if(b)return b.matches('.on,.hit');if(el.closest('.mark'))return el.closest('.sheet').classList.contains('saved');if(el.dataset.i==='bell'&&!el.closest('.sw1'))return!el.closest('.rm9.no');return !!el.closest('.sw1')&&el.closest('.wrap').classList.contains('far')};
+const chosen=el=>{const b=el.closest('.tabs button,.hide');if(b)return b.matches('.on,.hit');if(el.closest('.mark'))return el.closest('.sheet').classList.contains('saved');if(el.dataset.i==='bell'&&!el.closest('.sw1'))return!el.closest('.rm9.no');if(el.closest('.lk9'))return true;return !!el.closest('.sw1')&&el.closest('.wrap').classList.contains('far')};
 const look=()=>document.querySelectorAll('#ph .iso').forEach(el=>{const w=chosen(el);if(el._w===undefined){el._w=w;el._t=+w;draw(el,+w)}else if(el._w!==w)turn(el,w)});
 new MutationObserver(r=>{if(r.some(m=>!m.target.classList.contains('iso')))look()}).observe(document.getElementById('ph'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
 document.getElementById('ph').addEventListener('pointerdown',x=>{const h=x.target.closest('.hide');if(h){h.classList.add('hit');setTimeout(()=>h.classList.remove('hit'),900)}});look();return{draw,turn}})();
@@ -587,4 +587,4 @@ const at=A.findIndex(x=>x.kind==='assign');
 A.splice(at,0,AP(0,'HR Careers Desk','You did not apply here','fake','Be careful',[['First email','Today']],[],[],{hot:1}),AP(0,'Swiggy','UX Designer','maybe','Read it',[['Applied','4 Dec'],['Interview','21 Dec'],['Swiggy wrote','Today']],[],[]));
 A.splice(A.findIndex(x=>x.kind==='noTalk')+1,0,AP(1,'Okta','UX Designer','back','Okta wrote',[['Applied','30 Nov'],['Interview','14 Dec'],['Offer','']],[],[],{news:1,dim:1}));
 deal();listApps();$('#sv').textContent=1;$('#sv').classList.remove('zero')},60));
-</script><script>window.YEZZO_GOOGLE=''/* the public id from Google Cloud */</script><script src="links.js?v=43"></script><script src="gmail.js?v=43"></script><script src="face.js?v=43"></script><script src="notify.js?v=43"></script></body></html>
+</script><script>window.YEZZO_GOOGLE=''/* the public id from Google Cloud */</script><script src="links.js?v=44"></script><script src="gmail.js?v=44"></script><script src="face.js?v=44"></script><script src="notify.js?v=44"></script></body></html>
