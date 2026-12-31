@@ -1,5 +1,13 @@
 # YEZZO: every version, and why it changed
 
+## Version 47: same number as the iPhone app
+1 Jan 2027, 04:06
+
+**Why:** The iPhone app moved to version 47, so the web link and the app carry the same number. This work was only for the iPhone app.
+
+**What changed**
+- The version number. The screens on the web are the same as version 45.
+
 ## Version 45: new screens without the cable
 1 Jan 2027, 03:55
 
