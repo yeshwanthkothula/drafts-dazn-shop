@@ -263,8 +263,8 @@ function place(d){return d.f.find(f=>f[0]==='where')[1]}function spot(d){return 
 const logo=(c,n)=>`<span class="logo">${LOGO[c]||c[0]}${n?badge(n,'src'):''}</span>`;
 const tick='<svg class="tick" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.600"><path d="M4 11.500l4.500 4.500L18 6.500"/></svg>';
 const cta=(a,b,act)=>`<button class="cta" data-a="${act}"><span class="a">${a}</span><span class="b">${tick}${b}</span></button>`;
-const probe=document.createElement('span');probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:600 13.5px "Hanken Grotesk"';document.body.append(probe);
-const wid=s=>s==='Offer'?58:wid0(s),wid0=s=>{probe.textContent=s;return Math.ceil(probe.getBoundingClientRect().width)+25};
+const probe=document.createElement('span');probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:600 12px "Hanken Grotesk"';document.body.append(probe);
+const wid=s=>s==='Offer'?58:wid0(s),wid0=s=>{probe.textContent=s;return Math.ceil(probe.getBoundingClientRect().width)+23};
 /* each fact once. The place is under the title, and an application says everything in its sentence and its line */
 const tags=d=>d.n?d.f.filter(f=>f[0]!=='where'&&!(d.dead&&f[0]==='time')):[];
 function sheet(d,inner,mark){const w=document.createElement('div');w.className='wrap';const c=d.n?col(d.n):'var(--green)';
@@ -586,4 +586,4 @@ const at=A.findIndex(x=>x.kind==='assign');
 A.splice(at,0,AP(0,'HR Careers Desk','You did not apply here','fake','Be careful',[['First email','Today']],[],[],{hot:1}),AP(0,'Swiggy','UX Designer','maybe','Read it',[['Applied','4 Dec'],['Interview','21 Dec'],['Swiggy wrote','Today']],[],[]));
 A.splice(A.findIndex(x=>x.kind==='noTalk')+1,0,AP(1,'Okta','UX Designer','back','Okta wrote',[['Applied','30 Nov'],['Interview','14 Dec'],['Offer','']],[],[],{news:1,dim:1}));
 deal();listApps();$('#sv').textContent=1;$('#sv').classList.remove('zero')},60));
-</script><script>window.YEZZO_GOOGLE=''/* the public id from Google Cloud */</script><script src="links.js?v=32"></script><script src="gmail.js?v=32"></script><script src="face.js?v=32"></script><script src="notify.js?v=32"></script></body></html>
+</script><script>window.YEZZO_GOOGLE=''/* the public id from Google Cloud */</script><script src="links.js?v=33"></script><script src="gmail.js?v=33"></script><script src="face.js?v=33"></script><script src="notify.js?v=33"></script></body></html>
