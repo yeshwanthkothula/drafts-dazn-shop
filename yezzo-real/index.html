@@ -457,7 +457,7 @@ const miss=d=>d.m?d.m.split(', '):[],every=()=>[...J,...OLD,...OUT];
 function wants(){const c={};every().forEach(d=>!d.hidden&&miss(d).forEach(m=>c[m]=(c[m]||0)+1));return Object.entries(c).filter(([k,n])=>n>1&&!TC[k]).sort((a,b)=>b[1]-a[1]).slice(0,3)}
 function match(sk,add){let n=0;for(const d of every()){const p=Math.round(28/d.k.length),same=x=>x.toLowerCase()===sk.toLowerCase();if(add&&miss(d).some(same)&&d.k.includes(0)){d.k[d.k.indexOf(0)]=1;d.m=miss(d).filter(x=>!same(x)).join(', ');d.s.push(sk);d.n=Math.min(99,d.n+p);n++}else if(!add&&d.s.includes(sk)){const i=d.k.lastIndexOf(1);if(i>=0)d.k[i]=0;d.s=d.s.filter(x=>x!==sk);d.m=[...miss(d),sk].join(', ');d.n-=p;n++}}
 deal();return n}
-function deal(){const all=every().sort((a,b)=>b.n-a.n),ok=d=>inPlace(d)&&d.age<=since,l=all.filter(ok);OUT=all.filter(d=>!ok(d));J.splice(0,J.length,...l.slice(0,5));OLD.splice(0,OLD.length,...l.slice(5));listJobs();chips()}
+function deal(){const all=every().sort((a,b)=>window.RANK&&a.date&&b.date?RANK(b)-RANK(a):b.n-a.n),ok=d=>inPlace(d)&&d.age<=since,l=all.filter(ok);OUT=all.filter(d=>!ok(d));J.splice(0,J.length,...l.slice(0,5));OLD.splice(0,OLD.length,...l.slice(5));listJobs();chips()}
 function setSkill(sk,add){if(add&&Object.keys(TC).some(x=>x.toLowerCase()===sk.toLowerCase()))return say('You already have it.');const old=TC[sk];if(add)TC[sk]='var(--lilac)';else delete TC[sk];const n=match(sk,add);$('#sk').innerHTML=skills();keep=$('#tv').scrollTop;redo();say(add?n?`${sk} added. ${n} ${n==1?'job fits':'jobs fit'} better.`:`${sk} added.`:`${sk} removed.`,()=>{if(add)delete TC[sk];else TC[sk]=old;match(sk,!add);$('#sk').innerHTML=skills();keep=$('#tv').scrollTop;redo()})}
 /* the mark, the jobs and the skills follow what the resume says */
 const isCode=t=>/develop|engineer|program|software|coder/i.test(t);let coding=false;
@@ -586,4 +586,4 @@ const at=A.findIndex(x=>x.kind==='assign');
 A.splice(at,0,AP(0,'HR Careers Desk','You did not apply here','fake','Be careful',[['First email','Today']],[],[],{hot:1}),AP(0,'Swiggy','UX Designer','maybe','Read it',[['Applied','4 Dec'],['Interview','21 Dec'],['Swiggy wrote','Today']],[],[]));
 A.splice(A.findIndex(x=>x.kind==='noTalk')+1,0,AP(1,'Okta','UX Designer','back','Okta wrote',[['Applied','30 Nov'],['Interview','14 Dec'],['Offer','']],[],[],{news:1,dim:1}));
 deal();listApps();$('#sv').textContent=1;$('#sv').classList.remove('zero')},60));
-</script><script>window.YEZZO_GOOGLE=''/* the public id from Google Cloud */</script><script src="links.js?v=29"></script><script src="gmail.js?v=29"></script><script src="face.js?v=29"></script><script src="notify.js?v=29"></script></body></html>
+</script><script>window.YEZZO_GOOGLE=''/* the public id from Google Cloud */</script><script src="links.js?v=30"></script><script src="gmail.js?v=30"></script><script src="face.js?v=30"></script><script src="notify.js?v=30"></script></body></html>
