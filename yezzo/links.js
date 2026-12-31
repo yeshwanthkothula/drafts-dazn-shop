@@ -22,10 +22,10 @@ async function file(d){const n=`Interview ${d.t.replace(/[^\p{L}\p{N} ._-]/gu,''
 function cal(d){const a=$('#ask'),shutC=()=>a.classList.remove('on');a.firstElementChild.innerHTML=`<div class="nav"><span></span><b>Add to calendar</b><span></span></div><div class="opts"><button class="opt" data-c="g"><span>Google Calendar</span></button><button class="opt" data-c="a"><span>Apple Calendar</span></button><button class="opt" data-c="a"><span>Outlook</span></button></div>`;a.onclick=e=>{if(e.target===a)return shutC();const c=e.target.closest('[data-c]')?.dataset.c;if(!c)return;shutC();if(c==='g'){web(gcal(d));say('Google Calendar opens. Tap Save there.')}else file(d)};a.classList.add('on')}
 /* runs before the picture of the button, so the browser knows he asked for it */
 $('#ph').addEventListener('click',e=>{const b=e.target.closest('.sheet [data-a]');if(!b||b.classList.contains('busy'))return;const w=b.closest('.wrap'),d=w?.d,a=b.dataset.a,n=(b.querySelector('.a')||b).textContent.trim();if(!d)return;
-if(a==='open')return web(jobAt(d));
-if(a==='readoffer'||a==='copy2'||n==='Open the email'||n==='Open the assignment'){if(d.real||a==='copy2')e.stopPropagation();return web(gm(d))}
+if(a==='open'){say('Opening '+from(d)+'.');return web(jobAt(d))}
+if(a==='readoffer'||a==='copy2'||n==='Open the email'||n==='Open the assignment'){if(d.real||a==='copy2'){e.stopPropagation();say('Opening the email in Gmail.')}return web(gm(d))}
 if(a!=='copy')return;
 if(/Calendar/.test(n)){e.stopPropagation();return cal(d)}
-if(/Maps/.test(n))return web('https://www.google.com/maps/search/?api=1&query='+q(d.pl[1].replace(/^at the /,'')));
+if(/Maps/.test(n))return say('Opening Maps.'),web('https://www.google.com/maps/search/?api=1&query='+q(d.pl[1].replace(/^at the /,'')));
 const f=WRITE.find(([r])=>r.test(n)&&r.source!=='call');if(!f)return;const[t,o]=f[1](d);copy(t+end2()).then(ok=>ok?say('Copied. Paste it in your reply.',()=>web(gm(o||d)),'Open Gmail'):say('We could not copy it here.'))},true);
 window.YZ={web,gm,ics,gcal,jobAt}})();
