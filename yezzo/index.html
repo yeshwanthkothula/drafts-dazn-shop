@@ -573,4 +573,17 @@ const CASES=[['Jobs',[
 function play(n,fn,b){clearTimeout(play.t);$('#party').classList.remove('on','yes','open','ready');$('#ask').classList.remove('on');$('#undo').classList.remove('on');NONE=false;$('#off').hidden=$('#net').hidden=$('#ap0').hidden=true;A.splice(0,A.length,...A0.map(same0));J.splice(0,J.length,...J0.map(same0));OLD.length=0;OUT=[];since=1e9;R.places='Hyderabad, Bengaluru, Remote';for(const v of document.querySelectorAll('.view')){v.home=null}coding=false;craft();deal();listApps();document.querySelectorAll('#cas button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn()}
 (document.fonts?.ready||Promise.resolve()).then(()=>{build();deal();craft();A0=A.map(same0);J0=every().map(same0);for(const[h,l]of CASES){const g=document.createElement('h2');g.textContent=h;const v=document.createElement('div');v.className='cas';for(const[n,fn]of l){const b=document.createElement('button');b.textContent=n;b.onclick=()=>play(n,fn,b);v.append(b)}$('#cas').append(g,v)}$('#cas button').setAttribute('aria-pressed',true)});
 
+
+/* the special cases sit inside the piles, one on each card */
+document.fonts.ready.then(()=>setTimeout(()=>{const j=(c,n)=>every().find(d=>d.c===c&&d.n===n);let d;
+d=j('Strava',92);d.note=['You know Strava','You applied in November. No answer came.'];
+d=j('Atlassian',86);d.dead=d.saved=true;d.f=d.f.filter(f=>f[0]!=='hurry');
+d=j('Razorpay',84);d.f=d.f.map(f=>f[0]==='where'?['where','Place not given']:f).filter((f,i,l)=>f[0]!=='where'||l.findIndex(x=>x[0]==='where')===i);d.way='';d.note=['Before you apply','Razorpay did not say where the job is. Ask Razorpay first.'];
+d=j('HackerRank',79);d.note=['Also on LinkedIn','It is the same job, so we show it only once.'];
+d=A.find(x=>x.t==='Zoho'&&x.kind==='offer');d.two='Postman gave you one too. Postman waits until Monday.';
+d=A.find(x=>x.t==='Postman'&&x.kind==='offer');d.chg='Joining date is 2 February. It was 19 January.';
+const at=A.findIndex(x=>x.kind==='assign');
+A.splice(at,0,AP(0,'HR Careers Desk','You did not apply here','fake','Be careful',[['First email','Today']],[],[],{hot:1}),AP(0,'Swiggy','UX Designer','maybe','Read it',[['Applied','4 Dec'],['Interview','21 Dec'],['They wrote','Today']],[],[]));
+A.splice(A.findIndex(x=>x.kind==='noTalk')+1,0,AP(1,'Okta','UX Designer','back','They wrote',[['Applied','30 Nov'],['Interview','14 Dec'],['Offer','']],[],[],{news:1,dim:1}));
+deal();listApps();$('#sv').textContent=1;$('#sv').classList.remove('zero')},60));
 </script></body></html>
