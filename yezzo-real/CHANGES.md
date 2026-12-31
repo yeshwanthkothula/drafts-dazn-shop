@@ -1,0 +1,87 @@
+# YEZZO: every version, and why it changed
+
+## Version 44: the plane looks for jobs, the resume brings them
+01 Jan 2027, 03:44
+
+**Why:** The empty Jobs page did not match the empty Applied page, and the loading bar did not match our design. A heavy bag drawing was tried and dropped.
+
+**What changed**
+- Empty Jobs page is centred, with no description and its own animation.
+- The paper plane circles company logos while looking for jobs.
+- No jobs in a place now has one clear button.
+
+## Version 43: only real signals, no duplicates
+01 Jan 2027, 03:36
+
+**Why:** Opening a job without applying made the app say the job was closed. That was not true, and it breaks trust.
+
+**What changed**
+- Removed the button that guessed.
+- A job moves to Applied only with a confirmation from that company for that job.
+- The same job or application shows once.
+- Smaller bell, turned to the text.
+
+## Version 42: several Gmails, the exact email, replies
+01 Jan 2027, 03:19
+
+**Why:** People apply with two emails. Open the email opened only the inbox. A new application was seen late. Days left were not shown.
+
+**What changed**
+- More than one Gmail.
+- Opens the exact email in the Gmail app.
+- Replies are sent from the app, only after tapping Send.
+- New emails are seen within seconds.
+- Days left and Expired on assignments.
+- One resume page with one Save.
+- Applied cards are as tall as in Jobs.
+
+## Version 41: reminders page, steady cards, log out
+01 Jan 2027, 03:00
+
+**Why:** Tapping one card opened another card's email. Gmail said it was busy. Another person's resume showed old saved jobs. Profile was packed.
+
+**What changed**
+- Cards open where the finger is.
+- Gmail is asked for fewer emails at a time and waits by itself.
+- Saved jobs belong to the person on the resume.
+- Reminders page, log out, and more space in Profile.
+
+## Version 40: faster Gmail and a receipt after applying
+01 Jan 2027, 02:46
+
+**Why:** Emails were read one by one, so 69 jobs took over a minute. The leaving animation showed the wrong name.
+
+**What changed**
+- Many emails are read together and kept on the phone.
+- Applied card flies into Applied, then a receipt shows.
+- The plane circles the logo of the place you go to.
+
+## Version 39: filters and reminders in Applied
+01 Jan 2027, 02:36
+
+**Why:** An assignment had a last day, but nothing reminded about it. Many companies had no logo.
+
+**What changed**
+- Reminders on the card, open or closed.
+- Filters in Applied.
+- Company logos from the emails.
+
+## Version 38: Gmail connected, applied jobs leave Jobs
+01 Jan 2027, 02:28
+
+**Why:** A job stayed in the list after applying.
+
+**What changed**
+- Applications are read from Gmail.
+- A job you applied to moves to Applied.
+- A short animation when leaving the app.
+
+## Version 20: real jobs and a real resume
+01 Jan 2027, 00:55
+
+**Why:** The app should show real jobs for any person, not sample ones.
+
+**What changed**
+- Jobs come from the companies' own public job lists.
+- The resume is read on the phone.
+- Jobs show how old they are.
