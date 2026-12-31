@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 45: new screens without the cable
+1 Jan 2027, 03:55
+
+**Why:** Every small change needed the cable, and a friend who is far away could never get the newest version.
+
+**What changed**
+- The app downloads newer screens by itself and offers to open them.
+- It accepts only sets signed by us, and goes back to the built-in screens if a set does not start.
+- Profile shows the version number.
+
 ## Version 44: the plane looks for jobs, the resume brings them
 01 Jan 2027, 03:44
 
