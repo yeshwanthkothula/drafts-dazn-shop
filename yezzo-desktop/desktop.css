@@ -24,7 +24,7 @@ dialog{width:min(490px,94%);padding:32px;color:var(--ink);max-height:90vh;overfl
 /* Independent desktop shell. Keep the workspace visible beside the navigation. */
 :root{--rail:218px}
 body{padding-left:var(--rail)}
-header{position:fixed;inset:0 auto 0 0;width:var(--rail);border:0;border-right:1px solid var(--line);overflow:auto;z-index:3}
+header{position:fixed;inset:0 auto 0 0;width:var(--rail);border:0;overflow:auto;z-index:3}
 .bar.frame{width:100%;min-height:100%;height:auto;flex-flow:column nowrap;align-items:stretch;justify-content:start;padding:32px 17px 20px;gap:0}
 .brand{margin:0 13px 32px;width:114px}
 .find{padding:10px 12px;background:var(--wash);color:var(--soft);border:1px solid var(--line);border-radius:10px;font-size:14px;margin-bottom:24px}
@@ -56,7 +56,7 @@ body{font-size:1rem;line-height:1.5}
 :focus-visible,.search:focus-within,.setup .drop:focus-within{outline:3px solid var(--focus);outline-offset:3px}
 h1:focus,main:focus{outline:none}
 :focus-visible{scroll-margin:18px}
-nav .active{box-shadow:inset 4px 0 var(--green);font-weight:700}
+nav .active{position:relative;font-weight:700}
 nav a{min-height:46px;height:auto}.tools button{min-height:38px}
 nav small,.note,footer,.meta,.legend,.tag,.save,.filters button,.link,.date,.task .meta,.score small{font-size:.875rem}
 .filters button,.link,.legend,summary,select,.title,.numbers a,.save{min-height:32px}
@@ -221,3 +221,55 @@ nav .ico{width:24px;height:24px}
 @media(max-width:1100px){.metric-label{flex-direction:column;align-items:start}#intro{max-width:64%}}
 @media(max-width:900px){#intro{max-width:none}#hero{padding:17px}.metrics{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}.metric-label{flex-direction:row;align-items:center}}
 @media(max-width:530px){.metric{display:flex;justify-content:space-between;flex-wrap:wrap}.metric-value strong{font-size:24px}.metrics{grid-template-columns:1fr}}
+
+/* Desktop v8 gives the workspace the width released by the navigation. */
+main.frame{width:min(95%,1580px)}
+.mast{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.mast .brand{margin:0 0 0 8px;width:min(61%,112px)}
+#collapse{width:42px;height:44px;justify-content:center;color:var(--soft);border-radius:10px;flex:none}
+#collapse svg{width:23px;height:23px}
+#collapse:hover{background:var(--pale);color:var(--green)}
+@media(min-width:701px){
+ .compact{--rail:84px}
+ .compact .bar.frame{padding:20px 15px 16px}
+ .compact .mast{justify-content:center;margin-bottom:14px}
+ .compact #collapse svg{transform:scaleX(-1)}
+ .compact .mast .brand,.compact nav small{display:none}
+ .compact header :is(nav a,.find,.tools button){height:50px;width:100%;padding:0;justify-content:center;gap:0}
+ .compact header :is(nav a,.find,.tools button) span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .compact .find{background:transparent;border:none;margin-bottom:12px}
+ .compact .find:hover,.compact .tools button:hover{background:var(--wash);color:var(--green)}
+ .compact nav a.active{background:var(--pale)}
+ .compact nav a .ico{width:26px;height:26px}
+}
+@media(max-width:700px){#collapse{display:none}.mast{margin:0}.mast .brand{width:82px;margin:0}}
+.start{padding:48px 20px}
+.start>.ico{color:var(--green);width:52px;height:52px;padding:12px;border-radius:16px;background:var(--pale);margin-bottom:12px}
+.start h3{font-size:21px;color:var(--ink)}
+.start :is(button,a){margin:18px auto 0;width:fit-content}
+.quick,.swap{border-radius:9px;padding:10px 14px;font-weight:700;min-height:42px}
+.quick,.quick:hover,.start .primary:hover,#record .primary:hover{background:var(--green);color:var(--paper)}
+.quick:hover,.start .primary:hover,#record .primary:hover{text-decoration:underline}
+.swap{background:var(--paper);color:var(--green)}
+.initial{background:var(--pale);color:var(--green);font-size:19px;font-weight:bold}
+#record label{display:block;margin-top:14px;font-weight:650}
+#record .picker{display:block;width:100%;margin:0}
+#record :is(input,select){display:block;width:100%;min-height:44px;border:1px solid var(--edge);border-radius:9px;padding:10px 12px;color:var(--ink);background-color:var(--paper);font:inherit;font-weight:500;margin-top:5px}
+#record select{padding-right:40px}
+.row .info{overflow-wrap:anywhere;min-width:0}
+.page .head{flex-wrap:wrap}
+.page .head .search{margin-left:auto}
+@media(max-width:700px){.page .head .search{width:100%}}
+#record .picker{margin-top:5px}
+#record .picker select{margin:0}
+.starters a{min-height:63px;padding:14px 20px;border-top:1px solid var(--line);gap:13px;font-weight:600}
+.starters .ico{color:var(--green)}
+.starters .ico:last-child{margin-left:auto}
+.starters a:hover{text-decoration:underline}
+.starters a:focus-visible{outline-offset:-4px}
+
+/* Keep the selected page identifiable without a left border or heavier artwork. */
+.ico.shared > g[stroke-width="1.90"]{stroke-width:1.5}
+nav .active::after{content:"";position:absolute;right:6px;bottom:6px;width:5px;height:5px;border-radius:50%;background:currentColor}
+@media(min-width:701px){.compact nav .active::after{right:calc(50% - 2.5px);bottom:5px}}
+@media(forced-colors:active){nav .active::after{background:ButtonText}}

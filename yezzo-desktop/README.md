@@ -1,3 +1,17 @@
+# Yezzo Desktop v8
+
+## Why this changed
+
+Thin outline icons, a small active-page dot and keyboard focus rings keep navigation clear without a left stripe or divider. The icon-only sidebar gives the tracker more width. The top button restores labels and remembers the preference. The dashboard expands up to 1580 pixels and shows setup actions until there is an application to track.
+
+The previous example dataset made counts look like personal results. This version starts empty. Add jobs with their URLs and skills, bookmark them, mark them applied, or enter applications directly. Edit stages, dates and tasks in the application dialog.
+
+Personal data uses browser local storage under yezzo.desktop.v8. Clearing site data removes these records. There is no account sync or external job feed. Gmail uses a separate temporary view and requires a configured Google web client in config.js. Switch views from the dashboard while connected.
+
+Checks cover keyboard toggling, persisted state, job and application entry, task completion, deletion, metric filters, simulated Gmail, light and dark themes and narrow viewports.
+
+## Earlier versions
+
 # Yezzo Desktop v7
 
 ## Why this changed

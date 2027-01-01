@@ -1,19 +1,19 @@
 // Desktop profile. Keep the file and extracted text transient, storing only reviewed fields.
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normalize=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
-const original=jobs.map(j=>j.n);
+const jobs=[];
 const required=j=>[...new Set([...j.s,...j.m.split(',').map(v=>v.trim())].filter(Boolean))];
 function scoreResume(){
  for(const j of jobs){
-  j.n=original[j.id];delete j.hits;delete j.gaps;
+  j.n=0;delete j.hits;delete j.gaps;
   if(!data.resume)continue;
   const need=required(j),skills=data.resume.skills.map(normalize);
   j.hits=need.filter(s=>skills.includes(normalize(s)));
   j.gaps=need.filter(s=>!j.hits.includes(s)).join(', ')||'None';
   const title=normalize(data.resume.title).split(/[^a-z0-9]+/).filter(Boolean);
   const words=normalize(j.t).split(/[^a-z0-9]+/).filter(Boolean);
-  const overlap=words.filter(w=>title.includes(w)).length/words.length;
-  j.n=Math.round(100*(data.resume.skills.length?0.4*overlap+0.6*j.hits.length/Math.max(1,need.length):overlap));
+  const overlap=words.filter(w=>title.includes(w)).length/Math.max(1,words.length);
+  j.n=Math.round(100*(data.resume.skills.length&&need.length?0.4*overlap+0.6*j.hits.length/Math.max(1,need.length):overlap));
  }
 }
 async function docText(buffer){
@@ -62,14 +62,14 @@ async function readFile(file){
 }
 function detect(text){
  const t=normalize(text);
- const roles=[...new Set(jobs.map(j=>j.t).concat(['Product Manager','Software Engineer','Frontend Developer','Data Analyst','Graphic Designer','UX Researcher','UI/UX Designer']))];
+ const roles=[...new Set(jobs.map(j=>j.t).concat(['Senior Product Designer','Product Designer','UX Designer','Product Manager','Software Engineer','Frontend Developer','Data Analyst','Graphic Designer','UX Researcher','UI/UX Designer']))];
  const title=roles.sort((a,b)=>b.length-a.length).find(s=>t.includes(normalize(s)))||'';
- const skills=[...new Set([...jobs.flatMap(required),'Sketch','Adobe XD','Illustrator','Photoshop','HTML','CSS','JavaScript','React','Python','SQL','Wireframing','Usability testing'])].filter(s=>t.includes(normalize(s)));
+ const skills=[...new Set([...jobs.flatMap(required),'Figma','User research','Prototyping','Sketch','Adobe XD','Illustrator','Photoshop','HTML','CSS','JavaScript','React','Python','SQL','Wireframing','Usability testing'])].filter(s=>t.includes(normalize(s)));
  return {title,skills};
 }
 function resumePage(){
  const r=data.resume;
- $('#content').innerHTML=`<section class="setup"><h1>Resume</h1><p>Personalize your matches across the 23 sample jobs.</p>
+ $('#content').innerHTML=`<section class="setup"><h1>Resume</h1><p>Compare your title and skills with the jobs you add.</p>
  <form class="panel" id="resumeForm"><h2>${r?'Update your resume':'Add your resume'}</h2><p>Upload a file or fill in the fields below. Review the details before saving.</p>
  <label class="drop" id="drop">${icon('resume')}<strong>Drop your resume here or choose a file</strong><small>Text-based PDF, DOCX or TXT · Up to 5 MB</small><input type="file" id="file" accept=".txt,.pdf,.docx"></label>
  <p role="status" id="result" class="note"></p>
@@ -98,7 +98,7 @@ function resumePage(){
   data.resume={title,skills:[...new Set($('#skills').value.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean))]};
   persist();sort='Best match';location.hash='jobs';toast('Updated your job matches');
  };
- if(r)$('#removeResume').onclick=()=>{delete data.resume;persist();render();$('#role').focus();toast('Sample matching restored')};
+ if(r)$('#removeResume').onclick=()=>{delete data.resume;persist();render();$('#role').focus();toast('Resume removed')};
 }
 
 // Google Identity Services issues short-lived tokens. Never serialize mail or tokens.
@@ -113,7 +113,7 @@ const mailState=(()=>{
   if(page!=='gmail'){
    const input=$('.search input'),typing=input===document.activeElement;
    if(page!=='resume'){
-    if(page==='dashboard'||page==='applied')$('dialog').close();
+    if((page==='dashboard'||page==='applied')&&!$('#record'))$('dialog').close();
     render();if(typing)$('.search input')?.focus();
    }
    return;
@@ -124,10 +124,10 @@ const mailState=(()=>{
   if(active&&['refresh','disconnect','connect'].includes(active))(next&&!next.disabled?next:$('#disconnect')||$('#connect'))?.focus();
  };
  function clear(){
-  epoch++;token='';messages=[];inbox.reset();failed=false;
-  $('dialog').close();$('#detail').replaceChildren();$('#intro').replaceChildren();
+  personal=false;epoch++;token='';messages=[];inbox.reset();failed=false;
+  if(!$('#record')){$('dialog').close();$('#detail').replaceChildren();}$('#intro').replaceChildren();
   if(page==='applied'||page==='dashboard'){filter='All';query=''}
-  if(page==='resume'){$('footer').textContent='Yezzo Desktop · Sample workspace · Version 7';document.body.classList.remove('connected')}clearTimeout(expires);busy=false;
+  if(page==='resume'){$('footer').textContent='Yezzo Desktop · Personal workspace · Version 8';document.body.classList.remove('connected')}clearTimeout(expires);busy=false;
  }
  async function read(){
   const current=++epoch;busy=true;notice='Looking for application updates…';repaint();
@@ -203,13 +203,13 @@ const mailState=(()=>{
     <p id="mailStatus" role="status" class="notice">${esc(notice)}</p>
     ${messages.map(m=>'<a target="_blank" rel="noopener noreferrer" class="mailrow" href="https://mail.google.com/mail/#all/'+encodeURIComponent(m.id)+'">'+esc(m.subject||'No subject')+'<small>'+esc(m.from)+' · '+esc(m.date)+' · Opens Gmail in a new tab</small></a>').join('')}</section>`:
    `<section class="panel invitation"><div class="mailart">${art}</div><div class="invitecopy"><h2>See your job emails in one place</h2>
-   <p>Connect to replace sample applications on your dashboard and in Applied with updates from your inbox.</p>
+   <p>Find application updates in your inbox. Your personal tracker stays separate.</p>
    <button class="primary" id="connect" aria-describedby="privacy">${icon('gmail')} Connect Gmail</button>
    <p class="note" id="privacy">${explanation}</p>
    <p role="status" id="mailStatus" class="notice">${esc(notice)}</p></div></section>`}
    <details class="privacy"><summary>How Yezzo uses your email</summary>
    <p>Yezzo searches the past 90 days for job-related subject lines and shows the sender, subject and date for up to 200 messages. It doesn’t download message bodies or attachments.</p>
-   <p>Applied and Dashboard use these results instead of samples while connected. Inferred stages and corrections stay in this tab. Disconnecting clears them and requests that Google revoke access.</p></details></section>`;
+   <p>Switch between Gmail and your personal tracker on the dashboard. Inferred stages and corrections stay in this tab. Disconnecting clears them and requests that Google revoke access.</p></details></section>`;
   if(token){
    $('#refresh').disabled=busy;$('#refresh').onclick=read;
    $('#disconnect').onclick=()=>{const previous=token;clear();notice='Disconnected from this tab.';repaint();try{google.accounts.oauth2.revoke(previous,()=>{})}catch{}};
