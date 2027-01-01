@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 51: The YEZZO name at the end of Jobs
+1 Jan 2027, 14:58
+
+**Why:** Yeshwanth asked for the logo under the line "Someone is looking for you too.", in the same gray shade.
+
+**What changed**
+- A small YEZZO under the line, in exactly the same gray, light and dark
+- Like the line, it is hidden when there are no jobs
+
 ## Version 50: a last line for Jobs
 1 Jan 2027, 14:50
 
