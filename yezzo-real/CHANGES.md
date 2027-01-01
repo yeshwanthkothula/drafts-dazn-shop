@@ -1,5 +1,16 @@
 # YEZZO: every version, and why it changed
 
+## Version 53: Profile icons move
+1 Jan 2027, 15:05
+
+**Why:** Yeshwanth said the icons should stay 2D and turn thick only when selected or on, and each one should have its own small interaction.
+
+**What changed**
+- Icons are flat and gray until the switch is on or the row is tapped
+- Face lock: the top comes down and locks, and opens when off
+- Names on the lock screen: the name is written when on, wiped when off
+- Gmail: the envelope opens. Resume: the lines are written. Reminders: the clock goes round. Dark mode: a star comes out. Notifications: the bell rings. Saved and Not interested: a small push
+
 ## Version 52: 3D icons in Profile
 1 Jan 2027, 15:02
 
