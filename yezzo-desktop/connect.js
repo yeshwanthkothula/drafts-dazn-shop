@@ -94,19 +94,28 @@ function resumePage(){
  drop.ondragover=e=>e.preventDefault();drop.ondrop=e=>{e.preventDefault();importFile(e.dataTransfer.files[0])};
  $('#file').onchange=e=>importFile(e.target.files[0]);
  form.onsubmit=e=>{
-  e.preventDefault();const title=$('#role').value.trim();if(!title||save.disabled){$('#role').focus();return}
+  e.preventDefault();const title=$('#role').value.trim();if(!title||save.disabled){msg.textContent='Enter a target job title.';$('#role').focus();return}
   data.resume={title,skills:[...new Set($('#skills').value.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean))]};
   persist();sort='Best match';location.hash='jobs';toast('Updated your job matches');
  };
- if(r)$('#removeResume').onclick=()=>{delete data.resume;persist();render();toast('Sample matching restored')};
+ if(r)$('#removeResume').onclick=()=>{delete data.resume;persist();render();$('#role').focus();toast('Sample matching restored')};
 }
 
 // Google Identity Services issues short-lived tokens. Never serialize mail or tokens.
+const webClient=window.YEZZO_WEB_CLIENT_ID?.trim();
 const mailState=(()=>{
  const scope='https://www.googleapis.com/auth/gmail.readonly';
  let token='',messages=[],busy=false,notice='',expires,epoch=0,googleReady=false;
  const connected=()=>!!token;
- const repaint=()=>{if(page==='gmail')render()};
+ const repaint=()=>{
+  const badge=$('nav [href="#gmail"]');
+  if(badge){badge.querySelector('small')?.remove();badge.insertAdjacentHTML('beforeend',mailBadge())}
+  if(page!=='gmail')return;
+  const active=document.activeElement.id;
+  display();
+  const next=document.getElementById(active||'missing');
+  if(active&&['refresh','disconnect','connect'].includes(active))(next&&!next.disabled?next:$('#disconnect')||$('#connect'))?.focus();
+ };
  function clear(){
   epoch++;token='';messages=[];clearTimeout(expires);busy=false;
  }
@@ -131,15 +140,15 @@ const mailState=(()=>{
   }catch(e){
    if(epoch!==current)return;
    if(e.message==='401'){clear();notice='Session expired. Connect Gmail again.'}
-   else notice=e.message==='403'?'Check Gmail API access, test users and the read-only permission in Google Cloud.':'Could not load Gmail. Check your connection and retry.';
+   else notice=e.message==='403'?'Google didn’t allow access. Please reconnect with an eligible account.':'Could not load Gmail. Check your connection and retry.';
   }finally{if(epoch===current)busy=false;repaint()}
  }
  function signIn(){
   const current=++epoch;
-  const fail=()=>{if(current!==epoch)return;busy=false;notice='Sign-in did not finish. Allow pop-ups, check the authorized origin and use an approved Google test account.';repaint()};
+  const fail=()=>{if(current!==epoch)return;busy=false;notice='Sign-in didn’t finish. Allow pop-ups for Yezzo and try again.';repaint()};
   try{
    const oauth=google.accounts.oauth2;
-   const client=oauth.initTokenClient({client_id:data.client,scope,include_granted_scopes:false,error_callback:fail,callback:r=>{
+   const client=oauth.initTokenClient({client_id:webClient,scope,include_granted_scopes:false,error_callback:fail,callback:r=>{
     if(current!==epoch)return;
     if(r.error||!r.access_token||!oauth.hasGrantedAllScopes(r,scope))return fail();
     token=r.access_token;expires=setTimeout(()=>{clear();notice='Session expired. Connect again to refresh.';repaint()},Math.max(1,Number(r.expires_in||3600)-30)*1000);
@@ -149,46 +158,59 @@ const mailState=(()=>{
   }catch{fail()}
  }
  function display(){
-  const origin=location.origin,valid=location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname);
-  $('#content').innerHTML=`<section class="setup"><h1>Gmail</h1><p>Find application confirmations, interview invites and offers in one place.</p>
-  <section class="panel"><h2>${token?'Job emails':'Connect Gmail'}</h2>
-  <p>Google will ask for read-only access to your mailbox. Yezzo searches the last 90 days and displays up to 15 matching senders, subjects and dates. No messages are sent or changed.</p>
-  <p class="note">Messages stay in this tab. They are separate from the sample application tracker.</p>
-  <div class="actions">${token?'<button class="primary" id="refresh">Refresh</button><button class="secondary" id="disconnect">Disconnect</button>':data.client&&valid?'<button class="primary" id="connect">Connect with Google</button>':''}</div>
-  <p class="notice" role="status" id="mailStatus">${esc(notice)}</p>
-  ${messages.map(m=>'<a target="_blank" rel="noopener noreferrer" class="mailrow" href="https://mail.google.com/mail/#all/'+encodeURIComponent(m.id)+'">'+esc(m.subject||'No subject')+'<small>'+esc(m.from)+' · '+esc(m.date)+'</small></a>').join('')}
-  ${token?'':`<details ${data.client&&valid?'':'open'}><summary>Google Cloud setup</summary>
-  <ol><li>Go to <a href="https://console.cloud.google.com/auth/clients/create" target="_blank" rel="noopener noreferrer">Create OAuth client ↗</a>. Choose <b>Web application</b> and name it Yezzo Desktop.</li>
-  <li>${valid?'Add this authorized JavaScript origin <code>'+esc(origin)+'</code>. Leave redirect URIs empty.':'Open the dashboard on localhost or HTTPS to use Google sign-in.'}</li>
-  <li>Enable the <a href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" rel="noopener noreferrer">Gmail API ↗</a> and add your address to <a target="_blank" rel="noopener noreferrer" href="https://console.cloud.google.com/auth/audience">Test users ↗</a> if the project is in testing.</li></ol>
-  <form id="config"><label for="client">Web application client ID</label><input id="client" placeholder="…apps.googleusercontent.com" autocomplete="off" required value="${esc(data.client)}">
-  <p class="note">Use the public web ID only. Never enter a client secret or password.</p><div class="actions"><button class="primary">Save client ID</button></div><p role="alert" class="error" id="configError"></p></form></details>`}
-  </section></section>`;
+  const configured=!!webClient && (location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname));
+  const explanation='Yezzo needs read-only access to your Gmail inbox. It can’t send, edit or delete your emails.';
+  const art=`<svg aria-hidden="true" viewBox="0 0 244 192" width="220" height="174">
+   <circle cx="124" cy="94" r="84" fill="#c6e6d6"/><circle cx="189" cy="47" r="24" fill="#ffdc88"/>
+   <path d="M39 83 112 26Q122 18 132 26L205 83V160H39Z" fill="#17644c"/>
+   <rect x="57" y="42" width="130" height="104" rx="9" fill="white"/>
+   <path d="M77 64h48m-48 13h77m-77 13h61" stroke="#92baa9" stroke-width="6" stroke-linecap="round"/>
+   <path fill="#449e79" d="M39 82 122 131 205 82V157Q205 167 195 167H49Q39 167 39 157Z"/>
+   <path fill="#23845f" d="M40 163 111 112Q122 104 133 112L204 163Q201 167 195 167H49Q43 167 40 163"/>
+   <circle cx="188" cy="146" r="26" fill="#fff"/><circle cx="188" cy="146" r="21" fill="#0b6344"/><path d="m178 146 7 7 13-15" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+   <path d="M24 41v16M16 49h16m179 44h14m-7-7v14" stroke="#2c795d" stroke-width="4" stroke-linecap="round"/></svg>`;
+  $('#content').innerHTML=`<section class="setup mailbox"><h1>Gmail</h1>
+   ${token?`<section class="panel"><h2>Job emails</h2><p>Recent application updates from the last 90 days.</p>
+    <div class="actions"><button class="primary" id="refresh">Refresh</button><button class="secondary" id="disconnect">Disconnect Gmail</button></div>
+    <p id="mailStatus" role="status" class="notice">${esc(notice)}</p>
+    ${messages.map(m=>'<a target="_blank" rel="noopener noreferrer" class="mailrow" href="https://mail.google.com/mail/#all/'+encodeURIComponent(m.id)+'">'+esc(m.subject||'No subject')+'<small>'+esc(m.from)+' · '+esc(m.date)+' · Opens Gmail in a new tab</small></a>').join('')}</section>`:
+   `<section class="panel invitation"><div class="mailart">${art}</div><div class="invitecopy"><h2>See your job emails in one place</h2>
+   <p>Find application confirmations, interview invitations and offers without searching your inbox.</p>
+   <button class="primary" id="connect" aria-describedby="privacy">${icon('gmail')} Connect Gmail</button>
+   <p class="note" id="privacy">${explanation}</p>
+   <p role="status" id="mailStatus" class="notice">${esc(notice)}</p></div></section>`}
+   <details class="privacy"><summary>How Yezzo uses your email</summary>
+   <p>Yezzo searches the past 90 days for job-related subject lines and shows the sender, subject and date for up to 15 messages. It doesn’t download message bodies or attachments.</p>
+   <p>These results stay in this tab and are separate from the sample applications. Disconnecting clears them and requests that Google revoke access.</p></details></section>`;
   if(token){
    $('#refresh').disabled=busy;$('#refresh').onclick=read;
    $('#disconnect').onclick=()=>{const previous=token;clear();notice='Disconnected from this tab.';repaint();try{google.accounts.oauth2.revoke(previous,()=>{})}catch{}};
    return;
   }
-  $('#config').onsubmit=e=>{
-   e.preventDefault();const id=$('#client').value.replace(/\s+/g,'');
-   if(!/^\d+-[a-z0-9_-]+\.apps\.googleusercontent\.com$/i.test(id)){$('#configError').textContent='Enter a public Google Web application client ID.';return}
-   data.client=id;persist();notice='Client ID saved on this browser.';repaint();
+  const button=$('#connect'),msg=$('#mailStatus');
+  const unavailable='Gmail connection is unavailable right now. You can still browse jobs or add your resume.';
+  if(!configured){
+   button.setAttribute('aria-disabled','true');button.setAttribute('aria-describedby','privacy mailStatus');
+   msg.textContent=unavailable;msg.className='note error';
+   return;
+  }
+  button.onclick=()=>{
+   if(googleReady)signIn();
+   else init();
   };
-  const button=$('#connect');if(!button)return;
-  const init=async()=>{
-   button.disabled=true;button.textContent='Loading Google sign-in…';
+  async function init(){
+   button.disabled=true;msg.textContent='Preparing Google sign-in…';
    try{
     if(!googleReady){await loadScript('https://accounts.google.com/gsi/client');googleReady=!!window.google?.accounts?.oauth2}
     if(!googleReady)throw Error();
-    button.textContent='Connect with Google';button.onclick=signIn;
+    msg.textContent=notice;
    }catch{
-    button.textContent='Retry loading Google';button.onclick=init;
-    if(button.isConnected)$('#mailStatus').textContent='Google sign-in could not load. Check network access and content blockers.';
+    button.textContent='Retry Google sign-in';msg.textContent='Google sign-in couldn’t load. Check your connection and try again.';
    }finally{button.disabled=false}
-  };
+  }
   init();
  }
  return {display,connected};
 })();
-function mailBadge(){return '<small>'+(mailState.connected()?'Linked':data.client?'Connect':'Set up')+'</small>'}
+function mailBadge(){return mailState.connected()?'<small>Linked</small>':''}
 function mailPage(){mailState.display()}

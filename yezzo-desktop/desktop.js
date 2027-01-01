@@ -28,7 +28,7 @@ const sample=[
  ['GetYourGuide','Web Designer',3],['Zomato','Interaction Designer',3],['Strava','Visual Designer',3],['OYO','Mobile Designer',3]
 ];
 // Desktop state must never share the keys used by the existing mobile web app.
-const key='yezzo.desktop.v2';
+const key='yezzo.desktop.v3';
 let data={saved:[],apps:sample,dark:false};
 try{Object.assign(data,JSON.parse(localStorage.getItem(key)))}catch{}
 let page,filter='All',sort='Best match',query='',timer;
@@ -42,11 +42,11 @@ const age=j=>j.age<24?j.age+'h ago':Math.ceil(j.age/24)+'d ago';
 const matchApp=j=>data.apps.findIndex(a=>a[0]===j.c&&a[1]===j.t);
 function jobRow(j){
  const on=data.saved.includes(j.id);
- return `<div class="row">${logo(j.c)}<div class="info"><button class="title" data-action="job" data-id="${j.id}">${j.t}</button><div class="meta"><span>${j.c}</span><span>${place(j)}</span><span>${age(j)}</span></div></div>${score(j)}<button class="save ${on?'on':''}" aria-label="${on?'Unsave':'Save'} ${j.c} job" aria-pressed="${on}" data-action="save" data-id="${j.id}">${icon('saved')}</button></div>`;
+ return `<div class="row">${logo(j.c)}<div class="info"><button class="title" aria-label="${j.t} at ${j.c}, ${place(j)}" data-action="job" data-id="${j.id}">${j.t}</button><div class="meta"><span>${j.c}</span><span>${place(j)}</span><span>${age(j)}</span></div></div>${score(j)}<button class="save ${on?'on':''}" aria-label="${on?'Unsave':'Save'} ${j.c} job" aria-pressed="${on}" data-action="save" data-id="${j.id}">${icon('saved')}</button></div>`;
 }
 function appRow(a,task=false){
  const [c,t,k,action,due]=a;
- return `<div class="row ${task?'task':''}">${logo(c)}<div class="info"><button class="title" data-action="app" data-id="${data.apps.indexOf(a)}">${task?action:t}</button><div class="meta"><span>${c}</span>${due?'<span class="'+(due.startsWith('Today')?'orange':'')+'">'+due+'</span>':''}</div></div>${task?'':'<span class="tag">'+stages[k]+'</span>'}${icon('next')}</div>`;
+ return `<div class="row ${task?'task':''}">${logo(c)}<div class="info"><button class="title" aria-label="${task?action:t} at ${c}, ${t}" data-action="app" data-id="${data.apps.indexOf(a)}">${task?action:t}</button><div class="meta"><span>${c}</span>${due?'<span class="'+(due.startsWith('Today')?'orange':'')+'">'+due+'</span>':''}</div></div>${task?'':'<span class="tag">'+stages[k]+'</span>'}${icon('next')}</div>`;
 }
 const pending=()=>data.apps.filter(a=>a[3]);
 function chart(){
@@ -61,8 +61,8 @@ function chart(){
 const link=(text,href)=>'<a class="link" href="#'+href+'">'+text+icon('right')+'</a>';
 function sidebar(){
  const todo=pending();
- return `<aside><section class="panel"><div class="head"><h2>Up next <span class="count">${todo.length}</span></h2>${link('View all','applied/todo')}</div>${todo.slice(0,3).map(a=>appRow(a,true)).join('')||'<p class="empty">You’re all caught up.</p>'}</section>
- <section class="panel"><div class="head"><h2>Application progress</h2>${link('Details','applied')}</div>${chart()}</section></aside>`;
+ return `<aside><section class="panel"><div class="head"><h2>Up next <span class="count">${todo.length}</span></h2>${link('All tasks','applied/todo')}</div>${todo.slice(0,3).map(a=>appRow(a,true)).join('')||'<p class="empty">You’re all caught up.</p>'}</section>
+ <section class="panel"><div class="head"><h2>Application progress</h2>${link('All stages','applied')}</div>${chart()}</section></aside>`;
 }
 function list(){
  const q=query.trim().toLowerCase(),has=(...items)=>items.join(' ').toLowerCase().includes(q);
@@ -88,22 +88,33 @@ function render(){
  $('#intro').innerHTML=`<div class="date">${icon('date')}${now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</div><h1>Good ${hour<12?'morning':hour<18?'afternoon':'evening'}, Yeshwanth</h1>
  <div class="numbers"><a href="#jobs"><strong>${jobs.length}</strong> Job matches</a><a href="#applied"><strong>${data.apps.length}</strong> Applications</a><a href="#saved"><strong>${data.saved.length}</strong> Saved</a></div>`;
  const options=applied?['All','Up next',...stages]:['All','Remote','Hybrid','Office'];
- $('#content').innerHTML=`<div class="${home?'grid':'page'}"><section class="panel"><div class="head"><h2>${home?'Top matches':applied?'Applications':page==='saved'?'Saved jobs':'Job matches'}</h2>${home?link('View all jobs','jobs'):'<label class="search">'+icon('search')+'<input type="search" aria-label="Search" placeholder="Search roles or companies"></label>'}</div>
- <div class="filters">${options.map(s=>'<button data-action="filter" data-value="'+s+'" class="'+(s===filter?'chosen':'')+'" aria-pressed="'+(s===filter)+'">'+s+'</button>').join('')}${applied?'':'<select aria-label="Sort jobs"><option>Best match</option><option>Newest</option></select>'}</div>
+ $('#content').innerHTML=`<div class="${home?'grid':'page'}"><section class="panel"><div class="head"><h2>${home?'Top matches':applied?'Applications':page==='saved'?'Saved jobs':'Job matches'}</h2>${home?link('View all jobs','jobs'):'<label class="search">'+icon('search')+'<input type="search" aria-label="Search roles or companies" placeholder="Search roles or companies"></label>'}</div>
+ <div class="filters" role="group" aria-label="Filters">${options.map(s=>'<button data-action="filter" data-value="'+s+'" class="'+(s===filter?'chosen':'')+'" aria-pressed="'+(s===filter)+'">'+s+'</button>').join('')}${applied?'':'<select aria-label="Sort jobs"><option>Best match</option><option>Newest</option></select>'}</div>
  <div id="rows"></div></section>${home?sidebar():''}</div>`;
  if($('select')){$('select').value=sort;$('select').onchange=e=>{sort=e.target.value;rows()}}
  if($('.search input')){$('.search input').value=query;$('.search input').oninput=e=>{query=e.target.value;rows()}}
  rows();
+ if(!home){
+  const title=$('.page .head h2'),heading=document.createElement('h1');
+  heading.textContent=title.textContent;title.replaceWith(heading);
+ }
 }
-function route(){
+function route(event){
  $('dialog').close();
  const [id,sub]=location.hash.slice(1).split('/');
  page=Object.hasOwn(pages,id)?id:'dashboard';query='';filter=page==='applied'?(sub==='todo'?'Up next':stages[sub]||'All'):'All';render();window.scrollTo(0,0);
  if(page==='dashboard'){const art=$('.st9');art.classList.remove('go');requestAnimationFrame(()=>requestAnimationFrame(()=>art.classList.add('go')))}
  if(sub==='search')$('.search input')?.focus();
+ else if(event)focusHeading();
 }
 const btn=(k,id,t,style='primary')=>'<button class="'+style+'" data-action="'+k+'" data-id="'+id+'">'+t+'</button>';
-function modal(html){$('#detail').innerHTML=html;$('dialog').showModal()}
+function focusHeading(){const h=$('#content h1')||$('#intro h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function modal(html){
+ $('#detail').innerHTML=html;
+ $('#detail h2').id='dialog-title';
+ $('dialog').setAttribute('aria-labelledby','dialog-title');
+ $('dialog').showModal();
+}
 function job(id){
  const j=jobs[id],index=matchApp(j);
  modal(`${logo(j.c)}<h2>${j.t}</h2><p>${j.c} · ${place(j)}</p><h3>${j.n} out of 100 match</h3><p>${data.resume?'Based on title and skill overlap with your resume. These are sample listings.':'Based on the sample product design profile.'}</p><h3>Matching skills</h3>${(j.hits||j.s).map(s=>'<span class="tag">'+s+'</span>').join('')||'None listed'}<h3>Other skills requested</h3><p>${j.gaps||j.m}</p><h3>Source</h3><p>${j.src||'LinkedIn'} · ${age(j)}</p>${index>=0?btn('app',index,'View application'):btn('track',id,'Mark as applied')}${btn('save',id,data.saved.includes(id)?'Remove from saved':'Save job','secondary')}`);
@@ -121,7 +132,7 @@ document.addEventListener('click',e=>{
  case 'theme':data.dark=!data.dark;theme();persist();return;
  case 'reset':query='';filter='All';render();return;
  case 'search':if(location.hash==='#jobs/search')$('.search input').focus();else location.hash='jobs/search';return;
- case 'filter':filter=value;render();return;
+ case 'filter':filter=value;render();$('.filters .chosen').focus();toast($('#rows').children[0]?.classList.contains('empty')?'No results':$('#rows').children.length+' results shown');return;
  case 'job':return job(id);
  case 'app':return application(id);
  case 'save':{
@@ -133,6 +144,8 @@ document.addEventListener('click',e=>{
  default:return;
  }
  persist();render();
+ const target=$('[data-action="'+(action==='save'?'save':action==='track'?'job':'app')+'"][data-id="'+id+'"]');
+ if(target)target.focus();else focusHeading();
 });
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!$('dialog').open&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){e.preventDefault();$('[data-action=search]').click()}});
+$('.skip').onclick=e=>{e.preventDefault();$('#workspace').focus();window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);route();

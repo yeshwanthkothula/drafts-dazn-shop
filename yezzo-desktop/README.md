@@ -1,3 +1,25 @@
+# Yezzo Desktop v3
+
+## Why this changed
+
+The desktop Gmail screen exposed developer setup to end users. The owner now configures a Web application client once per deployment. Users choose Connect Gmail and review Google's consent prompt. No user-facing client IDs, API instructions, password fields or setup links are needed.
+
+This branch changes only yezzo-desktop. Desktop v2, the iPhone project and mobile web are independent. The v3 workspace uses its own browser storage key.
+
+## Owner setup
+
+Serve this directory over HTTPS or run `python3 -m http.server 8759 --bind 127.0.0.1` here. Authorize the exact JavaScript origin, for example `http://localhost:8759`, for a Web application OAuth client. Enable Gmail API and configure the consent audience and test accounts as needed. Set window.YEZZO_WEB_CLIENT_ID in config.js at deployment. Use only the public web client ID. Do not embed secrets. Without configuration the button reports that Gmail is unavailable.
+
+Google Identity Services handles read-only consent. Only matching message headers are requested after the user connects. Results and tokens stay in memory. Disconnect clears local results and requests Google revocation. Sample applications are separate.
+
+## Accessibility checks
+
+Target WCAG 2.2 AA. Added a skip link, accessible dialog titles, visible keyboard focus, focus restoration, non-color navigation indicators, higher-contrast controls, reduced motion and narrow reflow. Removed the single-key shortcut so typing cannot unexpectedly change views.
+
+Checked six pages in both themes and the job dialog with axe-core 4.10.3 in Chromium. No violations were reported by the selected WCAG A and AA rules. Checked horizontal overflow at 320, 768, 1024 and 1200 CSS pixels, skip navigation, filter focus, Escape and dialog focus return, and text resume import. Tested keyboard connection, refresh and disconnect with mocked Google responses, with no live inbox access. These checks do not certify conformance. Live Google consent, further screen reader testing and cross-browser review remain.
+
+---
+
 # Yezzo Desktop v2
 
 ## Why the desktop layout changed

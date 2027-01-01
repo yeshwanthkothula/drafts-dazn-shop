@@ -46,3 +46,65 @@ h1{font-size:clamp(28px,2.8vw,41px)}
 @media(max-width:1070px){.grid{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}#picture{width:38%}.numbers a{font-size:13px}.filters{padding-inline:14px}.task .title{font-size:14px}}
 @media(max-width:900px){:root{--rail:153px}.bar.frame{padding-inline:7px}nav a{font-size:14px;gap:6px;padding:0 9px}nav small,kbd{display:none}.brand{width:102px}.find{padding:8px}.tools button{font-size:14px}aside{grid-template-columns:1fr}#picture{display:none}.setup .panel{padding:18px}}
 @media(max-width:700px){:root{--rail:104px}.brand{width:76px;margin:0 auto 26px}nav a,header .find,.tools button{font-size:13px;flex-direction:column;justify-content:center;height:58px;padding:4px;gap:4px}nav a .ico{display:block}.avatar:after{display:none}.tools .avatar{margin:10px auto}#hero{padding:16px}.numbers a{font-size:11px;padding:0 6px}.meta{gap:4px}.row:not(.task){gap:6px;padding-inline:10px}.head{gap:6px}.setup{margin:24px auto}.setup .panel{padding:14px}.title{font-size:14px}.numbers{row-gap:8px}}
+
+/* Desktop v3. Keep controls and focus distinguishable in both themes. */
+:root{--green:#086b43;--orange:#a5420c;--blue:#195bc3;--edge:#788580;--focus:#0b52b3}
+body.dark{--edge:#91a19b;--focus:#ffdd87}
+body{font-size:1rem;line-height:1.5}
+.skip{position:fixed;z-index:30;top:10px;left:10px;background:var(--paper);color:var(--green);padding:12px 20px;border-radius:6px;transform:translateY(-160%)}
+.skip:focus{transform:none}
+:focus-visible,.search:focus-within,.setup .drop:focus-within{outline:3px solid var(--focus);outline-offset:3px}
+h1:focus,main:focus{outline:none}
+:focus-visible{scroll-margin:18px}
+nav .active{box-shadow:inset 4px 0 var(--green);font-weight:700}
+nav a{min-height:46px;height:auto}.tools button{min-height:38px}
+nav small,.note,footer,.meta,.legend,.tag,.save,.filters button,.link,.date,.task .meta,.score small{font-size:.875rem}
+.filters button,.link,.legend,summary,select,.title,.numbers a,.save{min-height:32px}
+.filters button{border:1px solid var(--edge)}.filters .chosen{border-color:var(--green)}
+.filters .chosen:hover,.primary:hover{opacity:1;text-decoration:underline}
+.filters .chosen{font-weight:700}
+.page h1{font-size:1.65rem;margin:0}
+.title,.meta,.info,.setup,.mailrow,dialog{overflow-wrap:anywhere}
+.find,.search,.setup input,.setup textarea,select{border:1px solid var(--edge)}
+select{padding:7px;border-radius:8px}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}
+.search input{min-width:0}.search{max-width:100%}
+.setup summary{padding:8px 0}.setup .drop{border-width:2px;text-align:center}
+.setup .drop input{width:100%;max-width:330px;color:var(--ink)}
+.setup button,.primary,.secondary{min-height:44px}
+.setup p{max-width:65ch}
+.setup .error{font-weight:600}
+.mailbox{max-width:940px}.mailbox h1{font-size:2rem}
+.mailbox .invitation{display:flex;align-items:stretch;padding:0}
+.mailart{order:2;background:var(--hero);width:34%;flex:none;display:grid;place-items:center;overflow:hidden}
+.mailart svg{width:88%;height:auto;max-width:255px}
+.invitecopy{padding:clamp(24px,3vw,44px);min-width:0}
+.invitecopy h2{font-size:1.6rem;line-height:1.22;margin:0 0 14px}
+.invitecopy button{margin-top:24px;padding:12px 22px;gap:10px}
+#connect[aria-disabled=true]{background:var(--wash);border:1px solid var(--edge);color:var(--soft);cursor:not-allowed;text-decoration:none}
+.invitecopy .note,.setup .note{font-size:.94rem}
+.privacy{padding:0 4px}.privacy p{margin:10px 0}
+.mailrow{min-height:48px}.mailrow small{color:var(--soft)}
+.legend i{border:1px solid var(--edge)}
+#status{max-width:85%;pointer-events:none}
+.st9.go .hh{animation-iteration-count:1}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){button,.filters .chosen,nav .active{border:1px solid ButtonText}nav .active,.filters .chosen{text-decoration:underline}.ico{forced-color-adjust:auto}}
+@media(max-width:1160px){.chart{flex-wrap:wrap}.ring{width:36%}.grid{grid-template-columns:minmax(0,1fr) 310px}.filters select{margin-left:0}.head{flex-wrap:wrap}.task{gap:8px}.task .logo{width:34px;height:34px}.numbers{flex-wrap:wrap;row-gap:12px}}
+@media(max-width:1070px){.grid{grid-template-columns:1fr}.mailart{width:29%}#picture{width:35%}.numbers{max-width:68%}}
+@media(max-width:900px){.numbers{max-width:100%}.mailart{display:none}}
+@media(max-width:700px){
+ body{padding:0}header{position:static;width:100%;border-bottom:1px solid var(--line)}
+ .bar.frame{padding:12px;display:grid;grid-template-columns:1fr auto;gap:12px}
+ .brand{margin:0;width:94px}.tools{grid-row:1;grid-column:2;flex-direction:row;margin:0;padding:0;align-items:center}
+ .tools button{flex-direction:row;height:auto;width:auto;padding:6px;font-size:.85rem}.tools .avatar{width:36px;height:36px;margin:0}
+ .bar nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ nav a,header .find{flex-direction:row;justify-content:center;font-size:.875rem;min-height:42px;height:auto;padding:6px 2px;gap:4px}
+ nav a:nth-child(5){margin:0}nav a:nth-child(5):before{content:none}
+ .find{grid-row:2;grid-column:1/-1;margin:0}.nav svg,nav a .ico{display:none}
+ .row{flex-wrap:wrap}.row .info{min-width:98px}.task .info{min-width:90px}
+ .meta{font-size:.875rem}.meta span+span:before{margin-right:3px}.title{font-size:1rem}
+ .numbers a{font-size:.825rem;padding:0 6px}.setup .invitation .invitecopy{padding:20px}.setup h1{font-size:1.8rem}
+ .page,.setup,#hero{margin-top:16px}.filters{gap:8px}.search{min-width:0}.setup .drop{padding:16px 8px}
+ .chart{gap:15px}.legend{min-width:124px}.ring{min-width:96px}
+}
