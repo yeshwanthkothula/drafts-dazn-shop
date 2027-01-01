@@ -1,3 +1,15 @@
+# Yezzo Desktop v6
+
+## Why this changed
+
+Shared actions should be recognizable across Yezzo platforms. Desktop uses the same vector artwork for Jobs, Applied, Saved, Profile, Resume, Gmail, the moon and directional chevrons as the original Yezzo design. Static resting and selected states keep the desktop independent of native gestures, permissions and animations. Desktop-only commands keep familiar symbols. A common cross closes dialogs and clears search. Dropdowns keep their inset arrows.
+
+The two cross controls have descriptive names and 44 by 44 CSS pixel targets. Enter clears the search and returns focus to the input or closes the dialog and restores focus to its trigger. Escape still dismisses dialogs.
+
+Checked keyboard activation and focus return, desktop reflow, light and dark themes, and simulated Gmail states. Automated axe-core checks are a partial accessibility assessment.
+
+---
+
 # Yezzo Desktop v5
 
 ## Why this changed

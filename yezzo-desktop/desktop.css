@@ -153,3 +153,40 @@ dialog .picker select{color:inherit;font-size:1rem}
 @media(forced-colors:active){
   .picker::after,.privacy summary::after{border-color:ButtonText}
 }
+
+/* Shared Yezzo glyphs with desktop hit areas, focus rings and accessible names. */
+.ico.shared{width:24px;height:24px;overflow:visible}
+.ico.reverse{transform:rotate(180deg);width:20px;height:20px}
+.shared .k{fill:currentColor}.shared .n{fill:none}
+.shared .w{fill:var(--paper)}
+.active .shared .w,.save.on .shared .w{fill:color-mix(in srgb,currentColor 14%,var(--paper))}
+.save.on .shared{fill:none}
+.tools .avatar{display:flex;width:100%;height:auto;min-height:44px;gap:9px;margin:0;padding:6px 10px;background:transparent;color:var(--soft);border-radius:10px;justify-content:flex-start;font-weight:500;font-size:1rem}
+.tools .avatar:hover{color:var(--green);background:var(--wash)}
+.tools .avatar::after{content:none}
+.tools button,.save,dialog .close,.clearquery{min-height:44px;min-width:44px}
+.tools button[data-action=theme]{padding-inline:10px}
+.tools button[data-action=theme] svg{width:24px;height:24px}
+.save{flex:none}
+.close,.clearquery{display:grid;place-items:center;color:var(--ink);background:var(--wash);border-radius:50%;padding:0;flex:none}
+.close:hover,.clearquery:hover{color:var(--green);background:var(--pale)}
+.close .ico,.clearquery .ico{width:22px;height:22px}
+dialog h2{padding-inline-end:38px}
+dialog .close{top:10px;right:10px}
+.search{padding:0 3px 0 12px;min-height:48px;gap:6px;flex-wrap:nowrap}
+.search input{min-height:44px;flex:1;width:14rem;padding:0}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.search .clearquery{background:transparent;border-radius:9px}
+.search .clearquery:hover{background:var(--pale)}
+.clearquery:focus-visible{outline-offset:-4px}
+@media(max-width:900px){nav .ico.shared{width:20px;height:20px}}
+@media(max-width:700px){
+ .bar nav a .ico{display:block;width:19px;height:19px}
+ .bar nav a{flex-direction:column;min-height:58px}
+ .tools .avatar,.tools button[data-action=theme]{width:auto;min-width:44px;padding:4px;justify-content:center;font-size:.875rem}
+ .tools .avatar span,.tools button[data-action=theme] span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .search input{width:0}
+}
+@media(forced-colors:active){.shared .w{fill:Canvas}.shared .k{fill:ButtonText}.ico{stroke:ButtonText}}
+nav .ico{width:24px;height:24px}
+@media(min-width:901px){nav a .ico:not(.shared){padding:2px}}

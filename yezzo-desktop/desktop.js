@@ -1,18 +1,18 @@
 const $=s=>document.querySelector(s);
 const paths={
- resume:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6',
- gmail:'M3 5h18v14H3zM3 6l9 7 9-7',
  dashboard:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
- jobs:'M3 7h18v14H3zM8 7V4h8v3M3 11q9 5 18 0M12 13v3',
- applied:'M3 10 21 3l-7 18-3-8-8-3Zm8 3 10-10',
- saved:'M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z',
  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
- moon:'M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z',
  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
- right:'M4 12h16m-6-6 6 6-6 6',next:'m9 6 6 6-6 6',
+ right:'M4 12h16m-6-6 6 6-6 6',cross:'M6 6l12 12M18 6 6 18',
  date:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16'
 };
-const icon=k=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+// Shared artwork has no platform events. Desktop commands keep their native HTML controls.
+function icon(k,selected=false){
+ const variants=sharedIcons[k==='next'?'back':k];
+ const shape=variants?(variants[Number(selected)]||variants[0]):'<path d="'+paths[k]+'"/>';
+ return '<svg class="ico '+(variants?'shared ':'')+(k==='next'?'reverse':'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+shape+'</svg>';
+}
+$('.close').innerHTML=icon('cross');
 const logo=c=>'<span class="logo" aria-hidden="true">'+logos[c]+'</span>';
 const pages={dashboard:'Dashboard',jobs:'Jobs',applied:'Applied',saved:'Saved',resume:'Resume',gmail:'Gmail'};
 const stages=['Applied','Interview','Offer','Closed'],colors=['#0b8455','#4884e5','#f6ad44','#b9c5cb'];
@@ -42,7 +42,7 @@ const age=j=>j.age<24?j.age+'h ago':Math.ceil(j.age/24)+'d ago';
 const matchApp=j=>data.apps.findIndex(a=>a[0]===j.c&&a[1]===j.t);
 function jobRow(j){
  const on=data.saved.includes(j.id);
- return `<div class="row">${logo(j.c)}<div class="info"><button class="title" aria-label="${j.t} at ${j.c}, ${place(j)}" data-action="job" data-id="${j.id}">${j.t}</button><div class="meta"><span>${j.c}</span><span>${place(j)}</span><span>${age(j)}</span></div></div>${score(j)}<button class="save ${on?'on':''}" aria-label="${on?'Unsave':'Save'} ${j.c} job" aria-pressed="${on}" data-action="save" data-id="${j.id}">${icon('saved')}</button></div>`;
+ return `<div class="row">${logo(j.c)}<div class="info"><button class="title" aria-label="${j.t} at ${j.c}, ${place(j)}" data-action="job" data-id="${j.id}">${j.t}</button><div class="meta"><span>${j.c}</span><span>${place(j)}</span><span>${age(j)}</span></div></div>${score(j)}<button class="save ${on?'on':''}" aria-label="${on?'Unsave':'Save'} ${j.c} job" aria-pressed="${on}" data-action="save" data-id="${j.id}">${icon('saved',on)}</button></div>`;
 }
 function appRow(a,task=false){
  const [c,t,k,action,due]=a;
@@ -82,11 +82,11 @@ function rows(){
 function render(){
  scoreResume();
  const home=page==='dashboard',applied=page==='applied',tracking=live()&&(home||applied);
- $('footer').textContent=live()?'Yezzo Desktop · Gmail applications · Sample job listings · Version 5':'Yezzo Desktop · Sample workspace · Version 5';
- $('.avatar').textContent=live()?'Me':'YK';
- $('.avatar').setAttribute('aria-label',live()?'Me, view profile':'YK Yeshwanth, view sample profile');
+ $('footer').textContent=live()?'Yezzo Desktop · Gmail applications · Sample job listings · Version 6':'Yezzo Desktop · Sample workspace · Version 6';
+ $('.avatar').innerHTML=icon('profile')+'<span>Profile</span>';
+ $('.avatar').setAttribute('aria-label',live()?'Profile':'Profile, sample account');
  document.body.classList.toggle('connected',live());
- $('nav').innerHTML=Object.entries(pages).map(([id,name])=>`<a href="#${id}" ${page===id?'class="active" aria-current="page"':''}>${icon(id)}${name}</a>`).join('');
+ $('nav').innerHTML=Object.entries(pages).map(([id,name])=>`<a href="#${id}" ${page===id?'class="active" aria-current="page"':''}>${icon(id,page===id)}${name}</a>`).join('');
  document.title='Yezzo · '+pages[page];$('#hero').hidden=!home;
  $('nav [href="#gmail"]').insertAdjacentHTML('beforeend',mailBadge());
  $('nav [href="#resume"]').insertAdjacentHTML('beforeend',data.resume?'<small>Added</small>':'<small>Add</small>');
@@ -99,12 +99,18 @@ function render(){
  if(live())$('#intro').innerHTML=`<div class="date">${icon('gmail')} Gmail · Last 90 days</div><h1>Your applications</h1>
  <div class="numbers">${[['Applications','applied',inbox.apps().length],['Interviews','applied/1',inbox.apps().filter(a=>a[2]===1).length],['Offers','applied/2',inbox.apps().filter(a=>a[2]===2).length]].map(([label,href,n])=>'<a href="#'+href+'"><strong>'+(mailState.busy()&&!n?'…':n)+'</strong>'+label+'</a>').join('')}</div>`;
  const options=tracking?(home?['All',...stages]:['All',...stages,'Review']):applied?['All','Up next',...stages]:['All','Remote','Hybrid','Office'];
- $('#content').innerHTML=`<div class="${home?'grid':'page'}"><section class="panel"><div class="head"><h2>${tracking?(home?'Latest applications':'Applications'):home?'Top matches':applied?'Applications':page==='saved'?'Saved jobs':'Job matches'}</h2>${home?(tracking?link('View all','applied'):link('View all jobs','jobs')):'<label class="search">'+icon('search')+'<input type="search" aria-label="Search roles or companies" placeholder="Search roles or companies"></label>'}</div>
+ $('#content').innerHTML=`<div class="${home?'grid':'page'}"><section class="panel"><div class="head"><h2>${tracking?(home?'Latest applications':'Applications'):home?'Top matches':applied?'Applications':page==='saved'?'Saved jobs':'Job matches'}</h2>${home?(tracking?link('View all','applied'):link('View all jobs','jobs')):'<div class="search" role="search">'+icon('search')+'<input type="search" aria-label="Search roles or companies" placeholder="Search roles or companies"><button type="button" class="clearquery" aria-label="Clear search" title="Clear search" hidden>'+icon('cross')+'</button></div>'}</div>
  ${tracking?inbox.status():''}
  <div class="filters" role="group" aria-label="Filters">${options.map(s=>'<button data-action="filter" data-value="'+s+'" class="'+(s===filter?'chosen':'')+'" aria-pressed="'+(s===filter)+'">'+s+'</button>').join('')}${applied||tracking?'':'<span class="picker"><select aria-label="Sort jobs"><option>Best match</option><option>Newest</option></select></span>'}</div>
  <div id="rows"></div></section>${home?(tracking?inbox.side():sidebar()):''}</div>`;
  if($('.filters select')){$('.filters select').value=sort;$('.filters select').onchange=e=>{sort=e.target.value;rows()}}
- if($('.search input')){$('.search input').value=query;$('.search input').oninput=e=>{query=e.target.value;rows()}}
+ const search=$('.search input');
+ if(search){
+  const clear=$('.clearquery');
+  search.value=query;clear.hidden=!query;
+  search.oninput=()=>{query=search.value;clear.hidden=!query;rows()};
+  clear.onclick=()=>{search.value='';search.oninput();search.focus();toast('Search cleared')};
+ }
  rows();
  if(!home){
   const title=$('.page .head h2'),heading=document.createElement('h1');
@@ -162,3 +168,4 @@ document.addEventListener('click',e=>{
 });
 $('.skip').onclick=e=>{e.preventDefault();$('#workspace').focus();window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);route();
+
