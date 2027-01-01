@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 52: 3D icons in Profile
+1 Jan 2027, 15:02
+
+**Why:** Yeshwanth asked for icons in Profile too, in the same 3D kind as the ones in the navigation.
+
+**What changed**
+- Every row has an icon, drawn by the same engine as the bar
+- New drawings: clock, resume, mail, moon, phone, lock
+- When a switch is off its icon is flat and gray. Turn it on and the icon turns solid and green
+
 ## Version 51: The YEZZO name at the end of Jobs
 1 Jan 2027, 14:58
 
