@@ -1,5 +1,19 @@
 # YEZZO: every version, and why it changed
 
+## Version 57: Show the full Jobs experience in the browser
+
+**Why:** The example list hid the office animation even after the last result. Visitors also saw a Gmail connection they could not complete and had to upload a resume to start.
+
+- Show the existing animation after the final loaded job, including in the example. Keep it hidden while loading or empty. Keep real update times exclusive to real searches.
+- Offer resume upload or typed job title from Add, so visitors can try matching without a file.
+- Use the mobile browser viewport and safe areas to avoid a second status bar. Retain the desktop phone preview.
+- Remove Face Lock and lock-screen name controls from the browser because they belong to the phone. Keep browser notification content private. The separate iOS project stays unchanged.
+- Explain when web Google sign-in is unconfigured. Preserve configured sign-in and native integrations. No phone credentials or native permission prompts are copied into the browser.
+
+**Checked in the browser:** Profile shows Dark mode and Notifications. Gmail explains the missing setup. Back from a blank title restores sample jobs. Scrolling past OYO reveals the office illustration.
+
+**Version history:** Start each new iteration from the latest accepted version on a fresh numbered branch. Keep earlier versions and main unchanged. Record the reason, behavior and checks in this file and the commit message.
+
 ## Version 56: An office, a picture that moves, and no more blink
 1 Jan 2027, 15:16
 
