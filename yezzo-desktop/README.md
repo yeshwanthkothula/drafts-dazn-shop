@@ -1,3 +1,13 @@
+# Yezzo Desktop v5
+
+## Why this changed
+
+Browser dropdown arrows were too close to the field edge. Desktop sorting, sample application stages, and Gmail review now share an inset chevron and reserved text space. The Gmail privacy disclosure uses the same alignment. The arrow ignores pointer events so the native field remains clickable.
+
+Checked light and dark themes, sorting and keyboard type-ahead, widths of 1366, 1024 and 320 CSS pixels, and the connected application form with synthetic data. Desktop files only.
+
+---
+
 # Yezzo Desktop v4
 
 ## Why this changed

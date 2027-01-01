@@ -82,7 +82,7 @@ function rows(){
 function render(){
  scoreResume();
  const home=page==='dashboard',applied=page==='applied',tracking=live()&&(home||applied);
- $('footer').textContent=live()?'Yezzo Desktop · Gmail applications · Sample job listings · Version 4':'Yezzo Desktop · Sample workspace · Version 4';
+ $('footer').textContent=live()?'Yezzo Desktop · Gmail applications · Sample job listings · Version 5':'Yezzo Desktop · Sample workspace · Version 5';
  $('.avatar').textContent=live()?'Me':'YK';
  $('.avatar').setAttribute('aria-label',live()?'Me, view profile':'YK Yeshwanth, view sample profile');
  document.body.classList.toggle('connected',live());
@@ -101,9 +101,9 @@ function render(){
  const options=tracking?(home?['All',...stages]:['All',...stages,'Review']):applied?['All','Up next',...stages]:['All','Remote','Hybrid','Office'];
  $('#content').innerHTML=`<div class="${home?'grid':'page'}"><section class="panel"><div class="head"><h2>${tracking?(home?'Latest applications':'Applications'):home?'Top matches':applied?'Applications':page==='saved'?'Saved jobs':'Job matches'}</h2>${home?(tracking?link('View all','applied'):link('View all jobs','jobs')):'<label class="search">'+icon('search')+'<input type="search" aria-label="Search roles or companies" placeholder="Search roles or companies"></label>'}</div>
  ${tracking?inbox.status():''}
- <div class="filters" role="group" aria-label="Filters">${options.map(s=>'<button data-action="filter" data-value="'+s+'" class="'+(s===filter?'chosen':'')+'" aria-pressed="'+(s===filter)+'">'+s+'</button>').join('')}${applied||tracking?'':'<select aria-label="Sort jobs"><option>Best match</option><option>Newest</option></select>'}</div>
+ <div class="filters" role="group" aria-label="Filters">${options.map(s=>'<button data-action="filter" data-value="'+s+'" class="'+(s===filter?'chosen':'')+'" aria-pressed="'+(s===filter)+'">'+s+'</button>').join('')}${applied||tracking?'':'<span class="picker"><select aria-label="Sort jobs"><option>Best match</option><option>Newest</option></select></span>'}</div>
  <div id="rows"></div></section>${home?(tracking?inbox.side():sidebar()):''}</div>`;
- if($('select')){$('select').value=sort;$('select').onchange=e=>{sort=e.target.value;rows()}}
+ if($('.filters select')){$('.filters select').value=sort;$('.filters select').onchange=e=>{sort=e.target.value;rows()}}
  if($('.search input')){$('.search input').value=query;$('.search input').oninput=e=>{query=e.target.value;rows()}}
  rows();
  if(!home){
@@ -133,7 +133,7 @@ function job(id){
 }
 function application(id){
  const [c,t,k,action,due]=data.apps[id];
- modal(`${logo(c)}<h2>${c}</h2><p>${t}</p>${action?'<h3>'+action+'</h3><p>'+due+'</p>':''}<h3>Application stage</h3><select aria-label="Application stage" id="stage">${stages.map((s,i)=>'<option '+(k===i?'selected':'')+'>'+s+'</option>').join('')}</select><p style="margin-top:12px">Changes stay in this desktop demo. No emails are sent.</p>${btn('update',id,'Save stage')}${action?btn('done',id,'Mark task complete','secondary'):''}`);
+ modal(`${logo(c)}<h2>${c}</h2><p>${t}</p>${action?'<h3>'+action+'</h3><p>'+due+'</p>':''}<h3>Application stage</h3><span class="picker"><select aria-label="Application stage" id="stage">${stages.map((s,i)=>'<option '+(k===i?'selected':'')+'>'+s+'</option>').join('')}</select></span><p style="margin-top:12px">Changes stay in this desktop demo. No emails are sent.</p>${btn('update',id,'Save stage')}${action?btn('done',id,'Mark task complete','secondary'):''}`);
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b)return;

@@ -126,3 +126,30 @@ input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}
 #detail .mailrow:hover{text-decoration:underline}
 #detail h2{overflow-wrap:anywhere}
 @media(max-width:600px){.live .ico{display:none}.source,.reviewcopy{padding-inline:14px}.live .tag{padding-inline:6px}.live .info{min-width:140px}}
+
+/* Desktop v5: keep the arrow inside the field, away from its value and border.
+   The native select still handles focus, keyboard navigation and the whole hit area. */
+.picker{display:inline-grid;position:relative;max-width:100%;min-width:0;vertical-align:middle;color:var(--soft)}
+.filters .picker{margin-inline-start:auto}
+.picker select,#correct .picker select{
+  -webkit-appearance:none;appearance:none;
+  width:100%;max-width:100%;min-width:0;min-height:42px;
+  margin:0;padding-block:9px;padding-inline:13px 43px;
+  line-height:1.45;text-overflow:ellipsis;
+}
+dialog .picker{display:grid;width:100%;margin-block-start:6px;color:var(--ink)}
+dialog .picker select{color:inherit;font-size:1rem}
+.picker::after,.privacy summary::after{
+  content:"";display:block;position:absolute;pointer-events:none;
+  top:50%;inset-inline-end:16px;width:8px;height:8px;
+  border:solid currentColor;border-width:0 2px 2px 0;
+  transform:translateY(-70%) rotate(45deg);
+}
+.setup .privacy summary{display:block;position:relative;list-style:none;padding:11px 43px 11px 13px;border-radius:8px}
+.privacy summary::-webkit-details-marker{display:none}
+.privacy summary:hover{background:var(--wash)}
+.privacy[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+@media(max-width:1160px){.filters .picker{margin-inline-start:0}}
+@media(forced-colors:active){
+  .picker::after,.privacy summary::after{border-color:ButtonText}
+}

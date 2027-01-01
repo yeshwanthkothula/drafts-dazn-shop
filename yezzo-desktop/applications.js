@@ -68,7 +68,7 @@ const inbox=(()=>{
    <form id="correct"><h3>${a?'Review details':'Add to Applied'}</h3>
    <label>Company<input name="company" required maxlength="160" value="${esc(a?a[0]:p.employer)}"></label>
    <label>Job title<input name="title" required maxlength="200" value="${esc(a?a[1]:p.title)}"></label>
-   <label>Application stage<select name="stage">${stages.map((s,i)=>'<option '+(i===(a?a[2]:p.stage)?'selected':'')+'>'+s+'</option>').join('')}</select></label>
+   <label>Application stage<span class="picker"><select name="stage">${stages.map((s,i)=>'<option '+(i===(a?a[2]:p.stage)?'selected':'')+'>'+s+'</option>').join('')}</select></span></label>
    <p>Changes apply to this tab only. Gmail stays unchanged.</p>
    <button class="primary">${a?'Save changes':'Add application'}</button>
    <button type="button" class="secondary" id="ignore">${a?'Exclude from tracker':'Dismiss'}</button></form>`);
