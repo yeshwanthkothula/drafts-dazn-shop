@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 55: A minimal picture at the end of Jobs
+1 Jan 2027, 15:10
+
+**Why:** Yeshwanth said the first picture looked too heavy and asked for a minimal one.
+
+**What changed**
+- One quiet building, one lit window with someone looking out, one person walking up
+- Removed: the other people, tree, water tank, dish, street lamp, door and lights. Version 54 keeps the full picture
+- Shorter, so the line and the jobs stay first
+
 ## Version 54: The picture at the end of Jobs
 1 Jan 2027, 15:08
 
