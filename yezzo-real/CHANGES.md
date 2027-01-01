@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 50: a last line for Jobs
+1 Jan 2027, 14:50
+
+**Why:** Yeshwanth saw that other apps end their page with a line of their own. He chose: Someone is looking for you too. No plane, no description, a serif font, and not too big.
+
+**What changed**
+- Jobs ends with one quiet line in a serif font, as big as the page title.
+- It is not there while jobs are loading or when the list is empty.
+
 ## Version 49: company jobs first, LinkedIn after
 1 Jan 2027, 14:03
 
