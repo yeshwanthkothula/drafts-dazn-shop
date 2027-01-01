@@ -1,5 +1,16 @@
 # YEZZO: every version, and why it changed
 
+## Version 54: The picture at the end of Jobs
+1 Jan 2027, 15:08
+
+**Why:** Yeshwanth asked for an illustration with the line "Someone is looking for you too.", and sent another app as a reference for the kind of thing. This is our own scene.
+
+**What changed**
+- An office building in the evening: one desk is empty, someone at the window looks out, and a person with a bag is walking up
+- The lights come on one by one and the person walks in when you scroll to it
+- Light and dark mode. Hidden when there are no jobs
+- Profile icons stay as in version 53
+
 ## Version 53: Profile icons move
 1 Jan 2027, 15:05
 
