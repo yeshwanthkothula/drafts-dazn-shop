@@ -1,5 +1,16 @@
 # YEZZO: every version, and why it changed
 
+## Version 49: company jobs first, LinkedIn after
+1 Jan 2027, 14:03
+
+**Why:** Yeshwanth saw mostly LinkedIn jobs, without skills. He wants jobs straight from the company's own site first, and LinkedIn after them.
+
+**What changed**
+- Strong jobs from the company's own site come first, then the remote job sites, then weaker matches, then LinkedIn.
+- The same job in both places shows once, from the company.
+- LinkedIn jobs have their own heading: From your LinkedIn emails.
+- When a LinkedIn email names a company that is not on the list, the phone looks for that company's own job page and uses it only when the same job is there, in India. Then the card has real skills.
+
 ## Version 48: same number as the iPhone app
 1 Jan 2027
 
