@@ -1,5 +1,7 @@
 const $=s=>document.querySelector(s);
 const paths={
+ resume:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6',
+ gmail:'M3 5h18v14H3zM3 6l9 7 9-7',
  dashboard:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  jobs:'M3 7h18v14H3zM8 7V4h8v3M3 11q9 5 18 0M12 13v3',
  applied:'M3 10 21 3l-7 18-3-8-8-3Zm8 3 10-10',
@@ -12,7 +14,7 @@ const paths={
 };
 const icon=k=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
 const logo=c=>'<span class="logo" aria-hidden="true">'+logos[c]+'</span>';
-const pages={dashboard:'Dashboard',jobs:'Jobs',applied:'Applied',saved:'Saved'};
+const pages={dashboard:'Dashboard',jobs:'Jobs',applied:'Applied',saved:'Saved',resume:'Resume',gmail:'Gmail'};
 const stages=['Applied','Interview','Offer','Closed'],colors=['#0b8455','#4884e5','#f6ad44','#b9c5cb'];
 // Reuse the sample job search. No inbox, calendar or device permissions are involved.
 const sample=[
@@ -26,14 +28,14 @@ const sample=[
  ['GetYourGuide','Web Designer',3],['Zomato','Interaction Designer',3],['Strava','Visual Designer',3],['OYO','Mobile Designer',3]
 ];
 // Desktop state must never share the keys used by the existing mobile web app.
-const key='yezzo.desktop.v1';
+const key='yezzo.desktop.v2';
 let data={saved:[],apps:sample,dark:false};
 try{Object.assign(data,JSON.parse(localStorage.getItem(key)))}catch{}
 let page,filter='All',sort='Best match',query='',timer;
 function toast(s){$('#status').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#status').textContent='',2200)}
 function persist(){try{localStorage.setItem(key,JSON.stringify(data))}catch{toast('Changes are available only in this tab.')}}
-function theme(){document.body.classList.toggle('dark',data.dark);$('[data-action=theme]').innerHTML=icon(data.dark?'sun':'moon')}
-theme();$('[data-action=search]').innerHTML=icon('search');
+function theme(){document.body.classList.toggle('dark',data.dark);$('[data-action=theme]').innerHTML=icon(data.dark?'sun':'moon')+'<span>'+(data.dark?'Light mode':'Dark mode')+'</span>'}
+theme();$('[data-action=search]').insertAdjacentHTML('afterbegin',icon('search'));
 const score=j=>'<div class="score '+(j.n>=85?'':j.n>=80?'blue':j.n>=70?'orange':'gray')+'">'+j.n+'<small>Match</small></div>';
 const place=j=>j.mode==='Remote'?'Remote':j.city+' ('+j.mode.toLowerCase()+')';
 const age=j=>j.age<24?j.age+'h ago':Math.ceil(j.age/24)+'d ago';
@@ -74,9 +76,14 @@ function rows(){
  $('#rows').innerHTML=html||`<div class="empty"><h3>${page==='saved'&&!data.saved.length?'No saved jobs yet':'No results'}</h3><p>${page==='saved'&&!data.saved.length?'Use the bookmark on a job to save it here.':'Try another search or filter.'}</p><br><a class="link" style="justify-content:center" href="#jobs" data-action="reset">Browse all jobs ${icon('right')}</a></div>`;
 }
 function render(){
+ scoreResume();
  const home=page==='dashboard',applied=page==='applied';
  $('nav').innerHTML=Object.entries(pages).map(([id,name])=>`<a href="#${id}" ${page===id?'class="active" aria-current="page"':''}>${icon(id)}${name}</a>`).join('');
  document.title='Yezzo · '+pages[page];$('#hero').hidden=!home;
+ $('nav [href="#gmail"]').insertAdjacentHTML('beforeend',mailBadge());
+ $('nav [href="#resume"]').insertAdjacentHTML('beforeend',data.resume?'<small>Added</small>':'<small>Add</small>');
+ if(page==='resume')return resumePage();
+ if(page==='gmail')return mailPage();
  const now=new Date(),hour=now.getHours();
  $('#intro').innerHTML=`<div class="date">${icon('date')}${now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</div><h1>Good ${hour<12?'morning':hour<18?'afternoon':'evening'}, Yeshwanth</h1>
  <div class="numbers"><a href="#jobs"><strong>${jobs.length}</strong> Job matches</a><a href="#applied"><strong>${data.apps.length}</strong> Applications</a><a href="#saved"><strong>${data.saved.length}</strong> Saved</a></div>`;
@@ -99,7 +106,7 @@ const btn=(k,id,t,style='primary')=>'<button class="'+style+'" data-action="'+k+
 function modal(html){$('#detail').innerHTML=html;$('dialog').showModal()}
 function job(id){
  const j=jobs[id],index=matchApp(j);
- modal(`${logo(j.c)}<h2>${j.t}</h2><p>${j.c} · ${place(j)}</p><h3>${j.n} out of 100 match</h3><p>Based on the sample product design profile.</p><h3>Matching skills</h3>${j.s.map(s=>'<span class="tag">'+s+'</span>').join('')}<h3>Other skills requested</h3><p>${j.m}</p><h3>Source</h3><p>${j.src||'LinkedIn'} · ${age(j)}</p>${index>=0?btn('app',index,'View application'):btn('track',id,'Mark as applied')}${btn('save',id,data.saved.includes(id)?'Remove from saved':'Save job','secondary')}`);
+ modal(`${logo(j.c)}<h2>${j.t}</h2><p>${j.c} · ${place(j)}</p><h3>${j.n} out of 100 match</h3><p>${data.resume?'Based on title and skill overlap with your resume. These are sample listings.':'Based on the sample product design profile.'}</p><h3>Matching skills</h3>${(j.hits||j.s).map(s=>'<span class="tag">'+s+'</span>').join('')||'None listed'}<h3>Other skills requested</h3><p>${j.gaps||j.m}</p><h3>Source</h3><p>${j.src||'LinkedIn'} · ${age(j)}</p>${index>=0?btn('app',index,'View application'):btn('track',id,'Mark as applied')}${btn('save',id,data.saved.includes(id)?'Remove from saved':'Save job','secondary')}`);
 }
 function application(id){
  const [c,t,k,action,due]=data.apps[id];
@@ -110,7 +117,7 @@ document.addEventListener('click',e=>{
  const {action,value}=b.dataset,id=Number(b.dataset.id);
  switch(action){
  case 'close':return $('dialog').close();
- case 'profile':return modal('<h2>Yeshwanth Kothula</h2><p>Sample profile · Senior Product Designer</p><h3>Skills</h3><p>Figma, design systems, prototyping, accessibility and user research</p><h3>Desktop workspace</h3><p>This demo uses sample listings and applications. Bookmarks and progress are stored only in this browser.</p>'+btn('close',0,'Done'));
+ case 'profile':return modal('<h2>Yeshwanth Kothula</h2><p>Sample profile · Senior Product Designer</p><h3>Skills</h3><p>Figma, design systems, prototyping, accessibility and user research</p><h3>Desktop workspace</h3><p>Listings and applications are examples. Your resume settings and bookmarks stay in this browser. Gmail is optional.</p>'+btn('close',0,'Done'));
  case 'theme':data.dark=!data.dark;theme();persist();return;
  case 'reset':query='';filter='All';render();return;
  case 'search':if(location.hash==='#jobs/search')$('.search input').focus();else location.hash='jobs/search';return;
@@ -127,5 +134,5 @@ document.addEventListener('click',e=>{
  }
  persist();render();
 });
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!$('dialog').open&&e.target.tagName!=='INPUT'){e.preventDefault();$('[data-action=search]').click()}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!$('dialog').open&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){e.preventDefault();$('[data-action=search]').click()}});
 window.addEventListener('hashchange',route);route();

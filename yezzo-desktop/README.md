@@ -1,3 +1,30 @@
+# Yezzo Desktop v2
+
+## Why the desktop layout changed
+
+A fixed left menu keeps jobs, applications, saved roles, Resume and Gmail accessible while the main workspace changes. All changes live under yezzo-desktop. Mobile web and iOS remain separate.
+
+## Run locally
+
+From this folder run `python3 -m http.server 8759 --bind 127.0.0.1` and visit `http://localhost:8759/` in a regular browser.
+
+## Resume
+
+Choose Resume, then import a text-based PDF (first ten pages), DOCX or TXT up to 5 MB. Review the detected title and skills or enter them manually. The saved fields stay in browser storage under yezzo.desktop.v2. No resume file is uploaded. The desktop uses its own copies of the existing PDF.js library and worker. Matching uses title word overlap (40%) and listed skills (60%), or title only when no skills are given. Job listings and the application tracker are samples.
+
+## Gmail
+
+1. In Google Cloud, use a Web application OAuth client with the authorized JavaScript origin `http://localhost:8759`. The iOS client stays separate.
+2. Enable Gmail API and include your Google account in the test audience if required.
+3. Under Gmail, save the public web client ID locally, choose Connect with Google and review the read-only permission. Never enter a secret.
+4. Up to 15 job-related sender, subject and date records from the last 90 days appear in Gmail, separate from example applications. No mail is sent. Tokens and messages are held in tab memory. Disconnect to end the session and request revocation.
+
+## Checks and limitations
+
+The local server responded successfully. Script checks exercised all six routes with a simulated DOM, title and skill extraction, score updates and restoration, and the client ID form. Live Google authorization requires a configured web client and user consent.
+
+---
+
 # Yezzo Desktop v1
 
 Open `index.html` in a desktop browser. No build or account is required.
