@@ -190,3 +190,34 @@ dialog .close{top:10px;right:10px}
 @media(forced-colors:active){.shared .w{fill:Canvas}.shared .k{fill:ButtonText}.ico{stroke:ButtonText}}
 nav .ico{width:24px;height:24px}
 @media(min-width:901px){nav a .ico:not(.shared){padding:2px}}
+
+/* v7 keeps the source with the heading and the actions in reading order. */
+#hero{padding:20px 30px;margin:22px 0 16px}
+#intro h1{margin:6px 0 10px}
+.dash-source,.metric-label,.metric-value{display:flex;align-items:center;gap:9px}
+.dash-source{flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:600}
+.dash-source span{background:var(--paper);color:var(--deep);padding:4px 11px;border-radius:20px}
+.dash-source a{min-height:32px;gap:5px;text-decoration:underline;text-underline-offset:3px}
+.dash-source a:hover{color:inherit;text-decoration-thickness:2px}
+.dash-source .ico{width:17px}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.metric{display:grid;align-content:space-between;gap:9px;padding:15px 18px;background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 4px #17392204;--accent:var(--green)}
+.metric-wait{--accent:var(--blue)}
+.metric-interview{--accent:#6844ae}
+.metric-offer{--accent:var(--orange)}
+.metric-todo,.metric-gmail{--accent:#af354f}
+.dark .metric-interview{--accent:#c8afff}
+.dark .metric-todo,.dark .metric-gmail{--accent:#ffa4b5}
+.metric-label{font-weight:650}
+.metric-label i{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;color:var(--accent);background:color-mix(in srgb,currentColor 10%,var(--paper))}
+.metric-label .ico{width:19px;height:19px}
+.metric-value{justify-content:space-between}
+.metric-value strong{font-size:32px;letter-spacing:-.04em;line-height:1.1}
+.metric-value .ico{color:var(--soft)}
+.metric:is(:hover,:focus-visible){border-color:var(--green)}
+.metric:is(:hover,:focus-visible) .metric-label{text-decoration:underline;text-underline-offset:3px}
+#resultCount{color:var(--soft);font-size:14px;padding:0 20px 14px}
+@media(max-width:1230px){.metrics{gap:10px}.metric{padding:13px}.metric-label{font-size:14px;gap:6px}}
+@media(max-width:1100px){.metric-label{flex-direction:column;align-items:start}#intro{max-width:64%}}
+@media(max-width:900px){#intro{max-width:none}#hero{padding:17px}.metrics{grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}.metric-label{flex-direction:row;align-items:center}}
+@media(max-width:530px){.metric{display:flex;justify-content:space-between;flex-wrap:wrap}.metric-value strong{font-size:24px}.metrics{grid-template-columns:1fr}}

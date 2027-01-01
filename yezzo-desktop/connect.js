@@ -127,7 +127,7 @@ const mailState=(()=>{
   epoch++;token='';messages=[];inbox.reset();failed=false;
   $('dialog').close();$('#detail').replaceChildren();$('#intro').replaceChildren();
   if(page==='applied'||page==='dashboard'){filter='All';query=''}
-  if(page==='resume'){$('footer').textContent='Yezzo Desktop · Sample workspace · Version 6';document.body.classList.remove('connected')}clearTimeout(expires);busy=false;
+  if(page==='resume'){$('footer').textContent='Yezzo Desktop · Sample workspace · Version 7';document.body.classList.remove('connected')}clearTimeout(expires);busy=false;
  }
  async function read(){
   const current=++epoch;busy=true;notice='Looking for application updates…';repaint();

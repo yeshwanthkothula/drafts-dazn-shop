@@ -1,5 +1,9 @@
 const $=s=>document.querySelector(s);
 const paths={
+ wait:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6.8V12l3.6 2.3',
+ offer:'M4 9h16v12H4zM2.5 5.5h19v4h-19zM12 6v15M12 5.5C2 6 6-4 12 5.5 18-4 22 6 12 5.5Z',
+ todo:'M9 5h12M9 12h12M9 19h12M2 4l1.5 1.5L6 2.8M2 11l1.5 1.5L6 9.8M2 18l1.5 1.5L6 16.8',
+ interview:'M5 4h14q2 0 2 2v9q0 2-2 2h-8l-6 4v-4q-2 0-2-2V6q0-2 2-2ZM7 9h10M7 13h6',
  dashboard:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
@@ -28,9 +32,10 @@ const sample=[
  ['GetYourGuide','Web Designer',3],['Zomato','Interaction Designer',3],['Strava','Visual Designer',3],['OYO','Mobile Designer',3]
 ];
 // Desktop state must never share the keys used by the existing mobile web app.
-const key='yezzo.desktop.v4';
+const key='yezzo.desktop.v7';
 let data={saved:[],apps:sample,dark:false};
-try{Object.assign(data,JSON.parse(localStorage.getItem(key)))}catch{}
+// Read existing preferences once, but never write into a previous desktop workspace.
+try{Object.assign(data,JSON.parse(localStorage.getItem(key)||localStorage.getItem('yezzo.desktop.v4')))}catch{}
 let page,filter='All',sort='Best match',query='',timer;
 function toast(s){$('#status').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#status').textContent='',2200)}
 function persist(){try{localStorage.setItem(key,JSON.stringify(data))}catch{toast('Changes are available only in this tab.')}}
@@ -49,6 +54,21 @@ function appRow(a,task=false){
  return `<div class="row ${task?'task':''}">${logo(c)}<div class="info"><button class="title" aria-label="${task?action:t} at ${c}, ${t}" data-action="app" data-id="${data.apps.indexOf(a)}">${task?action:t}</button><div class="meta"><span>${c}</span>${due?'<span class="'+(due.startsWith('Today')?'orange':'')+'">'+due+'</span>':''}</div></div>${task?'':'<span class="tag">'+stages[k]+'</span>'}${icon('next')}</div>`;
 }
 const pending=()=>data.apps.filter(a=>a[3]);
+// Cards and drill-downs share predicates so the displayed totals always reconcile.
+const waiting=a=>a[2]===0&&!a[3];
+function overview(){
+ const connected=live(),pool=connected?inbox.apps():data.apps;
+ const cards=[
+  ['applied','Applications',pool.length,'applied','All stages'],
+  ['wait','Awaiting reply',pool.filter(waiting).length,'applied/waiting','Applied, no open task'],
+  ['interview','Interviews',pool.filter(a=>a[2]===1).length,'applied/1','Interview stage'],
+  ['offer','Offers',pool.filter(a=>a[2]===2).length,'applied/2','Offer stage'],
+  connected?['gmail','Needs review',inbox.reviews(),'applied/review','Unconfirmed emails']:['todo','Needs attention',pending().length,'applied/todo','Open tasks']
+ ];
+ const pendingLoad=connected&&!inbox.synced()&&(mailState.busy()||mailState.error());
+ return '<section class="metrics" aria-label="Application overview">'+cards.map(([glyph,label,value,path,detail])=>
+  `<a class="metric metric-${glyph}" href="#${path}" aria-label="${label}, ${pendingLoad?'count unavailable':value}, ${detail}"><span class="metric-label"><i>${icon(glyph)}</i>${label}</span><span class="metric-value"><strong>${pendingLoad?'—':value}</strong>${icon('right')}</span></a>`).join('')+'</section>';
+}
 function chart(){
  const pool=live()?inbox.apps():data.apps;
  let at=0,parts=[],rows='';
@@ -69,20 +89,26 @@ const live=()=>mailState.connected();
 function list(){
  if(live()&&(page==='dashboard'||page==='applied'))return inbox.list();
  const q=query.trim().toLowerCase(),has=(...items)=>items.join(' ').toLowerCase().includes(q);
- if(page==='applied')return data.apps.filter(a=>has(a[0],a[1],a[3])&&(filter==='All'||(filter==='Up next'?a[3]:stages[a[2]]===filter))).map(a=>appRow(a)).join('');
+ if(page==='applied')return data.apps.filter(a=>has(a[0],a[1],a[3])&&(filter==='All'||(filter==='Up next'?a[3]:filter==='Awaiting reply'?waiting(a):stages[a[2]]===filter))).map(a=>appRow(a)).join('');
  let pool=jobs.filter(j=>(page!=='saved'||data.saved.includes(j.id))&&has(j.c,j.t,j.city,j.mode,...j.s)&&(filter==='All'||filter===j.mode));
  pool.sort((a,b)=>sort==='Newest'?a.age-b.age:b.n-a.n);
  return pool.slice(0,page==='dashboard'?7:pool.length).map(jobRow).join('');
 }
 function rows(){
  const html=list();
- if(live()&&(page==='dashboard'||page==='applied')){$('#rows').innerHTML=html||inbox.empty();return}
- $('#rows').innerHTML=html||`<div class="empty"><h3>${page==='saved'&&!data.saved.length?'No saved jobs yet':'No results'}</h3><p>${page==='saved'&&!data.saved.length?'Use the bookmark on a job to save it here.':'Try another search or filter.'}</p><br><a class="link" style="justify-content:center" href="#jobs" data-action="reset">Browse all jobs ${icon('right')}</a></div>`;
+ if(live()&&(page==='dashboard'||page==='applied'))$('#rows').innerHTML=html||inbox.empty();
+ else $('#rows').innerHTML=html||`<div class="empty"><h3>${page==='saved'&&!data.saved.length?'No saved jobs yet':'No results'}</h3><p>${page==='saved'&&!data.saved.length?'Use the bookmark on a job to save it here.':'Try another search or filter.'}</p><br><a class="link" style="justify-content:center" href="#jobs" data-action="reset">Browse all jobs ${icon('right')}</a></div>`;
+ if(page==='applied'){
+  const n=document.querySelectorAll('#rows > .row').length;
+  const context=filter==='Awaiting reply'?'Applied with no open task or later stage recorded.':filter==='Review'?'Unconfirmed emails are excluded from application totals.':filter==='Up next'?'Open tasks across all application stages.':'';
+  $('#resultCount').textContent=(filter==='Review'?'Emails':filter==='Up next'?'Tasks':'Applications')+' shown · '+n+(context?' — '+context:'');
+ }
+
 }
 function render(){
  scoreResume();
  const home=page==='dashboard',applied=page==='applied',tracking=live()&&(home||applied);
- $('footer').textContent=live()?'Yezzo Desktop · Gmail applications · Sample job listings · Version 6':'Yezzo Desktop · Sample workspace · Version 6';
+ $('footer').textContent=live()?'Yezzo Desktop · Gmail applications · Sample job listings · Version 7':'Yezzo Desktop · Sample workspace · Version 7';
  $('.avatar').innerHTML=icon('profile')+'<span>Profile</span>';
  $('.avatar').setAttribute('aria-label',live()?'Profile':'Profile, sample account');
  document.body.classList.toggle('connected',live());
@@ -93,16 +119,18 @@ function render(){
  if(page==='resume'||page==='gmail')$('#intro').replaceChildren();
  if(page==='resume')return resumePage();
  if(page==='gmail')return mailPage();
- const now=new Date(),hour=now.getHours();
- $('#intro').innerHTML=`<div class="date">${icon('date')}${now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</div><h1>Good ${hour<12?'morning':hour<18?'afternoon':'evening'}, Yeshwanth</h1>
- <div class="numbers"><a href="#jobs"><strong>${jobs.length}</strong> Job matches</a><a href="#applied"><strong>${data.apps.length}</strong> Applications</a><a href="#saved"><strong>${data.saved.length}</strong> Saved</a></div>`;
- if(live())$('#intro').innerHTML=`<div class="date">${icon('gmail')} Gmail · Last 90 days</div><h1>Your applications</h1>
- <div class="numbers">${[['Applications','applied',inbox.apps().length],['Interviews','applied/1',inbox.apps().filter(a=>a[2]===1).length],['Offers','applied/2',inbox.apps().filter(a=>a[2]===2).length]].map(([label,href,n])=>'<a href="#'+href+'"><strong>'+(mailState.busy()&&!n?'…':n)+'</strong>'+label+'</a>').join('')}</div>`;
- const options=tracking?(home?['All',...stages]:['All',...stages,'Review']):applied?['All','Up next',...stages]:['All','Remote','Hybrid','Office'];
- $('#content').innerHTML=`<div class="${home?'grid':'page'}"><section class="panel"><div class="head"><h2>${tracking?(home?'Latest applications':'Applications'):home?'Top matches':applied?'Applications':page==='saved'?'Saved jobs':'Job matches'}</h2>${home?(tracking?link('View all','applied'):link('View all jobs','jobs')):'<div class="search" role="search">'+icon('search')+'<input type="search" aria-label="Search roles or companies" placeholder="Search roles or companies"><button type="button" class="clearquery" aria-label="Clear search" title="Clear search" hidden>'+icon('cross')+'</button></div>'}</div>
- ${tracking?inbox.status():''}
+ if(home){
+  const now=new Date(),hour=now.getHours();
+  const date=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  const name=live()?'Your applications':'Good '+(hour<12?'morning':hour<18?'afternoon':'evening')+', Yeshwanth';
+  const source=live()?(mailState.busy()?'Checking Gmail…':mailState.error()?'Gmail refresh failed':'Gmail · Last 90 days'):'Sample workspace';
+  $('#intro').innerHTML=`<div class="date">${icon('date')}${date}</div><h1>${name}</h1><div class="dash-source"><span role="status">${source}</span><a href="#gmail">${live()?'Manage Gmail':'Connect Gmail'} ${icon('right')}</a></div>`;
+ }else $('#intro').replaceChildren();
+ const options=tracking?(home?['All',...stages]:['All','Awaiting reply',...stages,'Review']):applied?['All','Up next','Awaiting reply',...stages]:['All','Remote','Hybrid','Office'];
+ $('#content').innerHTML=`${home?overview():''}<div class="${home?'grid':'page'}"><section class="panel"><div class="head"><h2>${tracking?(home?'Latest applications':'Applications'):home?'Top matches':applied?'Applications':page==='saved'?'Saved jobs':'Job matches'}</h2>${home?(tracking?link('View all','applied'):link('View all jobs','jobs')):'<div class="search" role="search">'+icon('search')+'<input type="search" aria-label="Search roles or companies" placeholder="Search roles or companies"><button type="button" class="clearquery" aria-label="Clear search" title="Clear search" hidden>'+icon('cross')+'</button></div>'}</div>
+ ${tracking&&!home?inbox.status():''}
  <div class="filters" role="group" aria-label="Filters">${options.map(s=>'<button data-action="filter" data-value="'+s+'" class="'+(s===filter?'chosen':'')+'" aria-pressed="'+(s===filter)+'">'+s+'</button>').join('')}${applied||tracking?'':'<span class="picker"><select aria-label="Sort jobs"><option>Best match</option><option>Newest</option></select></span>'}</div>
- <div id="rows"></div></section>${home?(tracking?inbox.side():sidebar()):''}</div>`;
+ ${applied?'<p id="resultCount" role="status" aria-atomic="true"></p>':''}<div id="rows"></div></section>${home?(tracking?inbox.side():sidebar()):''}</div>`;
  if($('.filters select')){$('.filters select').value=sort;$('.filters select').onchange=e=>{sort=e.target.value;rows()}}
  const search=$('.search input');
  if(search){
@@ -120,13 +148,13 @@ function render(){
 function route(event){
  $('dialog').close();
  const [id,sub]=location.hash.slice(1).split('/');
- page=Object.hasOwn(pages,id)?id:'dashboard';query='';filter=page==='applied'?(live()&&sub==='review'?'Review':!live()&&sub==='todo'?'Up next':stages[sub]||'All'):'All';render();window.scrollTo(0,0);
+ page=Object.hasOwn(pages,id)?id:'dashboard';query='';filter=page==='applied'?(sub==='waiting'?'Awaiting reply':live()&&sub==='review'?'Review':!live()&&sub==='todo'?'Up next':stages[sub]||'All'):'All';render();window.scrollTo(0,0);
  if(page==='dashboard'){const art=$('.st9');art.classList.remove('go');requestAnimationFrame(()=>requestAnimationFrame(()=>art.classList.add('go')))}
  if(sub==='search')$('.search input')?.focus();
  else if(event)focusHeading();
 }
 const btn=(k,id,t,style='primary')=>'<button class="'+style+'" data-action="'+k+'" data-id="'+id+'">'+t+'</button>';
-function focusHeading(){const h=$('#content h1')||$('#intro h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function focusHeading(){const h=$('#content h1')||$('#intro h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});if(h.getBoundingClientRect().top<0)h.scrollIntoView({block:'center'})}}
 function modal(html){
  $('#detail').innerHTML=html;
  $('#detail h2').id='dialog-title';
@@ -150,7 +178,7 @@ document.addEventListener('click',e=>{
  case 'theme':data.dark=!data.dark;theme();persist();return;
  case 'reset':query='';filter='All';render();return;
  case 'search':if(location.hash==='#jobs/search')$('.search input').focus();else location.hash='jobs/search';return;
- case 'filter':filter=value;render();$('.filters .chosen').focus();toast($('#rows').children[0]?.classList.contains('empty')?'No results':$('#rows').children.length+' results shown');return;
+ case 'filter':filter=value;render();$('.filters .chosen').focus();if(page!=='applied')toast($('#rows').children[0]?.classList.contains('empty')?'No results':$('#rows').children.length+' results shown');return;
  case 'job':return job(id);
  case 'app':return live()?inbox.detail(id):application(id);
  case 'review':return inbox.detail(id,true);

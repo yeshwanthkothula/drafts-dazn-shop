@@ -91,16 +91,19 @@ const inbox=(()=>{
  function list(){
   const q=normalize(query);
   if(filter==='Review')return review.map((m,i)=>normalize(m.subject+' '+m.from).includes(q)?`<div class="row live">${icon('gmail')}<div class="info"><button class="title" data-action="review" data-id="${i}">${esc(m.subject||'Untitled email')}</button><p>${esc(m.from)} · ${esc(m.date)}</p></div>${icon('next')}</div>`:'').join('');
-  return applications.filter(a=>(filter==='All'||stages[a[2]]===filter)&&normalize(a[0]+' '+a[1]).includes(q)).slice(0,page==='dashboard'?8:Infinity).map(row).join('');
+  return applications.filter(a=>(filter==='All'||(filter==='Awaiting reply'?waiting(a):stages[a[2]]===filter))&&normalize(a[0]+' '+a[1]).includes(q)).slice(0,page==='dashboard'?8:Infinity).map(row).join('');
  }
  function status(){
   const message=mailState.busy()?'Checking Gmail…':mailState.error()?mailState.status():synced?'From Gmail · Last 90 days':'Waiting for Gmail';
   return '<div class="source"><span role="status">'+esc(message)+'</span>'+link('Manage Gmail','gmail')+'</div>';
  }
  function side(){
-  return `<aside><section class="panel"><div class="head"><h2>Application progress</h2></div>${applications.length?chart():'<p class="empty">No confirmed results yet.</p>'}</section>
-  <section class="panel"><div class="head"><h2>Needs review <span class="count">${review.length}</span></h2></div><div class="reviewcopy"><p>Only likely applications count toward your totals. Check uncertain emails and correct any inferred details.</p>${review.length?link('Review emails','applied/review'):link('View Gmail','gmail')}</div></section></aside>`;
+  const tasks=review.slice(0,3).map((m,i)=>`<div class="row task">${icon('gmail')}<div class="info"><button class="title" data-action="review" data-id="${i}">${esc(m.subject||'Untitled email')}</button><p class="meta">${esc(m.date)}</p></div>${icon('next')}</div>`).join('');
+  const note=mailState.busy()?'Checking Gmail…':mailState.error()?'Check your Gmail connection.':'No emails need review.';
+  return `<aside><section class="panel"><div class="head"><h2>Needs review <span class="count">${review.length}</span></h2>${review.length?link('View queue','applied/review'):link('Gmail','gmail')}</div>
+  ${tasks||'<p class="reviewcopy">'+note+'</p>'}</section>
+  <section class="panel"><div class="head"><h2>Application progress</h2>${link('All stages','applied')}</div>${applications.length?chart():'<p class="reviewcopy">No confirmed results yet.</p>'}</section></aside>`;
  }
  const empty=()=>'<div class="empty"><h3>'+esc(mailState.busy()?'Checking Gmail…':mailState.error()?'Couldn’t refresh Gmail':filter==='Review'?'No emails to review':query||filter!=='All'?'No matching applications':'No applications detected yet')+'</h3><p>'+(review.length?'Check the Review tab for possible applications.':'Only job-related Gmail results appear here.')+'</p></div>';
- return {build,reset,detail,row,list,status,side,empty,apps:()=>applications,reviews:()=>review.length};
+ return {build,reset,detail,row,list,status,side,empty,synced:()=>synced,apps:()=>applications,reviews:()=>review.length};
 })();

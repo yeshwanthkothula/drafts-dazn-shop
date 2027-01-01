@@ -1,3 +1,20 @@
+# Yezzo Desktop v7
+
+## Why this changed
+
+The earlier overview mixed counts into the greeting. Moving them into five keyboard-accessible links gives each number a destination and leaves the heading free to identify the data source. The sidebar, illustration, typography, colors and shared icon artwork stay consistent with v6.
+
+- Applications covers all stages. Interviews and Offers show the current stage.
+- Awaiting reply means Applied with no open task recorded. It does not imply a deadline.
+- Needs attention opens sample tasks across stages. With Gmail connected, Needs review opens unconfirmed emails. They stay outside the application count until confirmed.
+- Applied announces the filtered count. Each card has a visible text label, a focus indicator and an accessible name with the count and filter description.
+
+## Checks
+
+Test each link with Enter and compare its count with the resulting rows. Check zoom, keyboard order and both themes. Test Gmail with synthetic responses, including empty results and refresh failures. Automated accessibility checks supplement manual review.
+
+---
+
 # Yezzo Desktop v6
 
 ## Why this changed
