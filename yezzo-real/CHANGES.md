@@ -1,5 +1,17 @@
 # YEZZO: every version, and why it changed
 
+## Version 56: An office, a picture that moves, and no more blink
+1 Jan 2027, 15:16
+
+**Why:** Yeshwanth saw the picture for a blink while more jobs were loading, said it looked static, and said the building looked like flats, not an office.
+
+**What changed**
+- The picture and the Updated line show only after the very last job, never between two loads
+- The next jobs load earlier, before he reaches the end
+- When the list updates itself, he stays where he was
+- The building is an office now: long glass bands and a glass lobby. Only two people
+- The person walks in, stops and looks up. Then the light comes on and she appears. It plays every time
+
 ## Version 55: A minimal picture at the end of Jobs
 1 Jan 2027, 15:10
 
