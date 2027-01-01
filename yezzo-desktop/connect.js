@@ -105,19 +105,29 @@ function resumePage(){
 const webClient=window.YEZZO_WEB_CLIENT_ID?.trim();
 const mailState=(()=>{
  const scope='https://www.googleapis.com/auth/gmail.readonly';
- let token='',messages=[],busy=false,notice='',expires,epoch=0,googleReady=false;
+ let failed=false,token='',messages=[],busy=false,notice='',expires,epoch=0,googleReady=false;
  const connected=()=>!!token;
  const repaint=()=>{
   const badge=$('nav [href="#gmail"]');
   if(badge){badge.querySelector('small')?.remove();badge.insertAdjacentHTML('beforeend',mailBadge())}
-  if(page!=='gmail')return;
+  if(page!=='gmail'){
+   const input=$('.search input'),typing=input===document.activeElement;
+   if(page!=='resume'){
+    if(page==='dashboard'||page==='applied')$('dialog').close();
+    render();if(typing)$('.search input')?.focus();
+   }
+   return;
+  }
   const active=document.activeElement.id;
   display();
   const next=document.getElementById(active||'missing');
   if(active&&['refresh','disconnect','connect'].includes(active))(next&&!next.disabled?next:$('#disconnect')||$('#connect'))?.focus();
  };
  function clear(){
-  epoch++;token='';messages=[];clearTimeout(expires);busy=false;
+  epoch++;token='';messages=[];inbox.reset();failed=false;
+  $('dialog').close();$('#detail').replaceChildren();$('#intro').replaceChildren();
+  if(page==='applied'||page==='dashboard'){filter='All';query=''}
+  if(page==='resume'){$('footer').textContent='Yezzo Desktop · Sample workspace · Version 4';document.body.classList.remove('connected')}clearTimeout(expires);busy=false;
  }
  async function read(){
   const current=++epoch;busy=true;notice='Looking for application updates…';repaint();
@@ -127,19 +137,37 @@ const mailState=(()=>{
    return res.json();
   }
   try{
-   const params=new URLSearchParams({q:'newer_than:90d {subject:interview subject:"your application" subject:"job offer" subject:"application received" subject:"next steps" subject:"take-home"}',maxResults:'15',fields:'messages/id'});
-   const list=await api('?'+params);
+   const params=new URLSearchParams({
+    q:'newer_than:90d -in:sent -in:drafts {subject:interview subject:application subject:"job offer" subject:"offer letter" subject:"next steps" subject:"take-home" subject:"applying" subject:"you applied" subject:"phone screen" subject:"assessment invitation" subject:"employment offer"}',
+    maxResults:'200',fields:'nextPageToken,messages/id'
+   });
+   const batch=[];
+   do{
+    const list=await api('?'+params);
+    if(epoch!==current)return;
+    batch.push(...(list.messages||[]));
+    if(!list.nextPageToken||batch.length>=200)break;
+    params.set('pageToken',list.nextPageToken);
+    params.set('maxResults',String(200-batch.length));
+   }while(true);
+   const items=[];
+   for(let i=0;i<batch.length;i+=5){
+    if(epoch!==current)return;
+    const part=await Promise.all(batch.slice(i,i+5).map(async m=>{
+     const meta=await api('/'+encodeURIComponent(m.id)+'?format=metadata&metadataHeaders=Subject&metadataHeaders=From&fields=id,threadId,internalDate,payload/headers');
+     const get=name=>meta.payload?.headers?.find(h=>h.name.toLowerCase()===name)?.value||'';
+     const time=Number(meta.internalDate);
+     return {from:get('from'),subject:get('subject'),date:new Date(time).toLocaleDateString(),time,id:m.id,thread:meta.threadId};
+    }));
+    items.push(...part);
+   }
    if(epoch!==current)return;
-   const items=await Promise.all((list.messages||[]).map(async m=>{
-    const meta=await api('/'+encodeURIComponent(m.id)+'?format=metadata&metadataHeaders=Subject&metadataHeaders=From&fields=id,internalDate,payload/headers');
-    const get=name=>meta.payload?.headers?.find(h=>h.name.toLowerCase()===name)?.value||'';
-    return {from:get('from'),subject:get('subject'),date:new Date(Number(meta.internalDate)).toLocaleDateString(),id:m.id};
-   }));
-   if(epoch!==current)return;
-   messages=items;notice=items.length?'Recent job-related messages · Last 90 days':'No matching emails in the last 90 days.';
+   messages=items;inbox.build(items);failed=false;
+   const count=(n,word)=>n+' '+word+(n===1?'':'s');
+   notice=count(inbox.apps().length,'application')+' · '+count(inbox.reviews(),'email')+' to review · '+count(items.length,'email')+' checked';
   }catch(e){
    if(epoch!==current)return;
-   if(e.message==='401'){clear();notice='Session expired. Connect Gmail again.'}
+   failed=true;if(e.message==='401'){clear();notice='Session expired. Connect Gmail again.'}
    else notice=e.message==='403'?'Google didn’t allow access. Please reconnect with an eligible account.':'Could not load Gmail. Check your connection and retry.';
   }finally{if(epoch===current)busy=false;repaint()}
  }
@@ -151,7 +179,7 @@ const mailState=(()=>{
    const client=oauth.initTokenClient({client_id:webClient,scope,include_granted_scopes:false,error_callback:fail,callback:r=>{
     if(current!==epoch)return;
     if(r.error||!r.access_token||!oauth.hasGrantedAllScopes(r,scope))return fail();
-    token=r.access_token;expires=setTimeout(()=>{clear();notice='Session expired. Connect again to refresh.';repaint()},Math.max(1,Number(r.expires_in||3600)-30)*1000);
+    token=r.access_token;filter='All';query='';expires=setTimeout(()=>{clear();notice='Session expired. Connect again to refresh.';repaint()},Math.max(1,Number(r.expires_in||3600)-30)*1000);
     read();
    }});
    client.requestAccessToken({prompt:'select_account'});
@@ -170,18 +198,18 @@ const mailState=(()=>{
    <circle cx="188" cy="146" r="26" fill="#fff"/><circle cx="188" cy="146" r="21" fill="#0b6344"/><path d="m178 146 7 7 13-15" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
    <path d="M24 41v16M16 49h16m179 44h14m-7-7v14" stroke="#2c795d" stroke-width="4" stroke-linecap="round"/></svg>`;
   $('#content').innerHTML=`<section class="setup mailbox"><h1>Gmail</h1>
-   ${token?`<section class="panel"><h2>Job emails</h2><p>Recent application updates from the last 90 days.</p>
-    <div class="actions"><button class="primary" id="refresh">Refresh</button><button class="secondary" id="disconnect">Disconnect Gmail</button></div>
+   ${token?`<section class="panel"><h2>Job emails</h2><p>Applied and Dashboard now use Gmail. Review the detected stages against the original messages.</p>
+    <div class="actions"><a class="secondary" href="#applied">View applications</a><a class="secondary" href="#dashboard">Dashboard</a><button class="primary" id="refresh">Refresh</button><button class="secondary" id="disconnect">Disconnect Gmail</button></div>
     <p id="mailStatus" role="status" class="notice">${esc(notice)}</p>
     ${messages.map(m=>'<a target="_blank" rel="noopener noreferrer" class="mailrow" href="https://mail.google.com/mail/#all/'+encodeURIComponent(m.id)+'">'+esc(m.subject||'No subject')+'<small>'+esc(m.from)+' · '+esc(m.date)+' · Opens Gmail in a new tab</small></a>').join('')}</section>`:
    `<section class="panel invitation"><div class="mailart">${art}</div><div class="invitecopy"><h2>See your job emails in one place</h2>
-   <p>Find application confirmations, interview invitations and offers without searching your inbox.</p>
+   <p>Connect to replace sample applications on your dashboard and in Applied with updates from your inbox.</p>
    <button class="primary" id="connect" aria-describedby="privacy">${icon('gmail')} Connect Gmail</button>
    <p class="note" id="privacy">${explanation}</p>
    <p role="status" id="mailStatus" class="notice">${esc(notice)}</p></div></section>`}
    <details class="privacy"><summary>How Yezzo uses your email</summary>
-   <p>Yezzo searches the past 90 days for job-related subject lines and shows the sender, subject and date for up to 15 messages. It doesn’t download message bodies or attachments.</p>
-   <p>These results stay in this tab and are separate from the sample applications. Disconnecting clears them and requests that Google revoke access.</p></details></section>`;
+   <p>Yezzo searches the past 90 days for job-related subject lines and shows the sender, subject and date for up to 200 messages. It doesn’t download message bodies or attachments.</p>
+   <p>Applied and Dashboard use these results instead of samples while connected. Inferred stages and corrections stay in this tab. Disconnecting clears them and requests that Google revoke access.</p></details></section>`;
   if(token){
    $('#refresh').disabled=busy;$('#refresh').onclick=read;
    $('#disconnect').onclick=()=>{const previous=token;clear();notice='Disconnected from this tab.';repaint();try{google.accounts.oauth2.revoke(previous,()=>{})}catch{}};
@@ -210,7 +238,7 @@ const mailState=(()=>{
   }
   init();
  }
- return {display,connected};
+ return {display,connected,items:()=>messages,busy:()=>busy,error:()=>failed,status:()=>notice};
 })();
 function mailBadge(){return mailState.connected()?'<small>Linked</small>':''}
 function mailPage(){mailState.display()}

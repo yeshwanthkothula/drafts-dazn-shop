@@ -1,3 +1,25 @@
+# Yezzo Desktop v4
+
+## Why this changed
+
+Connecting Gmail previously left sample applications on the dashboard. During a Gmail session, Dashboard and Applied now show only results inferred from job emails. Jobs and Saved still use the sample catalog. Demo actions are isolated from imported applications.
+
+## Using the tracker
+
+Connect Gmail in this tab. Open Applied to search, filter, inspect the original messages and correct a company, role or stage. Use Review to accept or dismiss uncertain results. Dashboard shows the eight most recent matching records, counts and progress. Use Gmail → Refresh for updates. Disconnecting or losing the session clears mail and corrections and returns to the sample workspace.
+
+## Limits and privacy
+
+Read-only Gmail search considers up to 200 matching messages in the last 90 days. It requests message IDs, thread IDs, dates, senders and subjects. No bodies or attachments are requested. Processing is local to this tab. No tracker changes are sent to Gmail. Matching relies on English subject patterns. Multiple submissions for the same role and employer can merge, and vague or differently titled messages can be missed. Verify inferred stages against the linked emails.
+
+## Checks
+
+Synthetic Google responses exercised pagination, duplicate confirmations, thread updates, uncertain results, corrections, refresh errors, empty results, disconnect and storage separation. Tested keyboard-accessible dialogs and ran axe-core checks on the connected dashboard, Applied and Review dialog. Live inbox contents were not used.
+
+The Web client ID belongs in deployment config.js only. The desktop branch is independent of mobile web and native iOS.
+
+---
+
 # Yezzo Desktop v3
 
 ## Why this changed

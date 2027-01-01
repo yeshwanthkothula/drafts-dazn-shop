@@ -108,3 +108,21 @@ input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}
  .page,.setup,#hero{margin-top:16px}.filters{gap:8px}.search{min-width:0}.setup .drop{padding:16px 8px}
  .chart{gap:15px}.legend{min-width:124px}.ring{min-width:96px}
 }
+
+/* Desktop v4: keep Gmail records and sample job listings visually distinct. */
+.connected .avatar:after{content:"My profile";white-space:nowrap}
+.source,.reviewcopy{padding:0 20px 16px;color:var(--soft);font-size:15px}
+.source{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.source .link,.reviewcopy .link{font-size:15px}
+.reviewcopy .link{margin-top:12px}
+.live .ico{color:var(--green)}
+.live .title{max-width:100%}
+.live .meta,.live p{overflow-wrap:anywhere}
+.live .tag{color:var(--ink);background:var(--pale)}
+#correct label{display:block;font-weight:600;margin:14px 0}
+#correct input,#correct select{display:block;margin-top:5px;padding:10px;width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:8px;font:inherit}
+#detail .mailrow{display:block;width:100%;color:var(--green);font-weight:600;margin-top:10px}
+#detail .mailrow small{display:block}
+#detail .mailrow:hover{text-decoration:underline}
+#detail h2{overflow-wrap:anywhere}
+@media(max-width:600px){.live .ico{display:none}.source,.reviewcopy{padding-inline:14px}.live .tag{padding-inline:6px}.live .info{min-width:140px}}
