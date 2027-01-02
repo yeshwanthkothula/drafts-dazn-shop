@@ -1,5 +1,13 @@
 # YEZZO: every version, and why it changed
 
+## Version 78: Friend referral off for now
+2 Jan 2027, 22:26
+
+**Why:** He asked to remove it for now
+
+**What changed**
+- The job page no longer shows Someone you know or Ask a friend, on iPhone or web
+
 ## Version 77: Every waiting company by name; ready for Claude Code
 2 Jan 2027, 22:25
 

@@ -571,9 +571,9 @@ ${when?`<p class="when9">${esc(when)}</p>`:''}
 <div class="fit9" style="--c:${col(n)}"><span class="num9" role="img" aria-label="${n} out of 100">${n}</span><div><b>${a?`You have ${a.have.length} of ${a.all} ${a.must?'must-have ':''}skills`:'The job does not list its skills'}</b><span>${a?a.few?`Too few to score from. This score is from title, place and experience`:`${esc(firm(d))} asks for these`:'First score, from the title and place'}</span></div></div>
 ${a?`<ul class="sks9">${chips(a.have,'y')}${chips(a.miss,'n')}</ul>${a.nice.length?`<p class="more9">Nice to have: ${esc(a.nice.slice(0,4).join(', '))}</p>`:''}`:d.first?'<p class="more9">LinkedIn’s email does not list the skills.</p>':''}
 ${does(d.about).length?`<div class="do9"><h3>What you will do</h3><ul>${does(d.about).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
-<div class="who9"></div></div>
+</div>
 <div class="ft9">${go?`<button class="cta" data-j="open">${go.innerHTML}</button>`:''}${no?`<button class="hide" data-j="no" aria-label="Not interested">${no.innerHTML}</button>`:''}</div>`;
-people(d)};
+/* asking a friend is off for now, as he asked */};
 
 const shut=(fromHistory)=>{if(!job)return;const w=card();job=null;el.classList.remove('on');$('#ph').classList.remove('jpon');behind(false);el.style.transform='';w?.querySelector('.head').focus({preventScroll:true});if(pushed&&fromHistory!==true){pushed=false;history.back()}pushed=false};
 const open=sh=>{if(job)return;const w=sh.closest('.wrap');job=w.d;cardEl=w;const sub=$('#tv').classList.contains('on');draw(job,window.CP9?'Companies':sub?'Saved':'Jobs');el.classList.add('on');$('#ph').classList.add('jpon');behind(true);el.querySelector('h2').focus({preventScroll:true});if(!ios){history.pushState({jp9:1},'');pushed=true}};
