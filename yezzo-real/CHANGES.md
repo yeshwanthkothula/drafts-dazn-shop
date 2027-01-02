@@ -1,5 +1,13 @@
 # YEZZO: every version, and why it changed
 
+## Version 103: Newest jobs first, for every resume
+3 Jan 2027, 02:34
+
+**Why:** He saw jobs weeks old above newer ones
+
+**What changed**
+- The list is newest first for any role. Jobs of the same day go by score
+
 ## Version 102: Employer and logo by themselves, no buttons
 3 Jan 2027, 02:23
 
