@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 65: Server: check which listed companies have a readable job board
+2 Jan 2027, 21:50
+
+**Why:** The owner gave a list of 710 companies; find which can be read for free
+
+**What changed**
+- Server checks 334 startup and product companies once, five every two minutes
+- Finds are stored for a check by hand; nothing is added to the app by itself
+- The one-time Adzuna test is removed
+
 ## Version 64: Server: one test of Adzuna for India
 2 Jan 2027, 21:47
 
