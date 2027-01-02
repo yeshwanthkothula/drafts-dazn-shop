@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 70: Server: check every company on the owner's list
+2 Jan 2027, 22:12
+
+**Why:** The owner asked to try all of them and keep what answers
+
+**What changed**
+- All names on the list, and more Indian companies, are checked for a readable job board
+- 43 Workday companies get one try each; one that refuses is left alone
+
 ## Version 69: Add 16 startup and product companies
 2 Jan 2027, 22:10
 
