@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 73: Companies page
+2 Jan 2027, 22:18
+
+**Why:** The owner wants to see the companies the app reads
+
+**What changed**
+- A Companies row on Jobs opens a page with every company and search
+- Companies with a job for you come first; others open their own job page
+- iPhone and mobile web each have their own style
+
 ## Version 72: Server: try the smaller Workday companies first
 2 Jan 2027, 22:13
 

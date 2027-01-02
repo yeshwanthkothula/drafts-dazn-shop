@@ -440,8 +440,8 @@ const load=u=>new Promise(r=>{if(!/^https:\/\//.test(u||''))return r(0);const i=
 /* the website for a name. Only an exact match counts */
 async function site(n){try{const r=await fetch('https://autocomplete.clearbit.com/v1/companies/suggest?query='+encodeURIComponent(n.replace(/\b(private|pvt|limited|ltd|inc|llc|llp|corporation|corp)\b\.?/gi,'').replace(/\s+/g,' ').trim()),{credentials:'omit',referrerPolicy:'no-referrer'});const k=READER.norm(n),l=await r.json(),x=l.find(q=>READER.norm(q.name||'')===k)||l.find(q=>(q.domain||'').split('.')[0].replace(/[^a-z0-9]/g,'')===k);return x&&okD(x.domain)?x.domain:''}catch{return null}}
 const tag=u=>`<img src="${u.replace(/[&"<>]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'})[c])}" alt="" referrerpolicy="no-referrer">`,name=d=>d.n?d.c:d.t;
-const put=(n,u)=>{LOGO[n]=tag(u);document.querySelectorAll('#ph .wrap').forEach(w=>{if(w.d?.real&&name(w.d)===n){const l=w.querySelector('.head .logo');if(l&&!l.querySelector(':scope>img')){[...l.childNodes].forEach(x=>x.nodeType===3&&x.remove());l.insertAdjacentHTML('afterbegin',tag(u))}const c=w.querySelector('.clg');if(c&&!c.firstElementChild)c.innerHTML=tag(u)}})};
-const busyL=new Set,Q=[];let on=0;const next=()=>{while(on<6&&Q.length){on++;const[n,d]=Q.shift();find(n,d).finally(()=>{on--;next()})}};
+const put=(n,u)=>{LOGO[n]=tag(u);document.querySelectorAll('#ph .cp9 .q9g').forEach(l=>{if(l.dataset.n===n)l.innerHTML=tag(u)});document.querySelectorAll('#ph .wrap').forEach(w=>{if(w.d?.real&&name(w.d)===n){const l=w.querySelector('.head .logo');if(l&&!l.querySelector(':scope>img')){[...l.childNodes].forEach(x=>x.nodeType===3&&x.remove());l.insertAdjacentHTML('afterbegin',tag(u))}const c=w.querySelector('.clg');if(c&&!c.firstElementChild)c.innerHTML=tag(u)}})};
+const busyL=new Set,Q=[];window.WANTLOGO=n=>{if(LOGO[n]||busyL.has(n))return;busyL.add(n);Q.push([n,{}]);next()};let on=0;const next=()=>{while(on<6&&Q.length){on++;const[n,d]=Q.shift();find(n,d).finally(()=>{on--;next()})}};
 async function find(n,d){const m=mem[n];if(m&&m.u){if(await load(m.u)>16)return put(n,m.u);delete mem[n]}else if(m&&Date.now()-m.at<6048e5&&!window.ELOGO?.[READER.norm(n)])return;
 const full=n.replace(/…$/,''),tries=[window.ELOGO?.[READER.norm(n.replace(/…$/,''))],d.lg,okD(SITES[n])&&icon(SITES[n]),okD(d.dom)&&icon(d.dom)];for(const u of tries)if(u&&await load(u)>16){mem[n]={u};keep();return put(n,u)}
 /* still nothing: ask by the company's name. Only the name goes out, never who applied */
@@ -573,7 +573,7 @@ ${does(d.about).length?`<div class="do9"><h3>What you will do</h3><ul>${does(d.a
 people(d)};
 
 const shut=(fromHistory)=>{if(!job)return;const w=card();job=null;el.classList.remove('on');$('#ph').classList.remove('jpon');behind(false);el.style.transform='';w?.querySelector('.head').focus({preventScroll:true});if(pushed&&fromHistory!==true){pushed=false;history.back()}pushed=false};
-const open=sh=>{const w=sh.closest('.wrap');job=w.d;cardEl=w;const sub=$('#tv').classList.contains('on');draw(job,sub?'Saved':'Jobs');el.classList.add('on');$('#ph').classList.add('jpon');behind(true);el.querySelector('h2').focus({preventScroll:true});if(!ios){history.pushState({jp9:1},'');pushed=true}};
+const open=sh=>{const w=sh.closest('.wrap');job=w.d;cardEl=w;const sub=$('#tv').classList.contains('on');draw(job,window.CP9?'Companies':sub?'Saved':'Jobs');el.classList.add('on');$('#ph').classList.add('jpon');behind(true);el.querySelector('h2').focus({preventScroll:true});if(!ios){history.pushState({jp9:1},'');pushed=true}};
 addEventListener('popstate',()=>{if(job&&!ios){pushed=false;shut(true)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&job&&!$('#ask').classList.contains('on'))shut()});
 
@@ -621,3 +621,53 @@ el.addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(!b)retu
 for(const f of['listJobs','listApps','moveApp']){const o=window[f];if(o)window[f]=(...a)=>{const r=o(...a);setTimeout(draw,0);return r}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 draw()})();
+/* every company Yezzo reads, on one page. Those with a job for him come first, then the rest by name.
+   A company with no job here gets no claim about it: the row opens its own job page.
+   iPhone: large title, grouped list, arrows, swipe from the edge. Web: a worded Back link, a labelled search, the browser's Back and Escape. They are not mixed */
+(()=>{const ios=!!window.YZN,esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const SITE={g:k=>`https://job-boards.greenhouse.io/${k}`,l:k=>`https://jobs.lever.co/${k}`,a:k=>`https://jobs.ashbyhq.com/${k}`,s:k=>`https://careers.smartrecruiters.com/${k}`};
+const name=d=>String(d.c).replace(/…$/,''),mine=()=>[...J,...OLD].filter(d=>d.real&&d.link&&!d.hidden&&!d.dead&&d.n);
+const all=()=>{const m=new Map;for(const f of FIRMS)if(!m.has(f.n.toLowerCase()))m.set(f.n.toLowerCase(),{n:f.n,url:SITE[f.t]?.(encodeURIComponent(f.k))||'',l:[]});
+for(const d of mine()){const k=name(d).toLowerCase();if(!m.has(k)){if(d.src!=='the company site')continue;m.set(k,{n:name(d),url:'',l:[]})}m.get(k).l.push(d)}
+return[...m.values()].sort((a,b)=>b.l.length-a.l.length||a.n.localeCompare(b.n,'en',{sensitivity:'base'}))};
+const st=document.createElement('style');st.textContent=`.co0{display:flex;align-items:center;gap:12px;width:calc(100% - 21px);margin:0 10.5px 14px;min-height:56px;padding:9px 14px;background:var(--paper);border-radius:11px;text-align:left;color:var(--ink)}.co0 span.t0{flex:1;min-width:0}.co0 b{display:block;font-size:15px;font-weight:600}.co0 small{display:block;color:var(--soft);font-size:13px}
+.co0 svg,.cp9 .q9a{flex:none;width:14px;height:14px;fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.co0 .op0,.cp9 .q9o{flex:none;color:var(--green);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.cp9{position:absolute;inset:0;z-index:18;background:var(--paper);display:grid;grid-template-rows:auto minmax(0,1fr);transform:translateX(100%);visibility:hidden;transition:transform .34s var(--out),visibility 0s .34s}.cp9.on{transform:none;visibility:visible;transition:transform .34s var(--out)}
+.cp9 .q9h{padding:calc(var(--safe-t,0px) + 8px) 20px 10px}.cp9 .q9b{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--green);font-weight:600;font-size:17px}.cp9.web9 .q9b{text-decoration:underline;text-underline-offset:3px}.cp9 .q9b svg{width:20px;height:20px;margin-left:-6px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cp9 h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:2px 0 10px}.cp9.ios9 h2{font-size:32px}.cp9 label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.cp9 input{width:100%;min-height:44px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1.5px solid var(--soft);border-radius:9px;-webkit-user-select:text;user-select:text}.cp9.ios9 input{border:0;border-radius:11px;background:color-mix(in srgb,var(--soft) 13%,var(--paper))}
+.cp9 .q9m{overflow:auto;overscroll-behavior:contain;padding:0 20px calc(var(--safe-b,env(safe-area-inset-bottom,0px)) + 24px)}.cp9 ul{list-style:none;margin:0;padding:0}.cp9 ul.q9l>li{border-bottom:1px solid var(--line)}
+.cp9 .q9r{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:9px 0;text-align:left;color:var(--ink);text-decoration:none}.cp9 .q9g{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--soft) 16%,var(--paper));font-weight:700;font-size:16px}.cp9 .q9g img{width:100%;height:100%;object-fit:contain;background:#fff}
+.cp9 .q9t{flex:1;min-width:0}.cp9 b{display:block;font-size:16px;font-weight:600;overflow-wrap:anywhere}.cp9 small{display:block;color:var(--green);font-size:14px;font-weight:600}.cp9 .q9j .q9r{padding-left:48px;min-height:48px;font-size:15px}
+.cp9 .q9n{display:grid;justify-items:center;align-content:center;gap:12px;min-height:60%;text-align:center}.cp9 .q9n svg{width:56px;height:56px;fill:none;stroke:var(--green);stroke-width:1.6;stroke-linejoin:round;animation:fl9 2.4s ease-in-out infinite}.cp9 .q9n button{min-height:44px;padding:0 18px;border-radius:11px;background:var(--green);color:#fff;font-weight:600}@keyframes fl9{50%{transform:translate(4px,-6px) rotate(4deg)}}
+.cp9 .q9s{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cp9 :focus-visible,.co0:focus-visible{outline:2.5px solid var(--green);outline-offset:2px}.cp9 .q9r:focus-visible{outline-offset:-3px}.cp9 [tabindex="-1"]:focus{outline:none}.co0:active,.cp9 .q9r:active{opacity:.55}@media (prefers-reduced-motion:reduce){.cp9,.cp9.on{transition:none}.cp9 .q9n svg{animation:none}}`;document.head.append(st);
+const ARROW='<svg class="q9a" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
+const row0=document.createElement('button');row0.type='button';row0.className='co0';$('#jobs').before(row0);
+const label=()=>{const l=all(),w=l.filter(c=>c.l.length).length,h=`<span class="t0"><b>Companies</b><small>${l.length}${w?` · ${w} with jobs for you`:''}</small></span>${ios?ARROW:'<span class="op0" aria-hidden="true">Open</span>'}`;if(row0.innerHTML!==h)row0.innerHTML=h};
+const el=document.createElement('section');el.className='cp9 '+(ios?'ios9':'web9');el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Companies');
+el.innerHTML=`<div class="q9h"><button type="button" class="q9b">${ios?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Jobs':'Back to Jobs'}</button><h2 tabindex="-1">Companies</h2>${ios?'':'<label for="cq9">Search companies</label>'}<input id="cq9" type="search" autocomplete="off" autocorrect="off" spellcheck="false"${ios?' placeholder="Search" aria-label="Search companies"':''}><p class="q9s" role="status"></p></div><div class="q9m"></div>`;
+$('#ph').append(el);
+const q=el.querySelector('input'),mid=el.querySelector('.q9m'),status=el.querySelector('[role=status]');let list=[],open9=false,pushed=false,shownOne=null;
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);window.WANTLOGO?.(e.target.dataset.n)}},{root:mid,rootMargin:'200px'});
+const logo=c=>`<span class="q9g" data-n="${esc(c.n)}" aria-hidden="true">${LOGO[c.n]||esc(c.n[0])}</span>`;
+const draw=()=>{const s=q.value.trim().toLowerCase(),l=list.filter(c=>c.n.toLowerCase().includes(s));io.disconnect();
+status.textContent=s?`${l.length} compan${l.length===1?'y':'ies'} found`:'';
+if(!l.length){mid.innerHTML=`<div class="q9n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.500l7 3 3 7z M10 13.500L21 3"/></svg><p>No company called “${esc(q.value.trim())}” here.</p><button type="button" data-clear>Clear search</button></div>`;return}
+mid.innerHTML=`<ul class="q9l">${l.map((c,i)=>{const n=c.l.length,inner=`${logo(c)}<span class="q9t"><b>${esc(c.n)}</b>${n?`<small>${n} job${n>1?'s':''} for you</small>`:''}</span>`,mark=ios?ARROW:`<span class="q9o" aria-hidden="true">${n?(shownOne===c.n?'Hide':'Show'):'Open'}</span>`;
+if(n)return`<li><button type="button" class="q9r" data-c="${esc(c.n)}" aria-expanded="${shownOne===c.n}">${inner}${mark}</button>${shownOne===c.n?`<ul class="q9j">${c.l.map((d,k)=>`<li><button type="button" class="q9r" data-c="${esc(c.n)}" data-k="${k}"><span class="q9t">${esc(d.t)}</span>${ios?ARROW:'<span class="q9o" aria-hidden="true">Open</span>'}</button></li>`).join('')}</ul>`:''}</li>`;
+return c.url?`<li><a class="q9r" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${inner}<span class="q9s">, opens the company's job page</span>${mark}</a></li>`:`<li><div class="q9r">${inner}</div></li>`}).join('')}</ul>`;
+mid.querySelectorAll('.q9g').forEach(x=>{if(!x.firstElementChild)io.observe(x)})};
+const behind=on=>document.querySelectorAll('.view,#tabs').forEach(x=>x.toggleAttribute('inert',on));
+const show=()=>{list=all();q.value='';shownOne=null;open9=true;window.CP9=true;draw();mid.scrollTop=0;el.classList.add('on');behind(true);el.querySelector('h2').focus({preventScroll:true});if(!ios){history.pushState({cp9:1},'');pushed=true}};
+const shut=fromHistory=>{if(!open9)return;open9=false;window.CP9=false;el.classList.remove('on');el.style.transform='';behind(false);row0.focus({preventScroll:true});if(pushed&&fromHistory!==true)history.back();pushed=false};
+const job=d=>{const find=()=>[...document.querySelectorAll('#v0 .wrap')].find(w=>w.d===d);for(let i=0;!find()&&i<60&&shown<OLD.length;i++)more();const s=find()?.querySelector('.sheet');if(s)toggle(s)};
+row0.addEventListener('click',e=>{e.stopPropagation();show()});
+q.addEventListener('input',draw);
+el.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.q9b'))return shut();if(e.target.closest('[data-clear]')){q.value='';draw();return q.focus()}const b=e.target.closest('button[data-c]');if(!b)return;const c=list.find(x=>x.n===b.dataset.c);if(b.dataset.k!==undefined)return job(c.l[b.dataset.k]);shownOne=shownOne===c.n?null:c.n;const y=mid.scrollTop;draw();mid.scrollTop=y;[...mid.querySelectorAll('button[aria-expanded]')].find(x=>x.dataset.c===c.n)?.focus({preventScroll:true})});
+/* the job page opens on top of this one, and comes back to it */
+new MutationObserver(()=>{if(open9&&!$('#ph').classList.contains('jpon'))behind(true)}).observe($('#ph'),{attributes:true,attributeFilter:['class']});
+addEventListener('popstate',()=>{if(open9&&!ios&&!history.state?.cp9){pushed=false;shut(true)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open9&&!$('#ph').classList.contains('jpon'))shut()},true);
+if(ios){let s=null;el.addEventListener('touchstart',e=>{const t=e.touches[0];s=t.clientX-el.getBoundingClientRect().left<28?{x:t.clientX,y:t.clientY,dx:0}:null},{passive:true});el.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0];s.dx=t.clientX-s.x;if(s.dx>8&&s.dx>Math.abs(t.clientY-s.y)){el.style.transition='none';el.style.transform=`translateX(${s.dx/zf()}px)`}},{passive:true});el.addEventListener('touchend',()=>{if(!s)return;const far=s.dx>90;s=null;el.style.transition='';if(far)shut();else el.style.transform=''})}
+const o=window.listJobs;window.listJobs=(...a)=>{const r=o(...a);setTimeout(label,0);return r};
+label()})();
