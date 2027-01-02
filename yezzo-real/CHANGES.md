@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 102: Employer and logo by themselves, no buttons
+3 Jan 2027, 02:23
+
+**Why:** He wants the employer and logo fetched from the resume with nothing to tap
+
+**What changed**
+- Get company from resume and Type it instead are removed
+- The words of the resume stay on the phone, so a company is read again by itself. Delete resume removes them
+
 ## Version 101: Company logos, initials, and Use my Gmail photo
 3 Jan 2027, 01:38
 
