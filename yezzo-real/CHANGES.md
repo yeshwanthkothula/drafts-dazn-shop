@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 81: Responsibilities and a floating Apply
+2 Jan 2027, 22:34
+
+**Why:** He asked for both on the job page
+
+**What changed**
+- What you will do is read from descriptions sent as web code too
+- Sample jobs show it marked Example
+- Apply floats over the page
+
 ## Version 80: Only the best matches, for any resume
 2 Jan 2027, 22:32
 

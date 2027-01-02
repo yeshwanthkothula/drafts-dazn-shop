@@ -506,8 +506,12 @@ const asks=d=>{if(d.first||d.none)return null;const have=d.mu?d.mu.have:d.s||[],
 const score=d=>asks(d)?.score??d.n;
 
 /* what the person will do, word for word from the company's own posting. No such list, no section */
-const DO=/^(what you(['’]ll| will)? (do|be doing)|what you['’]ll work on|(key |your |job |primary |core )?(roles? (and|&) )?responsibilities|in this role,? you( will|['’]ll)|duties)\b/i,STOP=/^(requirements?|qualifications?|what (you|we)\b|who you|about\b|skills|benefits|perks|nice to have|preferred|must.have|why\b|you (have|are|bring)\b|equal|our\b)/i;
-const does=t=>{const l=String(t||'').split('\n').map(x=>x.replace(/^\s*[-•*·●▪◦]+\s*/,'').replace(/\s+/g,' ').trim()).filter(Boolean),i=l.findIndex(x=>x.length<70&&DO.test(x)),out=[];if(i<0)return out;for(const x of l.slice(i+1)){if(x.length<90&&(STOP.test(x)||/:$/.test(x)))break;if(x.length>=25&&x.length<=240)out.push(x);else if(out.length)break;if(out.length===5)break}return out.length>1?out:[]};
+const DO=/^(what you(['’]ll| will)? (do|be doing)|what you['’]ll work on|(key |your |job |primary |core )?(roles? (and|&) )?responsibilities|what you(['’]ll| will) be (doing|responsible for)|your role|the role|a day in the life|in this role,? you( will|['’]ll)|duties)\b/i,STOP=/^(requirements?|qualifications?|what (you|we)\b|who you|about\b|skills|benefits|perks|nice to have|preferred|must.have|why\b|you (have|are|bring)\b|equal|our\b)/i;
+/* most companies send the description as web code. It is read as plain lines; nothing in it is ever run */
+const words9=x=>new DOMParser().parseFromString(x,'text/html').documentElement.textContent,plain=t=>{let x=String(t||'');if(/&lt;\/?[a-z]/i.test(x))x=words9(x);return/<[a-z\/]/i.test(x)?words9(x.replace(/<(br|\/p|\/li|\/h\d|\/div|\/ul|\/ol|\/b|\/strong)\b[^>]*>/gi,'$&\n')):x};
+/* the sample jobs have no posting behind them, so their lines are marked as an example */
+const SAMPLE=['Design flows and screens from first idea to release','Test your designs with real users and improve them','Keep the design system clear and up to date'];
+const does=t=>{const l=plain(t).split('\n').map(x=>x.replace(/^\s*[-•*·●▪◦]+\s*/,'').replace(/\s+/g,' ').trim()).filter(Boolean),i=l.findIndex(x=>x.length<70&&DO.test(x)),out=[];if(i<0)return out;for(const x of l.slice(i+1)){if(x.length<90&&(STOP.test(x)||/:$/.test(x)))break;if(x.length>=25&&x.length<=240)out.push(x);else if(out.length)break;if(out.length===5)break}return out.length>1?out:[]};
 
 /* the number on the card is the same number as on its page */
 const stamp=w=>{const d=w.d;if(!d?.n||d.dead)return;const n=score(d),s=w.querySelector('.score'),r=w.querySelector('.rn'),g=w.querySelector('.ring'),sh=w.querySelector('.sheet');if(!s)return;s.textContent=n;s.setAttribute('aria-label',n+' out of 100');if(r)r.textContent=n;g?.style.setProperty('--to',n);sh.style.setProperty('--c',col(n));w.querySelector('.head').setAttribute('aria-haspopup','dialog');w.querySelector('.head').removeAttribute('aria-expanded');sh.classList.add('ex9');
@@ -569,8 +573,8 @@ el.innerHTML=`<div class="top9"><button class="bk9" data-j="back">${ios?`<svg vi
 <div class="mid9"><div class="hd9">${logoEl?logoEl.outerHTML:'<span></span>'}<div><h2 tabindex="-1">${esc(d.t)}</h2><p class="co9">${esc(d.c+spot(d))}</p></div><button class="sv9" data-j="share" aria-label="Share this job"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M8 10H6v10h12V10h-2" fill="none" stroke-linecap="round"/></svg></button><button class="sv9" data-j="save" aria-label="Save" aria-pressed="${!!d.saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button></div>
 ${when?`<p class="when9">${esc(when)}</p>`:''}
 <div class="fit9" style="--c:${col(n)}"><span class="num9" role="img" aria-label="${n} out of 100">${n}</span><div><b>${a?`You have ${a.have.length} of ${a.all} ${a.must?'must-have ':''}skills`:'The job does not list its skills'}</b><span>${a?a.few?`Too few to score from. This score is from title, place and experience`:`${esc(firm(d))} asks for these`:'First score, from the title and place'}</span></div></div>
-${a?`<ul class="sks9">${chips(a.have,'y')}${chips(a.miss,'n')}</ul>${a.nice.length?`<p class="more9">Nice to have: ${esc(a.nice.slice(0,4).join(', '))}</p>`:''}`:d.first?'<p class="more9">LinkedIn’s email does not list the skills.</p>':''}
-${does(d.about).length?`<div class="do9"><h3>What you will do</h3><ul>${does(d.about).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+${a?`<ul class="sks9">${chips(a.have,'y')}${chips(a.miss,'n')}</ul>${a.nice.length?`<p class="more9">Nice to have: ${esc(a.nice.slice(0,4).join(', '))}</p>`:''}`:d.first?'<p class="more9">LinkedIn’s email does not list the skills or the work.</p>':''}
+${(l=>l.length?`<div class="do9"><h3>What you will do</h3>${d.real?'':'<p class="more9">Example</p>'}<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')(d.real?does(d.about):/design/i.test(d.t)?SAMPLE:[])}
 </div>
 <div class="ft9">${go?`<button class="cta" data-j="open">${go.innerHTML}</button>`:''}${no?`<button class="hide" data-j="no" aria-label="Not interested">${no.innerHTML}</button>`:''}</div>`;
 /* asking a friend is off for now, as he asked */};
@@ -600,6 +604,8 @@ if(a==='open')w.querySelector('[data-a=open]').click()});
 
 /* iPhone: a swipe from the left edge goes back */
 if(ios){let s=null;el.addEventListener('touchstart',e=>{const t=e.touches[0];s=t.clientX-el.getBoundingClientRect().left<28?{x:t.clientX,y:t.clientY,dx:0}:null},{passive:true});el.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0];s.dx=t.clientX-s.x;if(s.dx>8&&s.dx>Math.abs(t.clientY-s.y)){el.style.transition='none';el.style.transform=`translateX(${s.dx/zf()}px)`}},{passive:true});el.addEventListener('touchend',()=>{if(!s)return;const far=s.dx>90;s=null;el.style.transition='';if(far)shut();else el.style.transform=''})}
+/* Apply floats over the page. The page scrolls under it, and the last lines can always be scrolled clear of it */
+st.textContent+='.jp9{grid-template-rows:auto minmax(0,1fr)}.jp9 .mid9{padding-bottom:calc(var(--safe-b,env(safe-area-inset-bottom,0px)) + 110px);scroll-padding-bottom:110px}.jp9 .ft9{position:absolute;left:0;right:0;bottom:0;border-top:0;padding-top:28px;background:linear-gradient(transparent,var(--paper) 62%);pointer-events:none}.jp9 .ft9>button{pointer-events:auto;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}';
 st.textContent+='.sheet.ex9:has(.ring) .flag{top:var(--ft,146px)}';
 st.textContent+='.jp9 .sr9{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}';
 /* a message's button leaves the page before it acts */
