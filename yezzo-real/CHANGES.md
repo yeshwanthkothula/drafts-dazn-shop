@@ -1,5 +1,18 @@
 # YEZZO: every version, and why it changed
 
+## Version 84: Fresh jobs first, pay on the card, calmer Profile
+2 Jan 2027, 23:26
+
+**Why:** With a QA resume he still saw design jobs and few new jobs. The card did not say years, work type or pay, and the skill tags on Profile were too loud.
+
+**What changed**
+- Jobs from the last two days come first. Jobs older than 30 days show only when there is nothing newer
+- After a new resume, job titles from old applications no longer bring old kinds of jobs
+- One line on the card and the job page with years, work type and pay, only when the company wrote it in the job description
+- Bigger logo, as tall as the title and the line under it
+- Save on the job page is inside the three dots, above Share. The Saved message no longer covers Apply
+- Profile: skill tags under the name are gone. Skills is a row with a number that opens the list
+
 ## Version 83: A calmer job card, and the old score ring
 2 Jan 2027, 22:55
 
