@@ -1,5 +1,13 @@
 # YEZZO: every version, and why it changed
 
+## Version 105: Quick facts on the job page
+3 Jan 2027, 02:44
+
+**Why:** He shared JobRight screens and asked for something like them, without score parts on the page
+
+**What changed**
+- Job page shows place, experience, work type and pay as short lines, only what the company wrote. Score parts stay behind the info button
+
 ## Version 104: No jobs above his level, no people words as tech skills
 3 Jan 2027, 02:39
 
