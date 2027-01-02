@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 71: Connect the app to the job server
+2 Jan 2027, 22:13
+
+**Why:** So Workday companies that answer the server show up on the site
+
+**What changed**
+- The app and web link now read the server's job list
+- Logos added for those companies
+- Nothing about the person is sent to the server
+
 ## Version 70: Server: check every company on the owner's list
 2 Jan 2027, 22:12
 
