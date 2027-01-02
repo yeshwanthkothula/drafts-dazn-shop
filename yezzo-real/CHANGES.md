@@ -1,5 +1,19 @@
 # YEZZO: every version, and why it changed
 
+## Version 57: A page for each job
+2 Jan 2027, 20:43
+
+**Why:** The owner wanted tapping a job to open its own page that says what it asks for, what he has, and who he can ask. Approved on 2 January 2027.
+
+**What changed**
+- Tapping a job opens its page. Back is an arrow on iPhone and a worded link on web.
+- The skills it asks for are listed: a green tick for yours, a dashed outline for the rest.
+- The score is the share of listed skills you have. A job with fewer than 3 listed skills keeps the old overall score. The order of the list is unchanged.
+- What you will do: up to five lines from the company's own posting, only when the posting has them.
+- Share a job.
+- Ask a friend on both. On iPhone, Find people I know looks in your contacts for the company, then Say hello in Messages or WhatsApp.
+- Needs a build from Xcode with the cable (Screens.level 2, contacts permission). The Swift code has not been compiled or tried on an iPhone.
+
 ## Version 56: An office, a picture that moves, and no more blink
 1 Jan 2027, 15:16
 

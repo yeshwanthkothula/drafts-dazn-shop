@@ -62,7 +62,7 @@ const out=[],good=new Set,all=new Map;let done=0,ok=0;const add=(f,o)=>{if(o.tit
 /* a new order every time, so no company is always first */
 const mix=[...list];for(let i=mix.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[mix[i],mix[k]]=[mix[k],mix[i]]}
 await pool(mix,async f=>{const B={g:`https://boards-api.greenhouse.io/v1/boards/${f.k}/jobs`,l:`https://api.lever.co/v0/postings/${f.k}?mode=json`,a:`https://api.ashbyhq.com/posting-api/job-board/${f.k}`,s:`https://api.smartrecruiters.com/v1/companies/${f.k}/postings?country=in&limit=100&q=`+encodeURIComponent(words[0])}[f.t];let j=await get(B);if(f.t==='s'&&j?.totalFound!==undefined)for(const q of words.slice(1)){const j2=await get(B.replace(/q=.*/,'q='+encodeURIComponent(q))),S=new Set((j.content||[]).map(x=>x.id));j.content=[...(j.content||[]),...(j2?.content||[]).filter(x=>!S.has(x.id))]}if(j){ok++;good.add(f.n);const l=f.t==='g'?j.jobs?.map(x=>x.title):f.t==='l'&&Array.isArray(j)?j.map(x=>x.text):f.t==='a'?j.jobs?.map(x=>x.title):null;if(l?.length)all.set(f.n,l)}
-if(f.t==='g')for(const x of j?.jobs||[])add(f,{id:x.id,title:x.title,place:x.location?.name||'',link:x.absolute_url,date:x.first_published||x.updated_at,more:`${B}/${x.id}`});
+if(f.t==='g')for(const x of j?.jobs||[])add(f,{id:x.id,title:x.title,place:x.location?.name||'',link:x.absolute_url,date:x.first_published||x.updated_at,up:!x.first_published,more:`${B}/${x.id}`});
 if(f.t==='l')for(const x of Array.isArray(j)?j:[])add(f,{id:x.id,title:x.text,place:[x.categories?.location,x.country==='IN'?'India':'',x.workplaceType==='remote'?'Remote':''].join(', '),link:x.hostedUrl,date:x.createdAt,about:[x.descriptionPlain,...(x.lists||[]).map(q=>q.text+'\n'+q.content),x.additionalPlain].join('\n')});
 if(f.t==='a')for(const x of j?.jobs||[])add(f,{id:x.id,title:x.title,place:[x.location,...(x.secondaryLocations||[]).map(q=>q.location),x.isRemote?'Remote':''].join(', '),link:x.jobUrl,date:x.publishedAt,about:x.descriptionPlain});
 if(f.t==='s')for(const x of j?.content||[])add(f,{id:x.id,title:x.name,place:[x.location?.city,'India',x.location?.remote?'Remote':''].join(', '),link:`https://jobs.smartrecruiters.com/${f.k}/${x.id}`,date:x.releasedDate,more:`https://api.smartrecruiters.com/v1/companies/${f.k}/postings/${x.id}`});
@@ -293,7 +293,7 @@ const gone9=hot=>{const l=every().filter(d=>d.real&&!d.hidden&&applied9(d.t,d.c,
 function jobs(){const best=new Map,want=wants2(),SK=Object.keys(TC),QA=titlesOf().some(t=>KIND.of(t)==='qa');if(!want.length)return[];/* the company's own job always wins over the same job from LinkedIn */const put=(k,o)=>{const p=best.get(k);if(!p||tier9(o)<tier9(p)||tier9(o)===tier9(p)&&(o.n>p.n||o.n===p.n&&o.date>p.date))best.set(k,o)};
 for(const l of LEADS){if(done.has(l.number)||shut9(l)||wrong(l.title)||applied9(l.title,l.company,'https://www.linkedin.com/jobs/view/'+l.number))continue;const s=Math.max(...want.map(t=>fits(t,l.title))),place=CIT[l.place.toLowerCase()]??l.place.split(',')[0],n=Math.round(42*s+14+13.5+12)-above(l.title);if(s<.6)continue;put(READER.norm(l.company)+READER.core(l.title),{real:1,t:l.title,c:nice(l.company),n,k:[1],s:[],m:'',age:ageOf(l.date),date:l.date,first:1,link:'https://www.linkedin.com/jobs/view/'+l.number,city0:+(place===R.city&&!!R.city),f:tagT(want,l.title,place,l.date)})}
 const S9=bySk();for(const j of FEED){if(applied9(j.title,j.company,j.link))continue;let s=wrong(j.title)?0:Math.max(...want.map(t=>fits(t,j.title))),nr=0;if(s<.5){s=loose(j.title,S9);if(!s)continue;nr=s>.7?1:s>.42?2:3}const p=j.place.toLowerCase(),any=!p||/\b(worldwide|anywhere|global|international)\b/.test(p),here=!country||p.includes(country.toLowerCase())||country==='India'&&/\b(apac|asia)\b/.test(p);if(!any&&!here)continue;const t=j.title+' '+j.about,hit=SK.filter(x=>ME.word(x,t)),as=[...new Set([...hit,...DB.s.filter(x=>ME.word(x,j.about)).map(x=>QA&&/^(Android|iOS)$/.test(x)?x+' testing':x)])],q=ME.asks(j.about),y=yrs();const nd=ME.needs(j.about,as),wt=x=>nd.must.includes(x)?3:nd.nice.includes(x)?1:2,tot=as.reduce((a,x)=>a+wt(x),0),sk=!SK.length?.5:as.length>2?hit.reduce((a,x)=>a+wt(x),0)/tot:Math.min(1,hit.length/3),mu=nd.must.filter(x=>hit.includes(x)),mm=nd.must.filter(x=>!hit.includes(x)),less=SK.length&&nd.must.length>1?12*mm.length/nd.must.length:0;let ye=.75;if(q&&y!==null)ye=y<q.min?Math.max(0,1-(q.min-y)*.22):q.max&&y>q.max+3?.7:1;const n=Math.min(97,Math.round(42*s+28*sk+18*ye+12-less-above(j.title)-(titlesOf().some(x=>BOSS.test(x))&&!BOSS.test(j.title)?UP.test(j.title)?7:12:0)));if(n<(nr?28:40))continue;const d=isNaN(j.date)?new Date(+NOW):j.date,mi=as.filter(x=>!hit.includes(x)).sort((a,b)=>wt(b)-wt(a));
-put(READER.norm(j.company)+READER.core(j.title),{real:1,nr,lg:j.lg,src:j.src,t:j.title.length>78?j.title.slice(0,76).trim()+'…':j.title,c:nice(j.company),n,k:as.length?as.map(x=>+hit.includes(x)):[1],s:hit,m:mi.slice(0,3).join(', '),more:mi.length-3,none:!as.length,mu:nd.must.length>1?{have:mu,miss:mm,nice:nd.nice.filter(x=>!hit.includes(x))}:null,age:ageOf(d),date:d,link:j.link,city0:+(j.city===R.city&&!!R.city),f:mine(hit,nd.must,j.city||'Remote')})}
+put(READER.norm(j.company)+READER.core(j.title),{real:1,nr,lg:j.lg,src:j.src,t:j.title.length>78?j.title.slice(0,76).trim()+'…':j.title,c:nice(j.company),n,k:as.length?as.map(x=>+hit.includes(x)):[1],s:hit,m:mi.slice(0,3).join(', '),more:mi.length-3,none:!as.length,mu:nd.must.length>1?{have:mu,miss:mm,nice:nd.nice.filter(x=>!hit.includes(x))}:null,age:ageOf(d),date:d,link:j.link,about:j.about,miss:mi,posted:!isNaN(j.date)&&!j.up,city0:+(j.city===R.city&&!!R.city),f:mine(hit,nd.must,j.city||'Remote')})}
 const by=(a,b)=>rank(b)-rank(a)||(b.city0-a.city0)||b.date-a.date||(a.link<b.link?-1:1),all=(l=>{const o=[];for(const d of l){const c=READER.norm(d.c.replace(/…$/,'')),t=READER.core(d.t);if(!o.some(x=>{const q=READER.core(x.t);return(q===t||isLI(d)&&!isLI(x)&&alike(q,t))&&near9(READER.norm(x.c.replace(/…$/,'')),c)}))o.push(d)}return o})([...best.values()].sort((a,b)=>tier9(a)-tier9(b)||by(a,b))),new2=d=>NOW-d.date<60*864e5,full=all.filter(d=>d.n>=60&&new2(d)&&!d.nr),rest=all.filter(d=>!full.includes(d));/* fewer than fifteen: add the closest ones, so the page is never empty */const few=(full.length>14?full:[...full,...rest.slice(0,15-full.length)]).sort((a,b)=>place9(a)-place9(b)||by(a,b));few.forEach((d,i)=>d.o9=i);return few}
 /* straight from the company first, then the remote job sites, then what LinkedIn sent by email */
 const isLI=d=>/linkedin\.com/.test(d.link||''),tier9=d=>isLI(d)?2:d.src==='the company site'?0:1,/* a weak match waits behind the strong ones */place9=d=>isLI(d)?3:d.n<60||d.nr?2:tier9(d);
@@ -494,3 +494,103 @@ $('#f12').onclick=()=>{F.st=F.st.length===1&&F.st[0]===0?[]:[0];go9()};
 $('#f11').onclick=()=>{const a=$('#ask'),cnt=()=>{const n=A.filter(SHOW1).length;a.querySelector('.ok .a').textContent=n?`Show ${n===1?'1 application':n+' applications'}`:'Nothing with these filters'};
 a.firstElementChild.innerHTML=`<div class="nav"><span></span><b>Filters</b><span></span></div><div class="seg" role="radiogroup" aria-label="Applied">${MO.map(([m,t])=>`<button role="radio" data-m="${m}" aria-checked="${m===F.m}">${t}</button>`).join('')}</div><div class="opts" style="margin-top:10px">${ST.map((t,i)=>`<button class="opt" role="option" data-s="${i}" aria-selected="${F.st.includes(i)}"><span>${t}</span><small>${A.filter(d=>d.s===i&&ago(d.when)<=F.m).length||''}</small>${TICK}</button>`).join('')}</div><button class="cta ok"><span class="a"></span></button>`;cnt();
 a.onclick=e=>{if(e.target===a||e.target.closest('.ok'))return a.classList.remove('on');const m=e.target.closest('[data-m]'),s=e.target.closest('[data-s]');if(m){F.m=+m.dataset.m;a.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-checked',x===m));a.querySelectorAll('[data-s] small').forEach((x,i)=>x.textContent=A.filter(d=>d.s===i&&ago(d.when)<=F.m).length||'')}if(s){const i=+s.dataset.s;F.st=F.st.includes(i)?F.st.filter(x=>x!==i):[...F.st,i];s.setAttribute('aria-selected',F.st.includes(i))}if(m||s){navigator.vibrate?.(6);cnt();go9()}};a.classList.add('on')};listApps()})();
+/* a job opens on its own page. What it asks for, what he has, and a person to ask.
+   iPhone follows Apple (arrow back, swipe from the edge, contacts). Web follows WCAG (a worded Back link, the browser's Back, Escape). They are not mixed */
+(()=>{const ios=!!window.YZN,esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const firm=d=>String(d.c).replace(/…$/,'');
+/* the skills by name. Nothing listed means no skill count and no made-up one */
+const asks=d=>{if(d.first||d.none)return null;const have=d.mu?d.mu.have:d.s||[],miss=d.mu?d.mu.miss:d.miss||(d.m?d.m.split(', '):[]),all=have.length+miss.length;return all?{have,miss,all,must:!!d.mu,nice:d.mu?d.mu.nice:[],few:all<3,score:all<3?d.n:Math.round(100*have.length/all)}:null};
+const score=d=>asks(d)?.score??d.n;
+
+/* what the person will do, word for word from the company's own posting. No such list, no section */
+const DO=/^(what you(['’]ll| will)? (do|be doing)|what you['’]ll work on|(key |your |job |primary |core )?(roles? (and|&) )?responsibilities|in this role,? you( will|['’]ll)|duties)\b/i,STOP=/^(requirements?|qualifications?|what (you|we)\b|who you|about\b|skills|benefits|perks|nice to have|preferred|must.have|why\b|you (have|are|bring)\b|equal|our\b)/i;
+const does=t=>{const l=String(t||'').split('\n').map(x=>x.replace(/^\s*[-•*·●▪◦]+\s*/,'').replace(/\s+/g,' ').trim()).filter(Boolean),i=l.findIndex(x=>x.length<70&&DO.test(x)),out=[];if(i<0)return out;for(const x of l.slice(i+1)){if(x.length<90&&(STOP.test(x)||/:$/.test(x)))break;if(x.length>=25&&x.length<=240)out.push(x);else if(out.length)break;if(out.length===5)break}return out.length>1?out:[]};
+
+/* the number on the card is the same number as on its page */
+const stamp=w=>{const d=w.d;if(!d?.n||d.dead)return;const n=score(d),s=w.querySelector('.score'),r=w.querySelector('.rn'),g=w.querySelector('.ring'),sh=w.querySelector('.sheet');if(!s)return;s.textContent=n;s.setAttribute('aria-label',n+' out of 100');if(r)r.textContent=n;g?.style.setProperty('--to',n);sh.style.setProperty('--c',col(n));w.querySelector('.head').setAttribute('aria-haspopup','dialog');w.querySelector('.head').removeAttribute('aria-expanded')};
+const j1=window.jobSheet;window.jobSheet=d=>{const w=j1(d);stamp(w);return w};
+document.querySelectorAll('.wrap').forEach(stamp);
+
+const st=document.createElement('style');st.textContent=`.jp9{position:absolute;inset:0;z-index:20;background:var(--paper);display:grid;grid-template-rows:auto minmax(0,1fr) auto;transform:translateX(100%);visibility:hidden;transition:transform .34s var(--out),visibility 0s .34s}.jp9.on{transform:none;visibility:visible;transition:transform .34s var(--out)}
+.jp9 .top9{padding:calc(var(--safe-t,0px) + 8px) 20px 4px}.jp9 .bk9{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--green);font-weight:600;font-size:17px}.jp9.web9 .bk9{text-decoration:underline;text-underline-offset:3px}.jp9 .bk9 svg{width:20px;height:20px;margin-left:-6px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.jp9 .mid9{overflow:auto;overscroll-behavior:contain;padding:6px 20px 24px}
+.jp9 .hd9{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:start}.jp9 .hd9 .logo{position:relative}.jp9 h2{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}.jp9 .co9{color:var(--soft);font-size:15px;margin-top:2px}
+.jp9 .sv9{width:44px;height:44px;display:grid;place-items:center;margin:-6px -10px 0 0;color:var(--green)}.jp9 .sv9 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.jp9 .sv9[aria-pressed=true] svg{fill:currentColor}
+.jp9 .sv9[data-j=share] svg{fill:none}.jp9 .sv9[data-j=share]{margin-right:-8px}.jp9 .do9{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}.jp9 .do9 ul{padding-left:18px;margin-top:8px}.jp9 .do9 li{font-size:15px;line-height:1.45;margin-bottom:8px;overflow-wrap:anywhere}.jp9 .when9{color:var(--soft);font-size:15px;margin-top:14px}
+.jp9 .fit9{display:flex;gap:14px;align-items:center;margin:18px 0 14px}.jp9 .num9{flex:none;width:58px;height:58px;border-radius:50%;border:4px solid var(--c);color:var(--c);display:grid;place-items:center;font-size:20px;font-weight:700}.jp9 .fit9 b{display:block;font-size:17px;font-weight:600;line-height:1.3}.jp9 .fit9 span{color:var(--soft);font-size:15px}
+.jp9 .sks9{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.jp9 .sks9 li{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;border-radius:9px;font-size:14px;font-weight:600;border:1.5px solid transparent}.jp9 .sks9 .y{background:color-mix(in srgb,var(--green) 14%,var(--paper));color:color-mix(in srgb,var(--green) 72%,var(--ink))}.jp9 .sks9 .n{border:1.5px dashed var(--soft);color:var(--soft)}.jp9 .sks9 svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.jp9 .more9{color:var(--soft);font-size:14px;margin-top:10px}
+.jp9 .who9{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}.jp9 h3{font-size:17px;font-weight:600}.jp9 .who9 p{color:var(--soft);font-size:15px;margin-top:4px}
+.jp9 .per9{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;border-bottom:1px solid var(--line)}.jp9 .per9 b{font-weight:600;overflow-wrap:anywhere}.jp9 .txt9{min-height:44px;color:var(--green);font-weight:600;font-size:15px;text-align:left}
+.jp9 .two9{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.jp9 .sec9{min-height:44px;padding:0 16px;border-radius:11px;border:1.5px solid color-mix(in srgb,var(--green) 55%,var(--paper));color:var(--green);font-weight:600;font-size:15px}.jp9 .sec9:disabled{opacity:.5}
+.jp9 .ft9{display:flex;gap:10px;padding:10px 20px calc(var(--safe-b,env(safe-area-inset-bottom,0px)) + 14px);border-top:1px solid var(--line)}.jp9 .ft9 .cta{flex:1;margin:0;min-height:52px}.jp9 .ft9 .hide{flex:none;width:52px;min-height:52px;margin:0}
+.jp9 :focus-visible{outline:2.5px solid var(--green);outline-offset:2px}.jp9 [tabindex="-1"]:focus{outline:none}
+#ph.jpon #ask{z-index:24}#ph.jpon #undo,#ph.jpon .undo{z-index:26}@media (prefers-reduced-motion:reduce){.jp9,.jp9.on{transition:none}}`;document.head.append(st);
+const el=document.createElement('section');el.className='jp9 '+(ios?'ios9':'web9');el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');$('#ph').append(el);
+
+const TICK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.500 6.500l3 3 6-7"/></svg>';
+const found=new Map();/* people found in contacts, by company. Kept only while Yezzo is open */
+let job=null,cardEl=null,pushed=false;
+const behind=on=>document.querySelectorAll('.view,#tabs').forEach(x=>x.toggleAttribute('inert',on));
+/* the list can be drawn again while the page is open, so the card is looked up each time */
+const card=()=>cardEl?.isConnected?cardEl:[...document.querySelectorAll('.wrap')].find(w=>w.d===job||job.link&&w.d?.link===job.link);
+const since9=d=>{if(!d.date||d.first&&!d.real)return'';const n=Math.max(0,Math.floor((Date.now()-d.date)/864e5)),t=n<1?'today':n===1?'yesterday':n<14?n+' days ago':n<61?Math.round(n/7)+' weeks ago':Math.round(n/30.4)+' months ago';return d.first?'LinkedIn sent you this '+t:d.posted?'Posted '+t:''};
+const ago9=d=>d.real?since9(d):'';
+
+const hello=(d,name)=>`Hi ${name.split(' ')[0]}, I am looking at the ${d.t} job at ${firm(d)}. Could you tell me a little about it?`;
+const friend=d=>`Hi, do you know anyone at ${firm(d)}? I am looking at the ${d.t} job there.`+(d.real&&d.link?' '+d.link:'');
+const share=async d=>{const title=`${d.t} at ${firm(d)}`,url=d.real&&d.link||'',text=url?title+'\n'+url:title;if(ios){if(await YZN.call('share',{text}).catch(()=>null))return}else if(navigator.share){try{return await navigator.share(url?{title,text:title,url}:{text})}catch(x){if(x?.name==='AbortError')return}}say(await copy(text)?'Copied. Paste it in any chat.':'We could not copy it here.')};
+const copy=async t=>{try{if(ios)return await YZN.call('copy',{text:t});await navigator.clipboard.writeText(t);return true}catch{return false}};
+const ask=async d=>{const t=friend(d);if(ios){if(await YZN.call('share',{text:t}).catch(()=>null))return}else if(navigator.share){try{return await navigator.share({text:t})}catch(x){if(x?.name==='AbortError')return}}say(await copy(t)?'Copied. Send it to a friend.':'We could not copy it here.')};
+const send=async(d,p,app)=>{const ok=await YZN.call('hello',{app,phone:p.phone||'',text:hello(d,p.name)}).catch(()=>false);if(ok!==true)say(app==='whatsapp'?'WhatsApp did not open on this iPhone.':'Messages did not open on this iPhone.')};
+const pick=(d,p)=>{const a=$('#ask'),shut=()=>a.classList.remove('on');$('#undo').classList.remove('on');a.firstElementChild.className='';a.firstElementChild.innerHTML=`<div class="nav"><span></span><b></b><span></span></div><div class="opts"><button class="opt" data-w="messages"><span>Messages</span></button><button class="opt" data-w="whatsapp"><span>WhatsApp</span></button></div>`;a.querySelector('b').textContent='Say hello to '+p.name.split(' ')[0];a.onclick=e=>{if(e.target===a)return shut();const w=e.target.closest('[data-w]')?.dataset.w;if(!w)return;shut();send(d,p,w)};a.classList.add('on')};
+
+const people=d=>{const box=el.querySelector('.who9'),co=firm(d),r=found.get(co);let h;
+if(!ios)h=`<h3>Someone you know at ${esc(co)}?</h3><p>Ask a friend. You choose who gets it.</p><div class="two9"><button class="sec9" data-j="ask">Ask a friend</button></div>`;
+else{h=`<h3>Someone you know at ${esc(co)}</h3>`;
+if(!r)h+=`<p>Yezzo looks in your contacts on this iPhone. Nothing leaves it.</p>`;
+else if(r==='no')h+=`<p>Yezzo cannot see your contacts. You can allow it in Settings, Yezzo.</p>`;
+else if(r==='old')h+=`<p>Update Yezzo from Xcode to look in your contacts.</p>`;
+else if(!r.length)h+=`<p>No contact has ${esc(co)} as their company.</p>`;
+else h+=r.map((p,i)=>`<div class="per9"><b>${esc(p.name)}</b><button class="txt9" data-j="hi" data-i="${i}" aria-label="Say hello to ${esc(p.name)}">Say hello</button></div>`).join('');
+h+=`<div class="two9">${Array.isArray(r)&&r.length?'':'<button class="sec9" data-j="find">Find people I know</button>'}<button class="sec9" data-j="ask">Ask a friend</button></div>`}
+box.innerHTML=h};
+
+const draw=(d,back)=>{const w=card(),a=asks(d),n=score(d),when=ago9(d),logoEl=w.querySelector('.head .logo'),go=w.querySelector('[data-a=open]'),no=w.querySelector('[data-a=no]');
+const chips=(l,c)=>l.map(x=>`<li class="${c}">${c==='y'?TICK:''}<span>${esc(x)}</span><span class="sr9">${c==='y'?', you have it':', not on your resume'}</span></li>`).join('');
+el.setAttribute('aria-label',d.t+' at '+firm(d));
+el.innerHTML=`<div class="top9"><button class="bk9" data-j="back">${ios?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${esc(back)}`:'Back to '+esc(back)}</button></div>
+<div class="mid9"><div class="hd9">${logoEl?logoEl.outerHTML:'<span></span>'}<div><h2 tabindex="-1">${esc(d.t)}</h2><p class="co9">${esc(d.c+spot(d))}</p></div><button class="sv9" data-j="share" aria-label="Share this job"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M8 10H6v10h12V10h-2" fill="none" stroke-linecap="round"/></svg></button><button class="sv9" data-j="save" aria-label="Save" aria-pressed="${!!d.saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button></div>
+${when?`<p class="when9">${esc(when)}</p>`:''}
+<div class="fit9" style="--c:${col(n)}"><span class="num9" role="img" aria-label="${n} out of 100">${n}</span><div><b>${a?`You have ${a.have.length} of ${a.all} ${a.must?'must-have ':''}skills`:'The job does not list its skills'}</b><span>${a?a.few?`Too few to score from. This score is from title, place and experience`:`${esc(firm(d))} asks for these`:'First score, from the title and place'}</span></div></div>
+${a?`<ul class="sks9">${chips(a.have,'y')}${chips(a.miss,'n')}</ul>${a.nice.length?`<p class="more9">Nice to have: ${esc(a.nice.slice(0,4).join(', '))}</p>`:''}`:d.first?'<p class="more9">LinkedIn’s email does not list the skills.</p>':''}
+${does(d.about).length?`<div class="do9"><h3>What you will do</h3><ul>${does(d.about).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+<div class="who9"></div></div>
+<div class="ft9">${go?`<button class="cta" data-j="open">${go.innerHTML}</button>`:''}${no?`<button class="hide" data-j="no" aria-label="Not interested">${no.innerHTML}</button>`:''}</div>`;
+people(d)};
+
+const shut=(fromHistory)=>{if(!job)return;const w=card();job=null;el.classList.remove('on');$('#ph').classList.remove('jpon');behind(false);el.style.transform='';w?.querySelector('.head').focus({preventScroll:true});if(pushed&&fromHistory!==true){pushed=false;history.back()}pushed=false};
+const open=sh=>{const w=sh.closest('.wrap');job=w.d;cardEl=w;const sub=$('#tv').classList.contains('on');draw(job,sub?'Saved':'Jobs');el.classList.add('on');$('#ph').classList.add('jpon');behind(true);el.querySelector('h2').focus({preventScroll:true});if(!ios){history.pushState({jp9:1},'');pushed=true}};
+addEventListener('popstate',()=>{if(job&&!ios){pushed=false;shut(true)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&job&&!$('#ask').classList.contains('on'))shut()});
+
+/* a tap on a job opens its page. Applications and closed jobs open as before */
+const t0=toggle;window.toggle=(sh,force)=>{const d=sh.closest('.wrap')?.d;if(force===undefined&&d?.n&&!d.dead)return open(sh);return t0(sh,force)};
+
+el.addEventListener('click',async e=>{const b=e.target.closest('[data-j]');if(!b||!job)return;e.stopPropagation();const d=job,a=b.dataset.j,w=card();
+if(a==='back')return shut();
+if(a==='ask')return ask(d);
+if(a==='share')return share(d);
+if(a==='hi')return pick(d,found.get(firm(d))[b.dataset.i]);
+if(a==='find'){const co=firm(d);b.disabled=true;let r;try{r=await YZN.call('contacts',{company:co});r=Array.isArray(r)?r:'old'}catch{r='no'}found.set(co,r);if(job===d)people(d);return}
+if(!w)return shut();
+if(a==='save'){w.querySelector('[data-a=save]').click();b.setAttribute('aria-pressed',!!d.saved);say(d.saved?'Saved. It is in your Profile.':'Removed from saved.');return}
+if(a==='no'){shut();return setTimeout(()=>doIt('no',w),360)}
+if(a==='open')w.querySelector('[data-a=open]').click()});
+
+/* iPhone: a swipe from the left edge goes back */
+if(ios){let s=null;el.addEventListener('touchstart',e=>{const t=e.touches[0];s=t.clientX-el.getBoundingClientRect().left<28?{x:t.clientX,y:t.clientY,dx:0}:null},{passive:true});el.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0];s.dx=t.clientX-s.x;if(s.dx>8&&s.dx>Math.abs(t.clientY-s.y)){el.style.transition='none';el.style.transform=`translateX(${s.dx/zf()}px)`}},{passive:true});el.addEventListener('touchend',()=>{if(!s)return;const far=s.dx>90;s=null;el.style.transition='';if(far)shut();else el.style.transform=''})}
+st.textContent+='.jp9 .sr9{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}';
+/* a message's button leaves the page before it acts */
+const say1=window.say;window.say=(t,fn,name)=>say1(t,fn&&job?()=>{shut();fn()}:fn,name);
+window.JOBPAGE={shut,score,does}})();
