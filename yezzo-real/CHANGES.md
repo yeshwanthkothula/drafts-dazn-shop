@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 106: AI reads the job posts
+3 Jan 2027, 02:59
+
+**Why:** He asked for accurate skills and said to switch the AI reading on
+
+**What changed**
+- New Worker yezzo-read (server/read.js) reads Workday posts: skills, summary, work. Only skills written in the post are kept
+- App uses them for skills, score and the job page (About the role)
+
 ## Version 105: Quick facts on the job page
 3 Jan 2027, 02:44
 
