@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 74: Add Lokal; Workday accepted its first company
+2 Jan 2027, 22:19
+
+**Why:** Lokal answered with India jobs; IG Group was accepted by Workday
+
+**What changed**
+- Lokal added to the app
+- Server tries other Workday data centres first, to see if they accept
+- Companies page added to Figma iterations, row 31
+
 ## Version 73: Companies page
 2 Jan 2027, 22:18
 
