@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 64: Server: one test of Adzuna for India
+2 Jan 2027, 21:47
+
+**Why:** See how many India jobs Adzuna has before deciding to use or pay for it
+
+**What changed**
+- Server makes one Adzuna call, once, and keeps the result private
+- Result: 216668 India jobs, descriptions cut at 500 characters, some ads years old
+- Nothing changed in the app screens
+
 ## Version 63: Nineteen more companies on the server
 2 Jan 2027, 21:24
 
