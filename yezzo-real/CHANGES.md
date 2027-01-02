@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 69: Add 16 startup and product companies
+2 Jan 2027, 22:10
+
+**Why:** The owner wants more companies on the site; each of these answered with India jobs
+
+**What changed**
+- Added Revefi, Netomi, One Impression, 100ms, Sprinto, Zimperium, Glean, AiDASH, AiPrise, Ema, Altimate.ai, Supa, Plotline, CertifyOS, Cardboard, Apollo.io
+- Left out for now: a second Paytm board with 1168 jobs, to be checked first
+
 ## Version 68: Server: stop asking Workday
 2 Jan 2027, 22:06
 
