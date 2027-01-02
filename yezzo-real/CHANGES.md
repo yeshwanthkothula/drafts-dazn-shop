@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 104: No jobs above his level, no people words as tech skills
+3 Jan 2027, 02:39
+
+**Why:** A junior was shown lead jobs, and Customer service was asked of a tester
+
+**What changed**
+- Under 3 years: no Senior, Lead, Principal, Staff or Architect jobs. Under 5: no Lead, Principal, Staff or Architect
+- A job asking for more than one year above his is not shown
+- Customer service and Negotiation are not counted as skills of a technical job
+
 ## Version 103: Newest jobs first, for every resume
 3 Jan 2027, 02:34
 
