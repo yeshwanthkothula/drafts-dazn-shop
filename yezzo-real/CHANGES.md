@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 107: Read any opened job, shorter missing skills
+3 Jan 2027, 03:09
+
+**Why:** His Eurofins screen had a long skill list and no About the role or work
+
+**What changed**
+- Opening a job asks yezzo-read /read to read that post with AI; skills, score, summary and work update
+- Missing skills are one line that opens, not dashed chips
+
 ## Version 106: AI reads the job posts
 3 Jan 2027, 02:59
 
