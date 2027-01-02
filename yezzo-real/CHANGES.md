@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 88: Jobs from the server's second source now show
+3 Jan 2027, 00:29
+
+**Why:** The server held fresh jobs from Adzuna and the app never asked for them, so the list looked old
+
+**What changed**
+- The app now asks the server for jobs of the resume's kind of work
+- These jobs say Apply on Adzuna and open Adzuna
+- The company's own page still wins when both have the same job
+
 ## Version 87: 11 more companies
 3 Jan 2027, 00:19
 
