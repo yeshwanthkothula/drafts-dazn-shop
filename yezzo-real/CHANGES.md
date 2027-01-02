@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 100: Get company from resume, one button
+3 Jan 2027, 01:29
+
+**Why:** He wants the company fetched from the resume, not typed
+
+**What changed**
+- When no company is known, Profile has Get company from resume, which picks the file and reads it. Type it instead stays as the second choice
+- A company with a word such as Labs or Technologies, first under Experience, is read even when the dates are written in an unusual way
+
 ## Version 99: Logos for STG Labs and Formpipe
 3 Jan 2027, 01:24
 
