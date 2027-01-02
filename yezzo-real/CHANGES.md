@@ -1,5 +1,13 @@
 # YEZZO: every version, and why it changed
 
+## Version 87: 11 more companies
+3 Jan 2027, 00:19
+
+**Why:** The search found them on public job pages and he asked to add them now
+
+**What changed**
+- Added Dozee, Acceldata, Bureau, Gainsight, TrueFoundry, InterviewBit, Lendingkart, NoBroker, Loop Health, Unschool and Kodo, with their logos
+
 ## Version 86: Job opens as a bottom sheet, score in the bookmark's place
 2 Jan 2027, 23:55
 
