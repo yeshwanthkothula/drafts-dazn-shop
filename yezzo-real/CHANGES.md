@@ -1,5 +1,16 @@
 # YEZZO: every version, and why it changed
 
+## Version 59: Workday companies, through our own free server
+2 Jan 2027, 20:59
+
+**Why:** The phone cannot read Workday by itself, so a small Cloudflare server will
+
+**What changed**
+- New server/worker.js: reads one Workday company on each timer run and keeps its India jobs; steps in server/README.md
+- The app asks the server only once its address is set; today nothing changes
+- Not deployed, not tried against the real Workday; NVIDIA and Salesforce addresses are unchecked
+- Naukri: ask for a partnership after release, do not copy from it
+
 ## Version 58: This morning, above Jobs
 2 Jan 2027, 20:51
 

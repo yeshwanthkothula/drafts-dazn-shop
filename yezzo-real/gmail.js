@@ -55,6 +55,8 @@ l=`cred:CRED meesho:Meesho paytm:Paytm zeta:Zeta mindtickle:MindTickle hevodata:
 s=`BoschGroup:Bosch AbhiBus:AbhiBus Freshworks:Freshworks Nagarro1:Nagarro Experian:Experian Continental:Continental WesternDigital:Western_Digital Sutherland:Sutherland Eurofins:Eurofins Ubisoft2:Ubisoft Swiggy:Swiggy PHONEPELIMITED:PhonePe Wabtec:Wabtec AccorHotel:Accor LinkedIn3:LinkedIn SGS:SGS NielsenIQ:NielsenIQ HitachiSolutions:Hitachi_Solutions AECOM2:AECOM AristaNetworks:Arista TheNielsenCompany:Nielsen Intuitive:Intuitive Endava:Endava EgisGroup:Egis SopraSteria1:Sopra_Steria CARS24:CARS24 Upstox:Upstox Unacademy:Unacademy ixigo:ixigo HyattHotels:Hyatt HMGroup:H&M Veolia:Veolia SpringerNature:Springer_Nature Expeditors:Expeditors WeWork:WeWork`;
 const L=(t,x)=>x.split(' ').map(q=>{const[k,n]=q.split(':');return{t,k,n:n.replace(/_/g,' ')}});return[...L('s',s),...L('l',l),...L('g',g),...L('a',a)]})();
 const IND=/\b(india|bengaluru|bangalore|hyderabad|mumbai|pune|chennai|new delhi|delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|kochi|jaipur|coimbatore|goa|indore|chandigarh|trivandrum|thiruvananthapuram|vadodara|nagpur|visakhapatnam|mysore|mysuru)\b/i;
+/* our own small server (server/worker.js) reads the Workday companies. No address yet, so nothing changes */
+const SERVER9='';
 /* want: does this title fit? step: how far we are */
 const FRESH=120*864e5;
 async function openings(want,words,step,known=new Map,list=FIRMS){const get=async u=>{const c=new AbortController,t=setTimeout(()=>c.abort(),14e3);try{const r=await fetch(u,{signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'});return r.ok?await r.json():null}catch{return null}finally{clearTimeout(t)}},pool=async(l,f,n=14)=>{let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<l.length)await f(l[i++])}))};
@@ -67,8 +69,9 @@ if(f.t==='l')for(const x of Array.isArray(j)?j:[])add(f,{id:x.id,title:x.text,pl
 if(f.t==='a')for(const x of j?.jobs||[])add(f,{id:x.id,title:x.title,place:[x.location,...(x.secondaryLocations||[]).map(q=>q.location),x.isRemote?'Remote':''].join(', '),link:x.jobUrl,date:x.publishedAt,about:x.descriptionPlain});
 if(f.t==='s')for(const x of j?.content||[])add(f,{id:x.id,title:x.name,place:[x.location?.city,'India',x.location?.remote?'Remote':''].join(', '),link:`https://jobs.smartrecruiters.com/${f.k}/${x.id}`,date:x.releasedDate,more:`https://api.smartrecruiters.com/v1/companies/${f.k}/postings/${x.id}`});
 step?.(++done,list.length,f.n,out.length)});
+if(SERVER9){const j=await get(SERVER9+'/jobs');if(Array.isArray(j))for(const x of j){good.add(x.n);add({t:'w',k:x.c,n:x.n},{id:x.id,title:x.title,place:x.place,link:x.link,date:x.date,up:true,more:SERVER9+'/job?c='+encodeURIComponent(x.c)+'&p='+encodeURIComponent(x.path)})}}
 /* the full text, for the ones that fit by title */
-out.sort((x,y)=>want(y.title)-want(x.title)||y.date-x.date);const top=out.slice(0,110);for(const x of top)if(!x.about&&known.has(x.link))x.about=known.get(x.link);await pool(top.filter(x=>x.more&&!x.about),async x=>{const j=await get(x.more);x.about=x.more.includes('greenhouse')?j?.content||'':Object.values(j?.jobAd?.sections||{}).map(q=>q.text||'').join('\n')},12);
+out.sort((x,y)=>want(y.title)-want(x.title)||y.date-x.date);const top=out.slice(0,110);for(const x of top)if(!x.about&&known.has(x.link))x.about=known.get(x.link);await pool(top.filter(x=>x.more&&!x.about),async x=>{const j=await get(x.more);x.about=j?.about!==undefined?j.about:x.more.includes('greenhouse')?j?.content||'':Object.values(j?.jobAd?.sections||{}).map(q=>q.text||'').join('\n')},12);
 return{ok,jobs:top,good,all}}
 
 /* a LinkedIn email names a company that is not on our list. The phone looks for that company's own job page, and keeps it only when the very same job is there, in India. Then the job comes from the company, with its skills */
