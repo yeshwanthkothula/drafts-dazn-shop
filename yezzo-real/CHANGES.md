@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 80: Only the best matches, for any resume
+2 Jan 2027, 22:32
+
+**Why:** He asked: show only jobs that match the resume by score, for everyone, and keep all the jobs on the server
+
+**What changed**
+- Only the resume's kind of work, ordered by score
+- 60 and up, three a company, twenty in all
+- Server keeps up to 500 India jobs per Workday company and writes only on change
+
 ## Version 78: Friend referral off for now
 2 Jan 2027, 22:26
 
