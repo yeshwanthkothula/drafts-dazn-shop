@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 66: Server: note how far the company check has got
+2 Jan 2027, 22:00
+
+**Why:** A silent failure of the check could not be seen before
+
+**What changed**
+- Each run records how many names are checked and any errors
+- Nothing changed in the app screens
+
 ## Version 65: Server: check which listed companies have a readable job board
 2 Jan 2027, 21:50
 
