@@ -1,5 +1,17 @@
 # YEZZO: every version, and why it changed
 
+## Version 85: Save on top, score beside the skills, swipe shown once
+2 Jan 2027, 23:41
+
+**Why:** The score under the logo looked like a second logo, nobody could know that a card swipes, and a profile photo always had Edit on it.
+
+**What changed**
+- Card: Save is at the top right and the score is below it, next to the skills
+- Job page: the score is at the top right, across from the logo
+- The first time he sees his jobs, the first card slides right to show Save and left to show Not interested, once. A touch stops it, and Reduce Motion turns it off
+- A card can be swiped from anywhere on it, not only from the title
+- A profile photo has no Edit on it. A tap opens Choose a photo. Initials still show Edit
+
 ## Version 84: Fresh jobs first, pay on the card, calmer Profile
 2 Jan 2027, 23:26
 
