@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 58: This morning, above Jobs
+2 Jan 2027, 20:51
+
+**Why:** The research says one open in the morning should show what needs you and what is new
+
+**What changed**
+- Above Jobs: interview today, companies waiting for you, new jobs since the last visit
+- Nothing new is said plainly; no row when there is nothing real to say
+- iPhone shows arrows, web shows Open; tapping goes to the job or to Applied
+
 ## Version 57: A page for each job
 2 Jan 2027, 20:43
 

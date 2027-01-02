@@ -594,3 +594,27 @@ st.textContent+='.jp9 .sr9{position:absolute;width:1px;height:1px;overflow:hidde
 /* a message's button leaves the page before it acts */
 const say1=window.say;window.say=(t,fn,name)=>say1(t,fn&&job?()=>{shut();fn()}:fn,name);
 window.JOBPAGE={shut,score,does}})();
+/* this morning, above Jobs: what waits for him first, then what is new. Nothing real to say, no row.
+   iPhone gets a grouped list with arrows. Web gets a named region and underlined words. They are not mixed */
+(()=>{const ios=!!window.YZN,esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const KEY='yezzo2-today',day=()=>{const t=new Date;return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const shown9=d=>!window.SHOW1||SHOW1(d),names=l=>l.length<3?l.join(' and '):`${l[0]}, ${l[1]} and ${l.length-2} more`;
+/* what is new is what was not in the list on an earlier day. Only real jobs are counted */
+const fresh=()=>{const live=[...J,...OLD].filter(d=>d.real&&d.link&&!d.hidden&&!d.dead);if(!live.length)return null;let m=null;try{m=JSON.parse(localStorage.getItem(KEY))}catch{}const t=day(),title=R.title||'';if(!m||m.title!==title)m={title,day:t,prev:'',old:[],all:[]};else if(m.day!==t)m={title,day:t,prev:m.day,old:m.all,all:m.all};const all=new Set(m.all);live.forEach(d=>all.add(d.link));m.all=[...all].slice(-2000);try{localStorage.setItem(KEY,JSON.stringify(m))}catch{}if(!m.prev)return null;const old=new Set(m.old),l=live.filter(d=>!old.has(d.link));return{l,since:(Date.parse(t)-Date.parse(m.prev))===864e5?'since yesterday':'since your last visit'}};
+const rows=()=>{const out=[],mine=A.filter(shown9),today=NOW.toDateString(),
+talks=mine.filter(d=>d.s<2&&/talk/i.test(d.kind)&&d.at&&new Date(d.at).toDateString()===today&&d.at>NOW),
+wait=mine.filter(d=>d.s===0&&d.nx!=='Expired'&&!talks.includes(d)),who=[...new Set(wait.map(d=>d.t))];
+for(const d of talks.slice(0,1))out.push({k:'talk',d,b:`Interview with ${d.t} today`,s:new Date(d.at).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})});
+if(who.length)out.push({k:'wait',d:who.length===1?wait[0]:null,b:who.length===1?`${who[0]} is waiting for you`:`${who.length} companies are waiting for you`,s:who.length===1?(wait[0].nx||''):names(who)});
+const n=fresh();if(n){const c=n.l.length;if(c)out.push({k:'new',l:n.l,b:`${c} new job${c>1?'s':''} ${n.since}`,s:names([...new Set(n.l.map(d=>d.c))])});else if(typeof loading==='undefined'||!loading)out.push({k:'quiet',b:`Nothing new ${n.since}`,s:''})}
+return out};
+const st=document.createElement('style');st.textContent=`.am9{margin:0 10.5px 14px;padding:0;list-style:none;background:var(--paper);border-radius:11px;overflow:hidden}.am9 li+li{border-top:1px solid var(--line)}.am9 .r9{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 14px;text-align:left;color:var(--ink)}.am9 .tx9{flex:1;min-width:0}.am9 b{display:block;font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.am9 small{display:block;color:var(--soft);font-size:13px;overflow-wrap:anywhere}.am9 .dot9{flex:none;width:8px;height:8px;border-radius:50%;background:var(--green)}.am9 .q9 .dot9{background:var(--soft);opacity:.5}.am9 .ar9{flex:none;color:var(--green)}.am9.ios9 .ar9{width:14px;height:14px;fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.am9.web9 .ar9{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.am9 button:active{opacity:.55}.am9 button:focus-visible{outline:2.5px solid var(--green);outline-offset:-3px}.am9:empty{display:none}`;document.head.append(st);
+const el=document.createElement('ul');el.className='am9 grp9 '+(ios?'ios9':'web9');el.setAttribute('aria-label','Today');$('#jobs').before(el);
+let cur=[],last='';
+const draw=()=>{cur=rows();const h=cur.map((r,i)=>{const inner=`<i class="dot9" aria-hidden="true"></i><span class="tx9"><b>${esc(r.b)}</b>${r.s?`<small>${esc(r.s)}</small>`:''}</span>`;return r.k==='quiet'?`<li class="q9"><div class="r9">${inner}</div></li>`:`<li><button class="r9" data-am="${i}">${inner}${ios?'<svg class="ar9" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>':'<span class="ar9" aria-hidden="true">Open</span>'}</button></li>`}).join('');if(h!==last)el.innerHTML=last=h};
+const open9=w=>{const s=w?.querySelector('.sheet');if(!s)return;if(!s.classList.contains('open'))toggle(s)};
+el.addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(!b)return;e.stopPropagation();const r=cur[b.dataset.am];if(r.k==='new'){const find=()=>[...document.querySelectorAll('#v0 .wrap')].find(w=>r.l.includes(w.d));for(let i=0;!find()&&i<40&&shown<OLD.length;i++)more();const w=find();if(!w)return;if(r.l.length===1)open9(w);else w.scrollIntoView({block:'center',behavior:still?'auto':'smooth'});return}tab(1);if(r.d)setTimeout(()=>open9([...document.querySelectorAll('#v1 .wrap')].find(w=>w.d===r.d)),380)});
+/* the lists are drawn again often, so the rows follow them */
+for(const f of['listJobs','listApps','moveApp']){const o=window[f];if(o)window[f]=(...a)=>{const r=o(...a);setTimeout(draw,0);return r}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+draw()})();
