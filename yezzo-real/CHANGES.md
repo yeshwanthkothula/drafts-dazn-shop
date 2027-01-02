@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 60: The server counts every company we have
+2 Jan 2027, 21:03
+
+**Why:** To see the real number of India jobs on the free plan
+
+**What changed**
+- server/worker.js reads one company every 5 minutes; /status shows India jobs counted, by company
+- Workday jobs are also kept for the app; other companies are only counted
+- Not deployed, and not tried against the real sites
+
 ## Version 59: Workday companies, through our own free server
 2 Jan 2027, 20:59
 
