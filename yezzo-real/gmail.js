@@ -569,8 +569,8 @@ box.innerHTML=h};
 const draw=(d,back)=>{const w=card(),a=asks(d),n=score(d),when=ago9(d),logoEl=w.querySelector('.head .logo'),go=w.querySelector('[data-a=open]'),no=w.querySelector('[data-a=no]');
 const chips=(l,c)=>l.map(x=>`<li class="${c}">${c==='y'?TICK:''}<span>${esc(x)}</span><span class="sr9">${c==='y'?', you have it':', not on your resume'}</span></li>`).join('');
 el.setAttribute('aria-label',d.t+' at '+firm(d));
-el.innerHTML=`<div class="top9"><button class="bk9" data-j="back">${ios?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${esc(back)}`:'Back to '+esc(back)}</button></div>
-<div class="mid9"><div class="hd9">${logoEl?logoEl.outerHTML:'<span></span>'}<div><h2 tabindex="-1">${esc(d.t)}</h2><p class="co9">${esc(d.c+spot(d))}</p></div><button class="sv9" data-j="share" aria-label="Share this job"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M8 10H6v10h12V10h-2" fill="none" stroke-linecap="round"/></svg></button><button class="sv9" data-j="save" aria-label="Save" aria-pressed="${!!d.saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button></div>
+el.innerHTML=`<div class="top9"><button class="bk9" data-j="back">${ios?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${esc(back)}`:'Back to '+esc(back)}</button><button class="dots9" data-j="more" aria-label="More" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button><div class="menu9" hidden><button data-j="share">Share this job</button></div></div>
+<div class="mid9"><div class="hd9">${logoEl?logoEl.outerHTML:'<span></span>'}<div><h2 tabindex="-1">${esc(d.t)}</h2><p class="co9">${esc(d.c+spot(d))}</p></div><button class="sv9" data-j="save" aria-label="Save" aria-pressed="${!!d.saved}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button></div>
 ${when?`<p class="when9">${esc(when)}</p>`:''}
 <div class="fit9" style="--c:${col(n)}"><span class="num9" role="img" aria-label="${n} out of 100">${n}</span><div><b>${a?`You have ${a.have.length} of ${a.all} ${a.must?'must-have ':''}skills`:'The job does not list its skills'}</b><span>${a?a.few?`Too few to score from. This score is from title, place and experience`:`${esc(firm(d))} asks for these`:'First score, from the title and place'}</span></div></div>
 ${a?`<ul class="sks9">${chips(a.have,'y')}${chips(a.miss,'n')}</ul>${a.nice.length?`<p class="more9">Nice to have: ${esc(a.nice.slice(0,4).join(', '))}</p>`:''}`:d.first?'<p class="more9">LinkedIn’s email does not list the skills or the work.</p>':''}
@@ -582,7 +582,7 @@ ${(l=>l.length?`<div class="do9"><h3>What you will do</h3>${d.real?'':'<p class=
 const shut=(fromHistory)=>{if(!job)return;const w=card();job=null;el.classList.remove('on');$('#ph').classList.remove('jpon');behind(false);el.style.transform='';w?.querySelector('.head').focus({preventScroll:true});if(pushed&&fromHistory!==true){pushed=false;history.back()}pushed=false};
 const open=sh=>{if(job)return;const w=sh.closest('.wrap');job=w.d;cardEl=w;const sub=$('#tv').classList.contains('on');draw(job,window.CP9?'Companies':sub?'Saved':'Jobs');el.classList.add('on');$('#ph').classList.add('jpon');behind(true);el.querySelector('h2').focus({preventScroll:true});if(!ios){history.pushState({jp9:1},'');pushed=true}};
 addEventListener('popstate',()=>{if(job&&!ios){pushed=false;shut(true)}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&job&&!$('#ask').classList.contains('on'))shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&job&&!$('#ask').classList.contains('on')){if(menu9(false))el.querySelector('.dots9').focus();else shut()}});
 
 /* a job card is open from the start, and a tap on it opens its page. Applications and closed jobs open as before */
 const t0=toggle;window.toggle=(sh,force)=>{const d=sh.closest('.wrap')?.d;if(d?.n&&!d.dead){if(force===undefined)return open(sh);if(force)sh.scrollIntoView({block:'center'});return}return t0(sh,force)};
@@ -591,7 +591,12 @@ $('#ph').addEventListener('click',e=>{const sh=e.target.closest('.sheet.ex9');if
 const wide=l=>{for(const r of l){if(r.cssRules&&!r.selectorText)wide(r.cssRules);else if(/\.open(?![\w-])/.test(r.selectorText||''))r.selectorText=r.selectorText.replace(/\.open(?![\w-])/g,':is(.open,.ex9)')}};
 setTimeout(()=>{for(const s of document.styleSheets)try{wide(s.cssRules)}catch{}});
 
+/* the three dots. A tap outside or Escape closes the menu first */
+const menu9=on=>{const b=el.querySelector('.dots9'),m=el.querySelector('.menu9');if(!b)return false;const was=!m.hidden;m.hidden=!on;b.setAttribute('aria-expanded',on);if(on)m.querySelector('button').focus();return was};
+el.addEventListener('click',e=>{if(!e.target.closest('[data-j]'))menu9(false)});
 el.addEventListener('click',async e=>{const b=e.target.closest('[data-j]');if(!b||!job)return;e.stopPropagation();const d=job,a=b.dataset.j,w=card();
+if(a==='more')return menu9(b.getAttribute('aria-expanded')!=='true');
+menu9(false);
 if(a==='back')return shut();
 if(a==='ask')return ask(d);
 if(a==='share')return share(d);
@@ -606,6 +611,7 @@ if(a==='open')w.querySelector('[data-a=open]').click()});
 if(ios){let s=null;el.addEventListener('touchstart',e=>{const t=e.touches[0];s=t.clientX-el.getBoundingClientRect().left<28?{x:t.clientX,y:t.clientY,dx:0}:null},{passive:true});el.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0];s.dx=t.clientX-s.x;if(s.dx>8&&s.dx>Math.abs(t.clientY-s.y)){el.style.transition='none';el.style.transform=`translateX(${s.dx/zf()}px)`}},{passive:true});el.addEventListener('touchend',()=>{if(!s)return;const far=s.dx>90;s=null;el.style.transition='';if(far)shut();else el.style.transform=''})}
 /* Apply floats over the page. The page scrolls under it, and the last lines can always be scrolled clear of it */
 st.textContent+='.jp9{grid-template-rows:auto minmax(0,1fr)}.jp9 .mid9{padding-bottom:calc(var(--safe-b,env(safe-area-inset-bottom,0px)) + 110px);scroll-padding-bottom:110px}.jp9 .ft9{position:absolute;left:0;right:0;bottom:0;border-top:0;padding-top:28px;background:linear-gradient(transparent,var(--paper) 62%);pointer-events:none}.jp9 .ft9>button{pointer-events:auto;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}';
+st.textContent+='.jp9 .top9{position:relative;display:flex;align-items:center;justify-content:space-between}.jp9 .dots9{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px;color:var(--green)}.jp9 .dots9 svg{width:24px;height:24px;fill:currentColor}.jp9 .menu9{position:absolute;right:16px;top:100%;z-index:2;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px -8px rgba(0,0,0,.35);padding:4px}.jp9 .menu9[hidden]{display:none}.jp9 .menu9 button{display:block;width:100%;min-height:44px;min-width:180px;padding:0 14px;text-align:left;font-size:16px;color:var(--ink)}';
 st.textContent+='.sheet.ex9:has(.ring) .flag{top:var(--ft,146px)}';
 st.textContent+='.jp9 .sr9{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}';
 /* a message's button leaves the page before it acts */

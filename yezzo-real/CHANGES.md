@@ -1,5 +1,13 @@
 # YEZZO: every version, and why it changed
 
+## Version 82: Share moves into a three-dot menu
+2 Jan 2027, 22:35
+
+**Why:** He asked for it
+
+**What changed**
+- Job page: three dots at the top right hold Share this job
+
 ## Version 81: Responsibilities and a floating Apply
 2 Jan 2027, 22:34
 
