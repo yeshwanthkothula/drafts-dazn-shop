@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 96: All fitting jobs, and no score on LinkedIn-only jobs
+3 Jan 2027, 01:05
+
+**Why:** He wants every job that fits his resume, LinkedIn in its own section, and nothing made up
+
+**What changed**
+- No limit of twenty jobs or three per company. Full text is read for up to 600 jobs
+- A job known only from a LinkedIn email has no score. It sits under From your LinkedIn emails. Not scored
+
 ## Version 95: Current company: a start date with no end date counts
 3 Jan 2027, 01:00
 
