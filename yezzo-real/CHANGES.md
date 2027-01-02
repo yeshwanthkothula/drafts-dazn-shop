@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 101: Company logos, initials, and Use my Gmail photo
+3 Jan 2027, 01:38
+
+**Why:** The Cred logo showed only C, the initials showed Y, and the Gmail photo did not come
+
+**What changed**
+- A company name is matched with any capitals, with or without Technologies or Pvt Ltd. One not in our list is also looked up on Wikidata. An old failure is tried again
+- Initials come from the name on Profile, two for a two word name
+- Use my Gmail photo: one tap, for a Gmail connected before the app asked for the profile
+
 ## Version 100: Get company from resume, one button
 3 Jan 2027, 01:29
 
