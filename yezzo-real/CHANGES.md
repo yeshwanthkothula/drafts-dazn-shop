@@ -1,5 +1,18 @@
 # YEZZO: every version, and why it changed
 
+## Version 83: A calmer job card, and the old score ring
+2 Jan 2027, 22:55
+
+**Why:** He asked: on the card only Save, green tags like the page and less empty space; the score ring and colours as before; no Companies row; two titles are two cards; what waits for him stays on Jobs
+
+**What changed**
+- Job card: Apply and Not interested moved to the job page, Save stays
+- Card tags are the same green tags as on the page, and the card and the gap between cards are smaller
+- Score: one number again for title, skills, years and place, so the colours are as before version 57. The page uses the same ring as the card
+- Companies row and the new jobs line are gone. Waiting for you stays at the top of Jobs
+- Product Designer and Senior Product Designer at one company are two cards
+- UiPath, packaging and product design engineer jobs no longer count as design work
+
 ## Version 82: Share moves into a three-dot menu
 2 Jan 2027, 22:35
 
