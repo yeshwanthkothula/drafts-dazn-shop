@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 94: Profile: photo, name, work and company
+3 Jan 2027, 00:53
+
+**Why:** He wants the profile to show the person first: photo, name, what they do, years and where they work, without the white box
+
+**What changed**
+- The photo is on top and round, the name and role under it, no white box
+- The company he works at now is read from the resume, shown with its logo. Nothing is shown when the resume does not say it clearly
+
 ## Version 93: Adzuna jobs removed
 3 Jan 2027, 00:49
 
