@@ -1,5 +1,13 @@
 # YEZZO: every version, and why it changed
 
+## Version 108: Less on the job page and card
+3 Jan 2027, 03:14
+
+**Why:** He asked for company and city, and years only
+
+**What changed**
+- Removed work type and pay from page and card. City sits beside the company. Years stay
+
 ## Version 107: Read any opened job, shorter missing skills
 3 Jan 2027, 03:09
 
