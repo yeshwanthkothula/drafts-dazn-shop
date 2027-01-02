@@ -510,7 +510,10 @@ const DO=/^(what you(['’]ll| will)? (do|be doing)|what you['’]ll work on|(ke
 const does=t=>{const l=String(t||'').split('\n').map(x=>x.replace(/^\s*[-•*·●▪◦]+\s*/,'').replace(/\s+/g,' ').trim()).filter(Boolean),i=l.findIndex(x=>x.length<70&&DO.test(x)),out=[];if(i<0)return out;for(const x of l.slice(i+1)){if(x.length<90&&(STOP.test(x)||/:$/.test(x)))break;if(x.length>=25&&x.length<=240)out.push(x);else if(out.length)break;if(out.length===5)break}return out.length>1?out:[]};
 
 /* the number on the card is the same number as on its page */
-const stamp=w=>{const d=w.d;if(!d?.n||d.dead)return;const n=score(d),s=w.querySelector('.score'),r=w.querySelector('.rn'),g=w.querySelector('.ring'),sh=w.querySelector('.sheet');if(!s)return;s.textContent=n;s.setAttribute('aria-label',n+' out of 100');if(r)r.textContent=n;g?.style.setProperty('--to',n);sh.style.setProperty('--c',col(n));w.querySelector('.head').setAttribute('aria-haspopup','dialog');w.querySelector('.head').removeAttribute('aria-expanded')};
+const stamp=w=>{const d=w.d;if(!d?.n||d.dead)return;const n=score(d),s=w.querySelector('.score'),r=w.querySelector('.rn'),g=w.querySelector('.ring'),sh=w.querySelector('.sheet');if(!s)return;s.textContent=n;s.setAttribute('aria-label',n+' out of 100');if(r)r.textContent=n;g?.style.setProperty('--to',n);sh.style.setProperty('--c',col(n));w.querySelector('.head').setAttribute('aria-haspopup','dialog');w.querySelector('.head').removeAttribute('aria-expanded');sh.classList.add('ex9');
+/* the card and its page count skills the same way, and the tags sit under the words however long they are */
+const say9=w.querySelector('.pad .say'),a=asks(d);if(!say9)return;say9.innerHTML=a?`<b>${a.have.length} of ${a.all} ${a.must?'must-have ':''}skills.</b> <span>${a.miss.length?'Not on your resume: '+esc(a.miss.join(', ')):'Nothing is missing'}.</span>`:'<b>The job does not list its skills.</b>';
+new ResizeObserver(()=>{if(!say9.offsetHeight)return;let y=say9.offsetHeight,e=say9;while(e&&e!==sh){y+=e.offsetTop;e=e.offsetParent}if(e)sh.style.setProperty('--ft',Math.max(146,y+8)+'px')}).observe(say9)};
 const j1=window.jobSheet;window.jobSheet=d=>{const w=j1(d);stamp(w);return w};
 document.querySelectorAll('.wrap').forEach(stamp);
 
@@ -573,12 +576,16 @@ ${does(d.about).length?`<div class="do9"><h3>What you will do</h3><ul>${does(d.a
 people(d)};
 
 const shut=(fromHistory)=>{if(!job)return;const w=card();job=null;el.classList.remove('on');$('#ph').classList.remove('jpon');behind(false);el.style.transform='';w?.querySelector('.head').focus({preventScroll:true});if(pushed&&fromHistory!==true){pushed=false;history.back()}pushed=false};
-const open=sh=>{const w=sh.closest('.wrap');job=w.d;cardEl=w;const sub=$('#tv').classList.contains('on');draw(job,window.CP9?'Companies':sub?'Saved':'Jobs');el.classList.add('on');$('#ph').classList.add('jpon');behind(true);el.querySelector('h2').focus({preventScroll:true});if(!ios){history.pushState({jp9:1},'');pushed=true}};
+const open=sh=>{if(job)return;const w=sh.closest('.wrap');job=w.d;cardEl=w;const sub=$('#tv').classList.contains('on');draw(job,window.CP9?'Companies':sub?'Saved':'Jobs');el.classList.add('on');$('#ph').classList.add('jpon');behind(true);el.querySelector('h2').focus({preventScroll:true});if(!ios){history.pushState({jp9:1},'');pushed=true}};
 addEventListener('popstate',()=>{if(job&&!ios){pushed=false;shut(true)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&job&&!$('#ask').classList.contains('on'))shut()});
 
-/* a tap on a job opens its page. Applications and closed jobs open as before */
-const t0=toggle;window.toggle=(sh,force)=>{const d=sh.closest('.wrap')?.d;if(force===undefined&&d?.n&&!d.dead)return open(sh);return t0(sh,force)};
+/* a job card is open from the start, and a tap on it opens its page. Applications and closed jobs open as before */
+const t0=toggle;window.toggle=(sh,force)=>{const d=sh.closest('.wrap')?.d;if(d?.n&&!d.dead){if(force===undefined)return open(sh);if(force)sh.scrollIntoView({block:'center'});return}return t0(sh,force)};
+$('#ph').addEventListener('click',e=>{const sh=e.target.closest('.sheet.ex9');if(sh&&!job&&!e.target.closest('button,a'))open(sh)});
+/* every style of an open card also applies to a card that starts open. It keeps its own class, so the list still refreshes while cards are open */
+const wide=l=>{for(const r of l){if(r.cssRules&&!r.selectorText)wide(r.cssRules);else if(/\.open(?![\w-])/.test(r.selectorText||''))r.selectorText=r.selectorText.replace(/\.open(?![\w-])/g,':is(.open,.ex9)')}};
+setTimeout(()=>{for(const s of document.styleSheets)try{wide(s.cssRules)}catch{}});
 
 el.addEventListener('click',async e=>{const b=e.target.closest('[data-j]');if(!b||!job)return;e.stopPropagation();const d=job,a=b.dataset.j,w=card();
 if(a==='back')return shut();
@@ -593,6 +600,7 @@ if(a==='open')w.querySelector('[data-a=open]').click()});
 
 /* iPhone: a swipe from the left edge goes back */
 if(ios){let s=null;el.addEventListener('touchstart',e=>{const t=e.touches[0];s=t.clientX-el.getBoundingClientRect().left<28?{x:t.clientX,y:t.clientY,dx:0}:null},{passive:true});el.addEventListener('touchmove',e=>{if(!s)return;const t=e.touches[0];s.dx=t.clientX-s.x;if(s.dx>8&&s.dx>Math.abs(t.clientY-s.y)){el.style.transition='none';el.style.transform=`translateX(${s.dx/zf()}px)`}},{passive:true});el.addEventListener('touchend',()=>{if(!s)return;const far=s.dx>90;s=null;el.style.transition='';if(far)shut();else el.style.transform=''})}
+st.textContent+='.sheet.ex9:has(.ring) .flag{top:var(--ft,146px)}';
 st.textContent+='.jp9 .sr9{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}';
 /* a message's button leaves the page before it acts */
 const say1=window.say;window.say=(t,fn,name)=>say1(t,fn&&job?()=>{shut();fn()}:fn,name);

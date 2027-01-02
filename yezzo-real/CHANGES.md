@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 75: Job cards are open by default
+2 Jan 2027, 22:22
+
+**Why:** He asked: show the expanded card by default, and a tap opens the full page, using the design we already have
+
+**What changed**
+- Every open job card shows score, skills, Apply and Not interested without a tap
+- A tap on the card opens the job page
+- Card and page now count skills the same way, and tags no longer overlap the words
+
 ## Version 74: Add Lokal; Workday accepted its first company
 2 Jan 2027, 22:19
 
