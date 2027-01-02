@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 67: Server: try 38 more Workday companies
+2 Jan 2027, 22:01
+
+**Why:** Only Adobe and NVIDIA have refused; other Workday companies had not been tried
+
+**What changed**
+- 41 Workday companies in all, new ones tried one every two minutes
+- Nothing changed in the app screens
+
 ## Version 66: Server: note how far the company check has got
 2 Jan 2027, 22:00
 
