@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 91: What the company asks for, in its own lines
+3 Jan 2027, 00:44
+
+**Why:** He wants it like LinkedIn and exact about what is asked
+
+**What changed**
+- A job page lists what the company asks for and what is good to have, word for word, with a tick where a skill of his is named
+- One or two skills now read We could pick out only
+
 ## Version 90: Honest skills and more responsibilities
 3 Jan 2027, 00:41
 
