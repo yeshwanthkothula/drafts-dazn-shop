@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 98: Gmail photo on Profile, and add where you work
+3 Jan 2027, 01:23
+
+**Why:** He wants his Gmail photo, else initials, and his company shown
+
+**What changed**
+- Profile shows the Gmail photo when there is one, else the first letters. The app asks Google for the basic profile for this
+- When no company is read from the resume, Add where you work opens the resume page, which now has Company
+
 ## Version 97: Company: spaced headings read, a skill is never a company
 3 Jan 2027, 01:08
 
