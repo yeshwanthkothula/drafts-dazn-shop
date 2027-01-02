@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 95: Current company: a start date with no end date counts
+3 Jan 2027, 01:00
+
+**Why:** He said a job with a start date and no end date is his current one, and the order on a resume differs
+
+**What changed**
+- A job with a start and no end date is read as the current one
+- A job with both dates is treated as left. Every job under Experience is checked, so latest first or latest last both work
+
 ## Version 94: Profile: photo, name, work and company
 3 Jan 2027, 00:53
 
