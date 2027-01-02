@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 62: The job server is live on Cloudflare
+2 Jan 2027, 21:09
+
+**Why:** To test it with real companies on the free plan
+
+**What changed**
+- Deployed as the Worker yezzo-jobs with its own storage and a 2-minute timer
+- The app is not connected to it yet
+
 ## Version 61: The server reads a company every 2 minutes
 2 Jan 2027, 21:04
 
