@@ -1,5 +1,18 @@
 # YEZZO: every version, and why it changed
 
+## Version 86: Job opens as a bottom sheet, score in the bookmark's place
+2 Jan 2027, 23:55
+
+**Why:** He wants a job to open like the LinkedIn app, quick to look at and easy to close, and a score people can understand.
+
+**What changed**
+- A tap on a job opens a bottom sheet. Scroll up for the full page, scroll down for the sheet, and again to close. Jobs goes back.
+- The bookmark is gone from the card and the score is in its place. Save is a swipe to the right.
+- On the open job, Save is next to Apply and Not interested is in the three dots.
+- A three or four word title breaks after two words, and the score is top right.
+- A small i shows how the score was made, with the real points for that job.
+- Fixed: a second number showed on the score for a moment when he came back from Applied to Jobs.
+
 ## Version 85: Save on top, score beside the skills, swipe shown once
 2 Jan 2027, 23:41
 
