@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 92: No score on Adzuna jobs
+3 Jan 2027, 00:47
+
+**Why:** Adzuna gives only part of a job, so a score would be a guess
+
+**What changed**
+- Adzuna jobs show no score, on the card and on the job page
+- They come after the fully checked jobs, under one line that says why
+
 ## Version 91: What the company asks for, in its own lines
 3 Jan 2027, 00:44
 
