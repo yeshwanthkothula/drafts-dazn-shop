@@ -1,5 +1,16 @@
 # YEZZO: every version, and why it changed
 
+## Version 90: Honest skills and more responsibilities
+3 Jan 2027, 00:41
+
+**Why:** Adzuna gives only the start of a job, so 1 or 2 words looked like the full list. Communication counted against him. Responsibilities were found under too few headings
+
+**What changed**
+- Adzuna jobs make no skill claim
+- Communication is not counted
+- One or two named skills are not shown as a share and do not pull the score down much
+- Responsibilities are found under more headings and in lists written on one line
+
 ## Version 88: Jobs from the server's second source now show
 3 Jan 2027, 00:29
 
