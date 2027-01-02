@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 97: Company: spaced headings read, a skill is never a company
+3 Jan 2027, 01:08
+
+**Why:** He could not see his company on Profile
+
+**What changed**
+- An EXPERIENCE heading with spaced letters is read
+- A skill such as Prototyping is never taken as the company, which happened with a two column screenshot
+
 ## Version 96: All fitting jobs, and no score on LinkedIn-only jobs
 3 Jan 2027, 01:05
 
