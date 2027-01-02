@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 61: The server reads a company every 2 minutes
+2 Jan 2027, 21:04
+
+**Why:** All companies get read in about 5 hours and it stays inside the free plan
+
+**What changed**
+- server/worker.js timer is now every 2 minutes; README says the same
+- Not deployed yet: the Cloudflare connection needs Workers and KV write permission
+
 ## Version 60: The server counts every company we have
 2 Jan 2027, 21:03
 
