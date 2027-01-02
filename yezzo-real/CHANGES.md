@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 63: Nineteen more companies on the server
+2 Jan 2027, 21:24
+
+**Why:** To find India jobs at startups
+
+**What changed**
+- Added 19 companies with public job pages found by web search; they are read first
+- Workday answered 429 (too many requests) for Adobe and NVIDIA; we will not work around it
+- The app does not list the new companies until the server shows they work
+
 ## Version 62: The job server is live on Cloudflare
 2 Jan 2027, 21:09
 
