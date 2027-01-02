@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 93: Adzuna jobs removed
+3 Jan 2027, 00:49
+
+**Why:** He said trust matters more than the count: Adzuna gives only part of a job, so skills, score and work cannot be true
+
+**What changed**
+- The app no longer asks for or shows Adzuna jobs
+- Only jobs with the company's full text, and the remote job sites and LinkedIn emails as before
+
 ## Version 92: No score on Adzuna jobs
 3 Jan 2027, 00:47
 
