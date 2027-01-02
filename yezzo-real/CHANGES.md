@@ -1,5 +1,13 @@
 # YEZZO: every version, and why it changed
 
+## Version 99: Logos for STG Labs and Formpipe
+3 Jan 2027, 01:24
+
+**Why:** He works at STG Labs, on Formpipe
+
+**What changed**
+- STG Labs and Formpipe show their own logo
+
 ## Version 98: Gmail photo on Profile, and add where you work
 3 Jan 2027, 01:23
 
