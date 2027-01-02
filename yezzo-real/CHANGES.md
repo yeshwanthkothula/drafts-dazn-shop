@@ -1,5 +1,13 @@
 # YEZZO: every version, and why it changed
 
+## Version 72: Server: try the smaller Workday companies first
+2 Jan 2027, 22:13
+
+**Why:** The owner's idea is that Workday may only refuse for the large companies
+
+**What changed**
+- Synechron, Finastra, IG Group and PTC are tried first
+
 ## Version 71: Connect the app to the job server
 2 Jan 2027, 22:13
 
