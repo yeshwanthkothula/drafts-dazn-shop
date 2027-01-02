@@ -1,5 +1,14 @@
 # YEZZO: every version, and why it changed
 
+## Version 68: Server: stop asking Workday
+2 Jan 2027, 22:06
+
+**Why:** The owner asked to stop; Workday answered 429 to Adobe, NVIDIA, Mastercard and Cisco
+
+**What changed**
+- All 41 Workday companies are removed from the server
+- The check of startup and product companies carries on
+
 ## Version 67: Server: try 38 more Workday companies
 2 Jan 2027, 22:01
 
