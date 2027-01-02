@@ -1,5 +1,15 @@
 # YEZZO: every version, and why it changed
 
+## Version 77: Every waiting company by name; ready for Claude Code
+2 Jan 2027, 22:25
+
+**Why:** He asked: do not show a count, list each company with its logo; and move the work to Claude Code
+
+**What changed**
+- Waiting for you lists each company with its logo
+- No company count under Companies
+- Handoff notes updated for Claude Code
+
 ## Version 75: Job cards are open by default
 2 Jan 2027, 22:22
 
